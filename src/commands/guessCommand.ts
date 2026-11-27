@@ -151,7 +151,7 @@ function buildOutcomeReply(guildId: string, userName: string, guess: GuessPokemo
         .addFields(buildComparisonFields(guess, outcome.comparison))
         .setFooter({
           text:
-            `Essai n°${outcome.day.attempts.length} du jour · ⬆️/⬇️ : le mystère est plus grand / plus petit` +
+            `Essai n°${outcome.day.attempts.length} du jour` +
             (outcome.phase === "after" ? " · Évènement terminé : plus de points" : ""),
         });
       const sprite = spriteOf(guildId, guess.id);
