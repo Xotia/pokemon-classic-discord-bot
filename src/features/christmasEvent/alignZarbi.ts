@@ -10,7 +10,7 @@ export const ALIGN_ZARBI_COOLDOWN_MS = 60 * 60 * 1000;
 /** D21 : titre du premier joueur du serveur qui forme le mot. */
 export const UNOWN_DECIPHERER_TITLE = "Déchiffreur des Zarbi";
 
-/** D21 : récompense du premier (Jirachi chromatique). */
+/** D21 : récompense du premier (Jirachi, non chromatique). */
 export const FIRST_SOLVER_POKEMON_ID = 385;
 
 /** D24 : rareté de la capture offerte aux joueurs suivants (non chromatique). */

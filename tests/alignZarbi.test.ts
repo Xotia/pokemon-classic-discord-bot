@@ -319,13 +319,13 @@ describe("/align-zarbi (commande)", () => {
     expect(replyText(i)).toBe("Il te manque un Zarbi pour former ce mot (**C** · **H** · **T**).");
   });
 
-  it("premier : Jirachi chromatique offert, annonce publique sans le mot", async () => {
+  it("premier : Jirachi (non chromatique) offert, annonce publique sans le mot", async () => {
     const i = fakeInteraction("p0", "zebu");
     await alignZarbiCommand(i as any);
 
     expect(replyText(i)).toBe(ALIGN_ZARBI_MESSAGES.first);
     const reply = i.editReply.mock.calls.at(-1)?.[0] as any;
-    expect(reply.embeds[0].data.title).toBe("🎁 Capture offerte — Jirachi ✨");
+    expect(reply.embeds[0].data.title).toBe("🎁 Capture offerte — Jirachi");
 
     expect(i.channel.send).toHaveBeenCalledTimes(1);
     const announcement = i.channel.send.mock.calls[0][0] as any;
@@ -334,7 +334,7 @@ describe("/align-zarbi (commande)", () => {
     expect(JSON.stringify(announcement)).not.toMatch(/zebu/i);
 
     const p0 = (await readPlayers(GUILD)).p0;
-    expect(p0.captureList?.["385"]).toMatchObject({ total: 1, shiny: 1 });
+    expect(p0.captureList?.["385"]).toMatchObject({ total: 1, shiny: 0 });
     expect(p0.researchData).toBe(500); // capture cadeau : ni crédit ni débit
     expect(p0.titles).toEqual([UNOWN_DECIPHERER_TITLE]);
   });

@@ -65,7 +65,7 @@ export function buildAlignZarbiMessage(attempt: Exclude<AlignZarbiAttempt, { kin
 
 /** Annonce publique du premier (D21), sans le mot. */
 export function buildFirstSolverAnnouncement(userId: string): string {
-  return `🔤 <@${userId}> a percé le secret des Zarbi ! Le titre **${UNOWN_DECIPHERER_TITLE}** et un Jirachi chromatique lui reviennent.`;
+  return `🔤 <@${userId}> a percé le secret des Zarbi ! Le titre **${UNOWN_DECIPHERER_TITLE}** et un Jirachi lui reviennent.`;
 }
 
 async function pickRewardPokemon(guildId: string, userId: string, reward: AlignZarbiReward): Promise<Pokemon | null> {
@@ -126,7 +126,7 @@ export async function alignZarbiCommand(interaction: ChatInputCommandInteraction
       fallbackName: name,
       pokemon,
       rarity: pokemon.rarity,
-      isShiny: reward === "first",
+      isShiny: false,
       cost: null,
     });
     if (granted.embed instanceof EmbedBuilder) {
