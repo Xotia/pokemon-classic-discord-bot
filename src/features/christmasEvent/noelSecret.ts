@@ -13,9 +13,10 @@ import {
 // Données secrètes du mot mystère (D15 à D17, D28). Le mot lui-même n'est
 // jamais stocké : seul son hash SHA-256 (du mot normalisé) l'est.
 
-/** La lettre A (Zarbi existant) est donnée d'office ; restent B à Z. */
-export const UNOWN_GIFTED_LETTER = "A";
-export const UNOWN_ORDERED_LETTERS = "BCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+import { UNOWN_GIFTED_LETTER, UNOWN_ORDERED_LETTERS } from "./unownLetters";
+
+// Constantes définies dans unownLetters.ts (module sans I/O), réexportées ici.
+export { UNOWN_GIFTED_LETTER, UNOWN_ORDERED_LETTERS };
 
 export interface NoelLoreMessage {
   /** Jour du message, `AAAA-MM-JJ`, heure de Paris. */
