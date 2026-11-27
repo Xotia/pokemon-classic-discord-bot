@@ -101,3 +101,8 @@ dist-web/
 # Data - runtime world boss (etat courant + historique global, recrees par le bot si absents)
 data/world-boss.json
 data/world-boss-history.json
+
+# Évènement de Noël : secrets (mot mystère, ordre des lettres, lore, journal).
+# Dépôt public : ne jamais commit. Les .example.json versionnés sont factices.
+data/noel-secret.json
+data/noel-journal.json
