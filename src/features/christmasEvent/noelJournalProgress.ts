@@ -61,8 +61,16 @@ export function getDroppableJournalPage(
   return next;
 }
 
+/**
+ * Chance en vigueur : 10 %, ou 100 % en répétition (`CHRISTMAS_EVENT_DEBUG=1`).
+ * L'ordre des pages et leur zone restent imposés.
+ */
+export function getJournalPageDropChance(): number {
+  return process.env.CHRISTMAS_EVENT_DEBUG === "1" ? 1 : NOEL_JOURNAL_PAGE_DROP_CHANCE;
+}
+
 /** `random()` est dans [0, 1). Strictement sous le seuil = page trouvée. */
-export function rollJournalPage(random: () => number = Math.random, chance = NOEL_JOURNAL_PAGE_DROP_CHANCE): boolean {
+export function rollJournalPage(random: () => number = Math.random, chance = getJournalPageDropChance()): boolean {
   return random() < chance;
 }
 

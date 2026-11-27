@@ -53,7 +53,9 @@ import {
   getOwnedUnownLetters,
   getReleasedLetterCount,
   getUnlockedUnownLetters,
+  getUnownCaptureKey,
   getUnownSpriteUrl,
+  hasUsedUnownDailyCapture,
   isUnownDailyAccessActive,
   migrateUnownLettersInRecord,
   normalizeUnownLetters,
@@ -187,6 +189,36 @@ describe("déblocage par date (heure de Paris)", () => {
   it("sprites Showdown, unown.gif pour A, xyani-shiny en chromatique", () => {
     expect(getUnownSpriteUrl("A")).toBe("https://play.pokemonshowdown.com/sprites/xyani/unown.gif");
     expect(getUnownSpriteUrl("Q", true)).toBe("https://play.pokemonshowdown.com/sprites/xyani-shiny/unown-q.gif");
+  });
+});
+
+describe("répétition (CHRISTMAS_EVENT_DEBUG=1) : une journée de Zarbi dure 10 s", () => {
+  const START = new Date("2026-11-28T12:00:00Z").getTime();
+  const at = (seconds: number) => new Date(START + seconds * 1000);
+
+  it("une lettre au démarrage, une de plus toutes les 10 s, 25 au plus, quelle que soit la date", () => {
+    process.env.CHRISTMAS_EVENT_DEBUG = "1";
+    expect(getReleasedLetterCount(at(0), START)).toBe(1);
+    expect(getReleasedLetterCount(at(9.999), START)).toBe(1);
+    expect(getReleasedLetterCount(at(10), START)).toBe(2);
+    expect(getReleasedLetterCount(at(35), START)).toBe(4);
+    expect(getReleasedLetterCount(at(240), START)).toBe(25);
+    expect(getReleasedLetterCount(at(10_000), START)).toBe(25);
+    expect(getReleasedLetterCount(new Date("2026-12-18T12:00:00Z"), new Date("2026-12-18T11:59:30Z").getTime())).toBe(4);
+  });
+
+  it("la capture de Zarbi se renouvelle toutes les 10 s", () => {
+    process.env.CHRISTMAS_EVENT_DEBUG = "1";
+    const t0 = new Date(Math.floor(START / 10_000) * 10_000);
+    const p = { lastUnownCaptureDay: getUnownCaptureKey(t0) };
+    expect(p.lastUnownCaptureDay).toMatch(/^debug-\d+$/);
+    expect(hasUsedUnownDailyCapture(p, new Date(t0.getTime() + 9_999))).toBe(true);
+    expect(hasUsedUnownDailyCapture(p, new Date(t0.getTime() + 10_000))).toBe(false);
+  });
+
+  it("sans le flag : clé = jour de Paris, comme avant", () => {
+    expect(getUnownCaptureKey(DEC_3_NOON)).toBe("2026-12-03");
+    expect(getReleasedLetterCount(new Date("2026-11-15T12:00:00Z"), START)).toBe(0);
   });
 });
 

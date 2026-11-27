@@ -1,4 +1,3 @@
-import { getDayKey } from "../../methods/dailyBoost/dailyBoost";
 import { buildEmbed } from "../../methods/embed/buildEmbed";
 import { getCapturedPokemonHp } from "../../methods/pokemon/getCapturedPokemonHp";
 import { isThePokemonGonnaBeShiny } from "../../methods/pokemon/isThePokemonGonnaBeShiny";
@@ -15,6 +14,7 @@ import { getNoelSecret } from "./noelSecret";
 import {
   ensureUnownLetters,
   getUnlockedUnownLetters,
+  getUnownCaptureKey,
   getUnownSpriteUrl,
   hasUsedUnownDailyCapture,
   isUnownDailyAccessActive,
@@ -121,7 +121,7 @@ export async function grantUnownLetter(
     fresh.level = xp.level;
     fresh.researchData = (typeof fresh.researchData === "number" ? fresh.researchData : 0) + gainedXp;
     fresh.unownLetters = UNOWN_ALL_LETTERS.filter((l) => l === letter || fresh.unownLetters!.includes(l));
-    fresh.lastUnownCaptureDay = getDayKey(now);
+    fresh.lastUnownCaptureDay = getUnownCaptureKey(now);
     result = {
       status: "granted",
       letter,

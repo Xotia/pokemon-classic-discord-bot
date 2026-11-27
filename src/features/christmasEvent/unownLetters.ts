@@ -22,6 +22,16 @@ function isDebug(): boolean {
   return process.env.CHRISTMAS_EVENT_DEBUG === "1";
 }
 
+/**
+ * Répétition (`CHRISTMAS_EVENT_DEBUG=1`) : une journée de Zarbi dure 10 s.
+ * Une nouvelle lettre sort toutes les 10 s depuis le démarrage du bot, et la
+ * capture de Zarbi « du jour » se renouvelle toutes les 10 s.
+ */
+export const UNOWN_DEBUG_PERIOD_MS = 10_000;
+
+/** Départ de l'horloge de répétition : chargement du module, donc démarrage du bot. */
+const debugClockStart = Date.now();
+
 /** Lettres valides, sans doublon, A toujours présente, dans l'ordre alphabétique. */
 export function normalizeUnownLetters(letters: unknown): string[] {
   const owned = new Set<string>([UNOWN_GIFTED_LETTER]);
@@ -63,10 +73,18 @@ export function migrateUnownLettersInRecord(players: Record<string, Player>): nu
   return changed;
 }
 
-/** Nombre de lettres de l'ordre secret sorties au jour (Paris) de `now`. */
-export function getReleasedLetterCount(now: Date = new Date()): number {
+/**
+ * Nombre de lettres de l'ordre secret sorties au jour (Paris) de `now`.
+ * En répétition : 1 au démarrage, puis une de plus toutes les 10 s, quelle
+ * que soit la date.
+ */
+export function getReleasedLetterCount(now: Date = new Date(), debugStart: number = debugClockStart): number {
+  if (isDebug()) {
+    const elapsed = Math.max(0, now.getTime() - debugStart);
+    return Math.min(UNOWN_ORDERED_LETTERS.length, 1 + Math.floor(elapsed / UNOWN_DEBUG_PERIOD_MS));
+  }
   const day = getDayKey(now);
-  if (day < UNOWN_FIRST_RELEASE_DAY) return isDebug() ? UNOWN_ORDERED_LETTERS.length : 0;
+  if (day < UNOWN_FIRST_RELEASE_DAY) return 0;
   if (day > UNOWN_LAST_RELEASE_DAY) return UNOWN_ORDERED_LETTERS.length;
   return Number(day.slice(8, 10));
 }
@@ -74,7 +92,7 @@ export function getReleasedLetterCount(now: Date = new Date()): number {
 /**
  * Lettres débloquées à `now` : A, puis une lettre par jour du 1er au 25
  * décembre (heure de Paris) dans l'ordre du fichier secret ; toutes après le
- * 25 (D27). Avec `CHRISTMAS_EVENT_DEBUG=1` avant décembre : toutes.
+ * 25 (D27). Avec `CHRISTMAS_EVENT_DEBUG=1` : une de plus toutes les 10 s.
  */
 export function getUnlockedUnownLetters(letterOrder: string[], now: Date = new Date()): string[] {
   return [UNOWN_GIFTED_LETTER, ...letterOrder.slice(0, getReleasedLetterCount(now))];
@@ -108,12 +126,21 @@ export function isUnownDailyAccessActive(now: Date = new Date()): boolean {
   return isDebug() || now >= CHRISTMAS_EVENT_START;
 }
 
+/**
+ * Clé de la « journée » de capture de Zarbi, stockée dans
+ * `lastUnownCaptureDay` : le jour (Paris), ou en répétition la tranche de
+ * 10 s (`debug-<n>`).
+ */
+export function getUnownCaptureKey(now: Date = new Date()): string {
+  return isDebug() ? `debug-${Math.floor(now.getTime() / UNOWN_DEBUG_PERIOD_MS)}` : getDayKey(now);
+}
+
 /** Le joueur a-t-il déjà eu sa capture de Zarbi du jour (Paris) ? */
 export function hasUsedUnownDailyCapture(
   player: Pick<Player, "lastUnownCaptureDay">,
   now: Date = new Date(),
 ): boolean {
-  return player.lastUnownCaptureDay === getDayKey(now);
+  return player.lastUnownCaptureDay === getUnownCaptureKey(now);
 }
 
 /** Sprite animé Showdown de la lettre (`unown.gif` pour A). */

@@ -8,6 +8,7 @@ import {
   NOEL_JOURNAL_PAGE_DROP_CHANCE,
   NoelJournalState,
   recordJournalPageFind,
+  getJournalPageDropChance,
   rollJournalPage,
 } from "../src/features/christmasEvent/noelJournalProgress";
 
@@ -91,6 +92,14 @@ describe("conditions de tirage (D31, D32, D33)", () => {
     expect(rollJournalPage(() => 0.0999)).toBe(true);
     expect(rollJournalPage(() => 0.1)).toBe(false);
     expect(rollJournalPage(() => 0.5)).toBe(false);
+  });
+
+  it("CHRISTMAS_EVENT_DEBUG=1 : page trouvée à chaque capture (100 %)", () => {
+    process.env.CHRISTMAS_EVENT_DEBUG = "1";
+    expect(getJournalPageDropChance()).toBe(1);
+    expect(rollJournalPage(() => 0.999)).toBe(true);
+    delete process.env.CHRISTMAS_EVENT_DEBUG;
+    expect(getJournalPageDropChance()).toBe(0.1);
   });
 });
 
