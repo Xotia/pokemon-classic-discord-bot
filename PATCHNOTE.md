@@ -23,7 +23,7 @@ Chaque jour, un Pokémon mystère des **générations 1 à 3** se cache, le mêm
 Chaque essai vous dit si vous brûlez : types, génération, habitat, couleur, stade d'évolution, et si le mystère est plus grand ou plus lourd que votre proposition. Les essais sont **publics** : ceux des autres vous aident aussi.
 
 - Un essai toutes les **20 minutes** par joueur.
-- Le **premier** qui trouve gagne **1 point** et met fin à la partie du jour. Un nouveau Pokémon arrive à minuit.
+- Le **premier** qui trouve gagne **1 point** et met fin à la partie du jour. Un nouveau Pokémon arrive chaque matin à **7h**.
 - **`/guess`** sans Pokémon affiche les essais du jour et le classement de l'évènement.
 
 En cas d'égalité au classement, le premier arrivé à ce score passe devant.

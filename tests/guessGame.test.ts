@@ -13,13 +13,15 @@ import {
   getGuessCooldownMs,
   GuessState,
   parisDayKey,
+  guessDayKey,
+  getGuessPhase,
   playGuess,
   PlayGuessInput,
   rankGuessLeaderboard,
 } from "../src/features/guess/guessGame";
 import { loadGuessState, updateGuessState } from "../src/features/guess/guessState.service";
 import { guildDir } from "../src/config/paths";
-import { formatDuration } from "../src/commands/guessCommand";
+import { buildOutcomeReply, formatDuration } from "../src/commands/guessCommand";
 
 function mon(id: number, over: Partial<GuessPokemon> = {}): GuessPokemon {
   return {
@@ -119,13 +121,22 @@ describe("tirage quotidien", () => {
     expect(parisDayKey(new Date("2026-12-09T23:00:00Z"))).toBe("2026-12-10");
   });
 
-  it("garde le même mystère toute la journée et en tire un nouveau le lendemain", () => {
+  it("le jour de jeu change à 7h, heure de Paris (minuit à 7h = jour de la veille)", () => {
+    expect(guessDayKey(new Date("2026-12-10T05:59:59Z"))).toBe("2026-12-09"); // 10 déc 6h59 Paris
+    expect(guessDayKey(new Date("2026-12-10T06:00:00Z"))).toBe("2026-12-10"); // 10 déc 7h00 Paris
+    expect(guessDayKey(new Date("2026-12-09T23:30:00Z"))).toBe("2026-12-09"); // 10 déc 0h30 Paris
+    expect(guessDayKey(new Date("2027-01-01T05:00:00Z"))).toBe("2026-12-31"); // changement d'année
+    expect(guessDayKey(new Date("2027-07-01T04:59:59Z"))).toBe("2027-06-30"); // été (UTC+2) : 6h59
+    expect(guessDayKey(new Date("2027-07-01T05:00:00Z"))).toBe("2027-07-01"); // été : 7h00
+  });
+
+  it("garde le même mystère toute la journée et en tire un nouveau le lendemain à 7h", () => {
     const random = () => 0;
     const pool = [TARGET, OTHER];
-    const s1 = ensureDailyTarget(createEmptyGuessState(), new Date("2026-12-09T23:00:00Z"), pool, random);
-    const s2 = ensureDailyTarget(s1, new Date("2026-12-10T22:59:59Z"), pool, random);
+    const s1 = ensureDailyTarget(createEmptyGuessState(), new Date("2026-12-10T06:00:00Z"), pool, random);
+    const s2 = ensureDailyTarget(s1, new Date("2026-12-11T05:59:59Z"), pool, random);
     expect(s2).toBe(s1);
-    const s3 = ensureDailyTarget(s2, new Date("2026-12-10T23:00:00Z"), pool, random);
+    const s3 = ensureDailyTarget(s2, new Date("2026-12-11T06:00:00Z"), pool, random);
     expect(s3.current!.day).toBe("2026-12-11");
     expect(s3.previous).toEqual(s1.current);
     expect(s3.current!.targetId).not.toBe(s1.current!.targetId);
@@ -192,6 +203,51 @@ describe("playGuess", () => {
       expect(early.outcome).toEqual({ kind: "cooldown", remainingMs: 6_000 });
       const later = play(s1, { userId: "u1", guess: OTHER, now: new Date(DURING.getTime() + 10_000) });
       expect(later.outcome.kind).toBe("wrong");
+    });
+  });
+
+  it("ouvre le 1er décembre à 7h (Paris), pas à minuit ; tout de suite en répétition", () => {
+    expect(getGuessPhase(new Date("2026-11-30T23:30:00Z"))).toBe("before"); // 1er déc 0h30
+    expect(getGuessPhase(new Date("2026-12-01T05:59:59Z"))).toBe("before"); // 1er déc 6h59
+    expect(getGuessPhase(new Date("2026-12-01T06:00:00Z"))).toBe("during"); // 1er déc 7h00
+    expect(getGuessPhase(new Date("2026-12-25T22:59:59Z"))).toBe("during");
+    expect(getGuessPhase(new Date("2026-12-25T23:00:00Z"))).toBe("after");
+    process.env.CHRISTMAS_EVENT_DEBUG = "1";
+    expect(getGuessPhase(new Date("2026-11-28T12:00:00Z"))).toBe("during");
+  });
+
+  describe("après l'évènement : ni Noël ni points dans les messages", () => {
+    const text = (reply: any) =>
+      typeof reply.content === "string" ? reply.content : JSON.stringify(reply.embeds.map((e: any) => e.toJSON()));
+
+    it("mystère trouvé : pas de ligne de points ni de message d'évènement terminé", () => {
+      const s1 = play(createEmptyGuessState(), { userId: "u1", guess: TARGET, now: AFTER });
+      const reply = buildOutcomeReply("guess-guild", "Bob", TARGET, s1.outcome, "after");
+      expect(text(reply)).not.toMatch(/point|classement|Noël|évènement/i);
+      expect(text(reply)).toContain("nouveau mystère à 7h");
+    });
+
+    it("pendant : la ligne de points reste", () => {
+      const s1 = play(createEmptyGuessState(), { userId: "u1", guess: TARGET, now: DURING });
+      const reply = buildOutcomeReply("guess-guild", "Bob", TARGET, s1.outcome, "during");
+      expect(text(reply)).toContain("+1 point au classement de Noël");
+    });
+
+    it("déjà trouvé : sapin pendant l'évènement, plus après", () => {
+      const s1 = play(createEmptyGuessState(), { userId: "u1", guess: TARGET, now: AFTER }).state;
+      const after = play(s1, { userId: "u2", guess: OTHER, now: AFTER }).outcome;
+      expect(after.kind).toBe("already-solved");
+      const afterReply = buildOutcomeReply("guess-guild", "Bob", OTHER, after, "after") as any;
+      expect(afterReply.content.startsWith("Le mystère du jour a déjà été trouvé")).toBe(true);
+      expect(afterReply.content).toContain("Nouveau tirage à 7h");
+      const duringReply = buildOutcomeReply("guess-guild", "Bob", OTHER, after, "during") as any;
+      expect(duringReply.content.startsWith("🎄 ")).toBe(true);
+    });
+
+    it("essai raté : pied sans mention de points", () => {
+      const wrong = play(createEmptyGuessState(), { userId: "u1", guess: OTHER, now: AFTER }).outcome;
+      const reply = buildOutcomeReply("guess-guild", "Bob", OTHER, wrong, "after");
+      expect(text(reply)).not.toMatch(/point|évènement/i);
     });
   });
 

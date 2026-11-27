@@ -8,8 +8,9 @@ import {
   GuessComparison,
   GuessDay,
   GuessOutcome,
+  GuessPhase,
   getGuessPhase,
-  parisDayKey,
+  guessDayKey,
   playGuess,
   rankGuessLeaderboard,
   SizeHint,
@@ -125,18 +126,29 @@ export function buildComparisonFields(guess: GuessPokemon, c: GuessComparison) {
   ];
 }
 
-function buildOutcomeReply(guildId: string, userName: string, guess: GuessPokemon, outcome: GuessOutcome) {
+/**
+ * Après l'évènement (`phase` = "after"), plus aucune mention de Noël ni de
+ * points : le jeu continue, simplement.
+ */
+export function buildOutcomeReply(
+  guildId: string,
+  userName: string,
+  guess: GuessPokemon,
+  outcome: GuessOutcome,
+  phase: GuessPhase,
+) {
+  const festive = phase !== "after";
   switch (outcome.kind) {
     case "not-started":
       return {
-        content: "🎄 Le Pokémon mystère de Noël arrive le 1er décembre à minuit (heure de Paris) !",
+        content: "🎄 Le Pokémon mystère de Noël arrive le 1er décembre à 7h (heure de Paris) !",
         flags: MessageFlags.Ephemeral,
       } as const;
     case "already-solved":
       return {
         content:
-          `🎄 Le mystère du jour a déjà été trouvé par **${outcome.day.solvedBy!.name}** : ` +
-          `c'était **${outcome.target.name}**. Nouveau tirage à minuit (heure de Paris).`,
+          `${festive ? "🎄 " : ""}Le mystère du jour a déjà été trouvé par **${outcome.day.solvedBy!.name}** : ` +
+          `c'était **${outcome.target.name}**. Nouveau tirage à 7h (heure de Paris).`,
         flags: MessageFlags.Ephemeral,
       } as const;
     case "cooldown":
@@ -150,9 +162,7 @@ function buildOutcomeReply(guildId: string, userName: string, guess: GuessPokemo
         .setTitle(`❄️ ${userName} propose ${guess.name}… raté !`)
         .addFields(buildComparisonFields(guess, outcome.comparison))
         .setFooter({
-          text:
-            `Essai n°${outcome.day.attempts.length} du jour` +
-            (outcome.phase === "after" ? " · Évènement terminé : plus de points" : ""),
+          text: `Essai n°${outcome.day.attempts.length} du jour`,
         });
       const sprite = spriteOf(guildId, guess.id);
       if (sprite) embed.setThumbnail(sprite);
@@ -163,10 +173,8 @@ function buildOutcomeReply(guildId: string, userName: string, guess: GuessPokemo
     case "correct": {
       const lines = [
         `C'était **${outcome.target.name}**, trouvé au bout de ${outcome.day.attempts.length} essai(s) du serveur.`,
-        outcome.pointAwarded
-          ? `+1 point au classement de Noël (score : **${outcome.newScore}**).`
-          : "L'évènement est terminé : pas de point, mais bravo !",
-        "Le jeu est fini pour aujourd'hui : nouveau mystère à minuit (heure de Paris).",
+        ...(outcome.pointAwarded ? [`+1 point au classement de Noël (score : **${outcome.newScore}**).`] : []),
+        "Le jeu est fini pour aujourd'hui : nouveau mystère à 7h (heure de Paris).",
       ];
       const reveal = previousReveal(outcome.previous);
       if (reveal) lines.unshift(reveal, "");
@@ -183,7 +191,8 @@ function buildOutcomeReply(guildId: string, userName: string, guess: GuessPokemo
 
 async function showStatus(interaction: ChatInputCommandInteraction, guildId: string, now: Date) {
   const state = await loadGuessState(guildId);
-  const today = parisDayKey(now);
+  const today = guessDayKey(now);
+  const festive = getGuessPhase(now) !== "after";
   const day = state.current?.day === today ? state.current : null;
 
   const lines: string[] = [];
@@ -193,7 +202,7 @@ async function showStatus(interaction: ChatInputCommandInteraction, guildId: str
     if (reveal) lines.push(reveal, "");
     lines.push("Aucun essai aujourd'hui. Lance `/guess pokemon:<nom>` !");
   } else if (day.solvedBy) {
-    lines.push(`Trouvé par **${day.solvedBy.name}** : c'était **${nameOf(day.targetId)}**. Nouveau mystère à minuit.`);
+    lines.push(`Trouvé par **${day.solvedBy.name}** : c'était **${nameOf(day.targetId)}**. Nouveau mystère à 7h.`);
   } else {
     const tried = [...new Set(day.attempts.map((a) => nameOf(a.pokemonId)))];
     const shown = tried.slice(-MAX_LISTED_ATTEMPTS);
@@ -210,15 +219,12 @@ async function showStatus(interaction: ChatInputCommandInteraction, guildId: str
 
   const embed = new EmbedBuilder()
     .setColor(COLOR)
-    .setTitle("🎄 Pokémon mystère du jour")
+    .setTitle(`${festive ? "🎄 " : ""}Pokémon mystère du jour`)
     .setDescription(lines.join("\n"))
-    .addFields({ name: "🏆 Classement de Noël", value: top.length > 0 ? top.join("\n") : "Personne n'a encore marqué." })
-    .setFooter({
-      text:
-        getGuessPhase(now) === "after"
-          ? "Évènement terminé : le jeu continue, sans points."
-          : "1 point au premier qui trouve. Égalité : le premier arrivé au score passe devant.",
-    });
+    .addFields({ name: "🏆 Classement de Noël", value: top.length > 0 ? top.join("\n") : "Personne n'a encore marqué." });
+  if (festive) {
+    embed.setFooter({ text: "1 point au premier qui trouve. Égalité : le premier arrivé au score passe devant." });
+  }
   await interaction.reply({ embeds: [embed] });
 }
 
@@ -257,5 +263,5 @@ export async function guessCommand(interaction: ChatInputCommandInteraction, now
     return { state: played.state, result: played.outcome };
   });
 
-  await interaction.reply(buildOutcomeReply(guildId, userName, guess, outcome));
+  await interaction.reply(buildOutcomeReply(guildId, userName, guess, outcome, getGuessPhase(now)));
 }

@@ -123,6 +123,25 @@ export function parisDayKey(now: Date): string {
   return parisDayFormat.format(now);
 }
 
+/** Heure de Paris à laquelle un nouveau mystère est tiré chaque matin. */
+export const GUESS_DAY_START_HOUR = 7;
+
+/** Ouverture de /guess : 1er décembre à 7h, heure de Paris (UTC+1 en décembre). */
+export const GUESS_START = new Date("2026-12-01T06:00:00Z");
+
+const parisHourFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" });
+
+/**
+ * Jour de jeu de /guess (`AAAA-MM-JJ`) : il commence à 7h, heure de Paris.
+ * Entre minuit et 7h, on est encore dans le jour de jeu de la veille.
+ */
+export function guessDayKey(now: Date): string {
+  const calendarDay = parisDayKey(now);
+  if (Number(parisHourFormat.format(now)) >= GUESS_DAY_START_HOUR) return calendarDay;
+  const [y, m, d] = calendarDay.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+}
+
 export type RandomIndex = (maxExclusive: number) => number;
 
 /** Hasard cryptographique : le mystère n'est dérivé d'aucune graine lisible dans le code. */
@@ -159,7 +178,7 @@ export function ensureDailyTarget(
   pool: GuessPokemon[],
   random: RandomIndex = secureRandomIndex,
 ): GuessState {
-  const day = parisDayKey(now);
+  const day = guessDayKey(now);
   if (state.current?.day === day) return state;
   const { targetId, drawnIds } = drawTarget(pool, state.drawnIds, random);
   return {
@@ -176,8 +195,15 @@ export function ensureDailyTarget(
 
 export type GuessPhase = "before" | "during" | "after";
 
+/**
+ * `before` jusqu'au 1er décembre 7h (sauf en répétition), `during` jusqu'à la
+ * fin de l'évènement (25 décembre 23h59:59), `after` ensuite.
+ */
 export function getGuessPhase(now: Date): GuessPhase {
-  if (isChristmasEventActive(now)) return "during";
+  if (isChristmasEventActive(now)) {
+    const debug = process.env.CHRISTMAS_EVENT_DEBUG === "1";
+    return !debug && now < GUESS_START ? "before" : "during";
+  }
   return now < CHRISTMAS_EVENT_START ? "before" : "after";
 }
 

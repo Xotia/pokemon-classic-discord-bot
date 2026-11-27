@@ -20,7 +20,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Lettres affichées dans `/inventaire`, rubrique « Carnet des lettres de Zarbi » (liste et total sur 26).
 
 ### `/guess`
-- Un Pokémon par jour et par serveur, tiré parmi les générations 1 à 3, commun à tous les joueurs ; nouveau tirage à minuit (Paris). Indices : types, génération, habitat, couleur, stade d'évolution, taille et poids (plus grand ou plus petit). Essais publics, cooldown de 20 minutes par joueur.
+- Un Pokémon par jour et par serveur, tiré parmi les générations 1 à 3, commun à tous les joueurs ; nouveau tirage chaque matin à 7h (Paris), première partie le 1er décembre à 7h. Entre minuit et 7h, le mystère de la veille reste en jeu (le 26 décembre avant 7h, sans points). Indices : types, génération, habitat, couleur, stade d'évolution, taille et poids (plus grand ou plus petit). Essais publics, cooldown de 20 minutes par joueur.
+- Après l'évènement, les messages de `/guess` ne parlent plus de Noël ni de points (pas de 🎄, pas de ligne de score).
 - Le premier qui trouve gagne 1 point et clôt la partie du jour. Classement de l'évènement (égalité départagée par l'instant où le score a été atteint), affiché par `/guess` sans option. Après le 25 décembre, le jeu continue sans points.
 - Données dans `data/pokemon-guess.json` (versionné), générées par `npm run generate-guess-data` depuis PokéAPI : le bot n'appelle pas PokéAPI en production.
 - État par serveur : `data/guilds/<id>/noel_guess.json`.
