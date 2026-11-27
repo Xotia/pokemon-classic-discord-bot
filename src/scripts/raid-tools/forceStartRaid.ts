@@ -2,6 +2,7 @@ import { Client, GatewayIntentBits } from "discord.js";
 import dotenv from "dotenv";
 import { openRaidRegistration, setDiscordClient } from "../../features/raid/raidScheduler";
 import { loadRaidState } from "../../features/raid/raidState.service";
+import { formatRaidDifficulty } from "../../features/raid/formatRaidDifficulty";
 import { generateRaidState } from "../../features/raid/raidGenerator.service";
 import { getGuildConfig, loadGuildRegistry, ensureGuildDataFiles } from "../../config/guilds";
 import type { GuildRegistryEntry } from "../../types/GuildRegistryEntry";
@@ -48,7 +49,7 @@ async function processGuild(guild: GuildRegistryEntry, generation: number | null
     const opened = await loadRaidState(guild.guildId);
     console.log(
       `[${guild.name}] Raid ${opened.raidId} ouvert : gen${opened.generation}, zone "${opened.zone}", ` +
-        `${opened.raidPokemon?.name} (difficulté ${opened.raidPokemon?.difficulty}), ` +
+        `${opened.raidPokemon?.name} (difficulté ${formatRaidDifficulty(opened.raidPokemon?.difficulty)}), ` +
         `inscriptions jusqu'à ${opened.registrationClosesAt}.`,
     );
     return true;

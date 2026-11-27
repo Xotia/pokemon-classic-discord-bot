@@ -3,6 +3,7 @@ import { EmbedBuilder, type Client } from "discord.js";
 import type { RaidState } from "../../types/raid/RaidState";
 import { loadRaidState, saveRaidState, resetRaidState } from "./raidState.service";
 import { generateRaidState } from "./raidGenerator.service";
+import { recordRaidOutcome } from "./raidDifficulty.service";
 import { generateHalloweenRaidState } from "../halloweenEvent/generateHalloweenRaidState";
 import { isHalloweenEventActive } from "../halloweenEvent/halloweenEventConfig";
 import { buildRaidAnnouncementEmbed } from "./buildRaidAnnouncementEmbed";
@@ -89,6 +90,9 @@ export async function openRaidRegistration(
     pokemon: newState.raidPokemon?.name,
     difficulty: newState.raidPokemon?.difficulty,
     attackType: newState.raidPokemon?.attackType,
+    // "fixed" par défaut : les raids d'évènement n'ont pas de mode, ce qui permet de les filtrer.
+    difficultyMode: newState.difficultyMode ?? "fixed",
+    zoneType: newState.zoneType,
     closeAt: newState.registrationClosesAt,
   });
 
@@ -143,6 +147,28 @@ export async function closeRaidAndResolve(guildId: string, announceChannelId: st
     teamStats: resolvedState.result?.teamStats,
     statDiffs: resolvedState.result?.statDiffs,
   });
+
+  // La difficulté adaptative apprend de chaque raid normal, sans jamais bloquer le cycle.
+  try {
+    const outcome = await recordRaidOutcome(guildId, resolvedState);
+    if (outcome) {
+      logger.info({
+        event: "raid_difficulty_updated",
+        guildId,
+        raidId: resolvedState.raidId,
+        expectedRegistrants: { before: outcome.before.expectedRegistrants, after: outcome.after.expectedRegistrants },
+        powerPerPlayer: { before: outcome.before.powerPerPlayer, after: outcome.after.powerPerPlayer },
+        pressure: { before: outcome.before.pressure, after: outcome.after.pressure },
+      });
+    }
+  } catch (error) {
+    logger.error({
+      event: "raid_difficulty_update_failed",
+      guildId,
+      raidId: resolvedState.raidId,
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
 
   const reward = await applyRaidRewards(resolvedState, guildId);
 

@@ -5,6 +5,8 @@ import { RaidState } from "../../types/raid/RaidState";
 import { zonesUnlockedDb, zonesToUnlockDb } from "../../config/paths";
 import { getRaidNextZoneChance, getRaidStartHour, getRaidEndHour, getGenerationNumber } from "../../config/guildSettings";
 import { getPokemonCatalog } from "../../utils/pokemonCatalog";
+import { computeAdaptiveDifficulty } from "./adaptiveDifficulty";
+import { countActivePlayers, loadRaidDifficultyState } from "./raidDifficulty.service";
 
 type ZoneEntry = {
   id: string;
@@ -103,7 +105,7 @@ export function getRegistrationDurationMinutes(guildId: string): number {
   return diff > 0 ? diff : diff + 24 * 60;
 }
 
-/** Difficulté d'un raid normal : tirage entre 2 et 5. */
+/** Difficulté fixe 2 à 5, réservée aux raids d'évènement (le raid normal est adaptatif). */
 export function rollRaidDifficulty(): number {
   return randomInt(2, 5);
 }
@@ -327,7 +329,7 @@ export async function generateRaidState(
   }
 
   const availability = collectGenerationAvailability(maxGeneration, unlockDb, availableZonesDb);
-  const { generation, zone } = selectGenerationAndZone(guildId, availability, options);
+  const { generation, zone, zoneType } = selectGenerationAndZone(guildId, availability, options);
   const generationNumber = generation.generationNumber;
 
   const allPokemonsInZone = getPokemonsForZone(zone.id, pokemonDb);
@@ -340,7 +342,26 @@ export async function generateRaidState(
   }
 
   const selectedPokemon = pickRandom(pokemonsInZone);
-  const difficulty = rollRaidDifficulty();
+  const adaptive = computeAdaptiveDifficulty(
+    await loadRaidDifficultyState(guildId),
+    await countActivePlayers(guildId),
+    zoneType,
+  );
+  const difficulty = adaptive.difficulty;
+  getLoggerForGuild(guildId).info(
+    {
+      event: "raid_difficulty_computed",
+      guildId,
+      difficulty,
+      zoneType,
+      expectedRegistrants: adaptive.expectedRegistrants,
+      powerPerPlayer: adaptive.powerPerPlayer,
+      pressure: adaptive.pressure,
+      randomFactor: adaptive.randomFactor,
+      zoneFactor: adaptive.zoneFactor,
+    },
+    "[RAID] Difficulté adaptative calculée",
+  );
   const raidAttackType = pickRandom(selectedPokemon.types);
   const finalStats = multiplyStats(selectedPokemon.stats, difficulty);
 
@@ -371,6 +392,8 @@ export async function generateRaidState(
     defenders: [],
     result: null,
     reward: null,
+    difficultyMode: "adaptive",
+    zoneType,
   };
 }
 

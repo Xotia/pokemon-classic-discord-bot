@@ -17,4 +17,12 @@ export interface RaidState {
   defenders: RaidDefender[];
   result: RaidResult | null;
   reward: RaidReward | null;
+  /**
+   * "adaptive" : difficulté calculée par adaptiveDifficulty (raid normal) ;
+   * "fixed" ou absent : difficulté imposée (évènements, anciens raid.json).
+   * Seuls les raids adaptatifs font évoluer l'état de difficulté du serveur.
+   */
+  difficultyMode?: "adaptive" | "fixed";
+  /** Type de zone tiré à l'ouverture (raids normaux uniquement). */
+  zoneType?: "next" | "available";
 }

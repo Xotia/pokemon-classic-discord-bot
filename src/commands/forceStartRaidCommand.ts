@@ -2,6 +2,7 @@ import { getGuildConfig } from "../config/guilds";
 import { openRaidRegistration } from "../features/raid/raidScheduler";
 import { generateRaidState } from "../features/raid/raidGenerator.service";
 import { loadRaidState } from "../features/raid/raidState.service";
+import { formatRaidDifficulty } from "../features/raid/formatRaidDifficulty";
 import { getLoggerForGuild } from "../utils/logger";
 
 export async function forceStartRaidCommand(interaction: any) {
@@ -56,7 +57,7 @@ export async function forceStartRaidCommand(interaction: any) {
     const opened = await loadRaidState(guildId);
     await interaction.editReply(
       `✅ Raid lancé : gen${opened.generation}, zone « ${opened.zone} », ` +
-        `${opened.raidPokemon?.name} (difficulté ${opened.raidPokemon?.difficulty}). L'annonce est partie dans le salon dédié.`,
+        `${opened.raidPokemon?.name} (difficulté ${formatRaidDifficulty(opened.raidPokemon?.difficulty)}). L'annonce est partie dans le salon dédié.`,
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

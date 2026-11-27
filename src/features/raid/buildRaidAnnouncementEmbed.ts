@@ -5,6 +5,7 @@ import { buildEmbed } from '../../methods/embed/buildEmbed';
 import { getPokemonByName } from '../../methods/pokemon/getPokemonByName';
 
 import { getTypeLabel } from '../../config/typeLabels';
+import { formatRaidDifficulty } from './formatRaidDifficulty';
 
 const RAID_ALERT_COLOR = 0xff3b30;
 
@@ -20,7 +21,7 @@ export async function buildRaidAnnouncementEmbed(state: RaidState, guildId: stri
   const raidPokemon = state.raidPokemon;
   const pokemonName = raidPokemon?.name ?? 'Pokémon inconnu';
   const zoneLabel = raidPokemon?.zone ?? state.zone ?? 'Zone inconnue';
-  const difficulty = raidPokemon?.difficulty ?? '?';
+  const difficulty = formatRaidDifficulty(raidPokemon?.difficulty);
   const closeTime = state.registrationClosesAt
     ? formatRaidCloseTime(state.registrationClosesAt)
     : 'Inconnue';
@@ -49,7 +50,7 @@ export async function buildRaidAnnouncementEmbed(state: RaidState, guildId: stri
   const fields: EmbedField[] = [
     {
       name: 'Difficulté',
-      value: `${difficulty}/5`,
+      value: difficulty,
       inline: true,
     },
     {
