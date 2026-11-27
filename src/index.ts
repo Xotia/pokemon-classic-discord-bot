@@ -19,6 +19,7 @@ import { inventaireCommand } from "./commands/inventaireCommand";
 import { getPity } from "./commands/getPityCommand";
 import { getRarityCommand } from "./commands/getRarityCommand";
 import { getPokemonInfoCommand } from "./commands/getPokemonInfoCommand";
+import { autocompleteGuessPokemon, guessCommand } from "./commands/guessCommand";
 
 import { startRaidScheduler } from './features/raid/raidScheduler';
 import { startMeteoriteEventScheduler } from './features/meteoriteEvent/meteoriteEventScheduler';
@@ -206,6 +207,20 @@ async function handleInteraction(interaction: Interaction) {
         } catch {
           await interaction.respond([]);
         }
+      }
+      return;
+    }
+
+    if (interaction.commandName === "guess") {
+      try {
+        const focusedOption = interaction.options.getFocused(true);
+        await interaction.respond(
+          focusedOption.name === "pokemon"
+            ? autocompleteGuessPokemon(interaction.guildId, focusedOption.value)
+            : [],
+        );
+      } catch {
+        await interaction.respond([]);
       }
       return;
     }
@@ -412,6 +427,10 @@ async function handleInteraction(interaction: Interaction) {
 
   if (interaction.commandName === "get-pokemon-info") {
     return await getPokemonInfoCommand(interaction);
+  }
+
+  if (interaction.commandName === "guess") {
+    return await guessCommand(interaction);
   }
 
   // Filet : une commande déclarée dans commandDefinitions.ts mais absente de la

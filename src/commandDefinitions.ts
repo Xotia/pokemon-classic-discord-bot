@@ -98,6 +98,17 @@ export const commands = [
     .setDescription("Affiche le taux d'apparition des Pokémon shinys.")
     .toJSON(),
   new SlashCommandBuilder()
+    .setName("guess")
+    .setDescription("Devine le Pokémon mystère du jour (évènement de Noël). Sans Pokémon : état du jour et classement.")
+    .addStringOption((option) =>
+      option
+        .setName("pokemon")
+        .setDescription("Ton essai (laisse vide pour voir les essais du jour et le classement)")
+        .setRequired(false)
+        .setAutocomplete(true),
+    )
+    .toJSON(),
+  new SlashCommandBuilder()
     .setName("help")
     .setDescription("Affiche la liste des commandes disponibles.")
     .toJSON(),
