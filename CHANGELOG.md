@@ -7,8 +7,16 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Ajouts
 
-### Évènement de Noël (1er au 25 décembre 2026, heure de Paris)
-- `src/features/christmasEvent/christmasEventConfig.ts` : dates de l'évènement en UTC (`2026-11-30T23:00:00Z` → `2026-12-25T22:59:59Z`). `CHRISTMAS_EVENT_DEBUG=1` force l'activation en dev ; en plus, une « journée » de Zarbi y dure 10 s (une lettre de plus et une capture de Zarbi toutes les 10 s depuis le démarrage du bot) une page du journal tombe à chaque capture dans sa zone, et les cooldowns de `/align-zarbi` (1 h) et de `/guess` (20 min) passent à 10 s. Les messages de cooldown affichent les secondes sous une minute.
+### Difficulté adaptative des raids, par serveur
+- La difficulté des raids normaux n'est plus tirée entre 2 et 5 : elle est calculée pour chaque serveur, `D = clamp(2, 8, N_attendu × P × T × aléa × facteurZone)`, arrondie à l'entier (`src/features/raid/adaptiveDifficulty.ts`). `N_attendu` : moyenne lissée des inscrits, plafonnée par les joueurs actifs (capture dans les 7 derniers jours). `P` : puissance par joueur apprise des raids passés. `T` : pression, qui monte après une victoire et baisse après une défaite. Aléa entre 0,85 et 1,15 ; facteur 0,85 pour un raid « nouvelle zone ».
+- Réglages regroupés dans `src/config/raidDifficultySettings.ts`.
+- État et historique des 20 derniers raids par serveur : `data/guilds/<id>/raid_difficulty.json`, mis à jour à la résolution de chaque raid normal. Un échec de mise à jour est journalisé (`raid_difficulty_update_failed`) sans bloquer le cycle du raid.
+- `RaidState` gagne `difficultyMode` (`"adaptive"` ou `"fixed"`, absent = fixe) et `zoneType`. Les raids d'évènement gardent une difficulté fixe et ne font pas évoluer l'état.
+- Script `npm run analyze:raid-difficulty` : analyse de l'historique des raids d'un serveur.
+
+### Préparation de l'évènement de Noël (actif du 1er au 25 décembre 2026, heure de Paris)
+- Code livré dans la 3.11.0 mais inactif avant le 1er décembre. Le patchnote des joueurs n'en dit rien : les nouveautés sont dans `PATCHNOTE-NOEL.md`, publié automatiquement par le bot le 1er décembre à 00h00 (voir plus bas).
+- `src/features/christmasEvent/christmasEventConfig.ts` : dates de l'évènement en UTC (`2026-11-30T23:00:00Z` → `2026-12-25T22:59:59Z`). `CHRISTMAS_EVENT_DEBUG=1` force l'activation en dev ; en plus, une « journée » de Zarbi y dure 10 s (une lettre de plus et une capture de Zarbi toutes les 10 s depuis le démarrage du bot), une page du journal tombe à chaque capture dans sa zone, et les cooldowns de `/align-zarbi` (1 h) et de `/guess` (20 min) passent à 10 s. Les messages de cooldown affichent les secondes sous une minute.
 - Bonus global ×2 sur l'XP et la chance de chromatique, dans toutes les zones, cumulé (multiplié) avec un éventuel bonus de zone : `getGlobalEventXpMultiplier` et `getGlobalEventShinyRateFactor` dans `eventZones.ts`. Les données de recherche suivant l'XP, elles doublent aussi. Raids et World Boss en profitent (`applyRaidRewards` et `applyWorldBossRewards` prennent un `now` optionnel).
 - Fichiers de données secrets, non versionnés (dépôt public) : `data/noel-secret.json` et `data/noel-journal.json`. Seuls `data/noel-secret.example.json` et `data/noel-journal.example.json`, aux valeurs factices, sont versionnés. Chargement validé ; fichier absent pendant l'évènement = erreur claire, sauf repli explicite sur l'exemple (`NOEL_EXAMPLE_FALLBACK=1`).
 - Script `npm run noel:secret` : prépare `data/noel-secret.json` sur la machine de l'admin, sans jamais afficher ni écrire de valeur en clair, et valide le fichier produit.
@@ -28,19 +36,13 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Journal du chercheur et lore quotidien
 - `/journal [page]` : pages retrouvées par le serveur. Textes dans `data/noel-journal.json`, relu à chaque appel (un fichier invalide garde l'ancien contenu). État par serveur : `data/guilds/<id>/noel_journal.json`.
+- Patchnote de l'évènement (`PATCHNOTE-NOEL.md`, à la racine, hors entrées de `PATCHNOTE.md`) publié par le bot le 1er décembre à 00h00 (Paris) dans le salon `devChannelId` (repli sur `mainChannelId`), comme `npm run send-patchnote`, découpé sous la limite Discord. Une fois par serveur, reprise à la partie manquante après un échec (`src/features/christmasEvent/noelPatchnoteScheduler.ts`, état : `data/guilds/<id>/noel_patchnote.json`). Avec `CHRISTMAS_EVENT_DEBUG=1`, publié dès le démarrage.
 - Message de lore quotidien publié dans le salon `loreChannelId` (repli sur `mainChannelId`), textes dans `data/noel-secret.json`. État : `data/guilds/<id>/noel_lore.json`.
 
 ### Clôture du 26 décembre
 - Le 26 décembre à 8h (Paris), un scheduler fige le classement de `/guess` et remet les récompenses en une écriture : bon de capture ciblée légendaire chromatique et titre « Maître du Guess 2026 » au 1er, bon chromatique (mythique ou moins) au 2e, bon non chromatique (mythique ou moins) au 3e, 5 000 données de recherche à chaque participant. Idempotent (`data/guilds/<id>/noel_closure.json` et marqueur dans le profil), annonce retentée si elle échoue.
 - Bons de capture (`Player.captureVouchers`), affichés dans `/inventaire` et utilisés par `/capture-cible bon:true` : capture cadeau, sans débit ni crédit de données ni cooldown ; le bon n'est retiré que dans l'écriture de la capture.
 - Titres de profil (`Player.titles`), affichés dans `/pokedex`.
-
-### Difficulté adaptative des raids, par serveur
-- La difficulté des raids normaux n'est plus tirée entre 2 et 5 : elle est calculée pour chaque serveur, `D = clamp(2, 8, N_attendu × P × T × aléa × facteurZone)`, arrondie à l'entier (`src/features/raid/adaptiveDifficulty.ts`). `N_attendu` : moyenne lissée des inscrits, plafonnée par les joueurs actifs (capture dans les 7 derniers jours). `P` : puissance par joueur apprise des raids passés. `T` : pression, qui monte après une victoire et baisse après une défaite. Aléa entre 0,85 et 1,15 ; facteur 0,85 pour un raid « nouvelle zone ».
-- Réglages regroupés dans `src/config/raidDifficultySettings.ts`.
-- État et historique des 20 derniers raids par serveur : `data/guilds/<id>/raid_difficulty.json`, mis à jour à la résolution de chaque raid normal. Un échec de mise à jour est journalisé (`raid_difficulty_update_failed`) sans bloquer le cycle du raid.
-- `RaidState` gagne `difficultyMode` (`"adaptive"` ou `"fixed"`, absent = fixe) et `zoneType`. Les raids d'évènement gardent une difficulté fixe et ne font pas évoluer l'état.
-- Script `npm run analyze:raid-difficulty` : analyse de l'historique des raids d'un serveur.
 
 ### Nouvelles commandes et options
 - `/guess [pokemon]`, `/journal [page]`, `/align-zarbi ___` (description et nom d'option volontairement sibyllins, absente de `/help`).

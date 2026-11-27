@@ -30,6 +30,7 @@ import { startHalloweenEventScheduler } from './features/halloweenEvent/hallowee
 import { startHalloweenWorldBossScheduler } from "./features/halloweenEvent/halloweenWorldBossScheduler";
 import { startWorldBossScheduler } from './features/worldBoss/worldBossScheduler';
 import { startNoelLoreScheduler } from "./features/christmasEvent/noelLoreScheduler";
+import { startNoelPatchnoteScheduler } from "./features/christmasEvent/noelPatchnoteScheduler";
 import { startNoelClosureScheduler } from "./features/christmasEvent/noelClosureScheduler";
 import { listActiveEventZones } from './features/events/eventZones';
 
@@ -69,6 +70,7 @@ startHalloweenEventScheduler(client);
 startHalloweenWorldBossScheduler(client);
 startWorldBossScheduler(client);
 startNoelLoreScheduler(client);
+startNoelPatchnoteScheduler(client);
 startNoelClosureScheduler(client);
 
 client.on(Events.Error, (error) => {
