@@ -10,7 +10,7 @@
  */
 
 import fs from 'node:fs';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi, afterEach } from 'vitest';
 import type { Client } from 'discord.js';
 
 vi.mock('../../src/utils/logger', () => ({
@@ -270,6 +270,16 @@ beforeEach(async () => {
   fs.rmSync(tmp.historyFile, { force: true });
   seedPlayers();
   await resetWorldBossState();
+});
+
+// Horloge figée hors de toute fenêtre d'évènement : sans cela, le bonus de Noël
+// (×2 en décembre) fausserait les gains attendus selon le jour où tourne la suite.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-06-01T12:00:00Z'));
+});
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('world boss bout-en-bout sur deux serveurs', () => {

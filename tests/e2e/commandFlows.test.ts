@@ -10,7 +10,7 @@
  * PINNED BUGS: none found at time of authoring.
  */
 
-import { describe, it, expect, vi, beforeAll, afterAll, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeAll, afterAll, beforeEach, afterEach } from "vitest";
 import fs from "fs";
 
 // ─── mocks (hoisted by vitest before any import) ────────────────────────────
@@ -187,6 +187,16 @@ async function clearPlayers(): Promise<void> {
 }
 
 // ─── test suite ──────────────────────────────────────────────────────────────
+
+// Horloge figée hors de toute fenêtre d'évènement : sans cela, le bonus de Noël
+// (×2 en décembre) fausserait les gains attendus selon le jour où tourne la suite.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-06-01T12:00:00Z"));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe("E2E command flows (isolated guild: e2e-test-guild)", () => {
   beforeAll(() => {

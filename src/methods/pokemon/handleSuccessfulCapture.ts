@@ -26,7 +26,7 @@ export async function handleSuccessfulCapture(
   random: () => number = Math.random,
   now: Date = new Date(),
 ) {
-  const isShiny = isThePokemonGonnaBeShiny(guildId, zone);
+  const isShiny = isThePokemonGonnaBeShiny(guildId, zone, now);
   const trainerName = player.name;
 
   const currentXp = typeof player.xp === "number" ? player.xp : 0;
@@ -36,7 +36,7 @@ export async function handleSuccessfulCapture(
     getCapturedPokemonHp(guildId, pokemonCatched.id),
     rarity,
     isShiny,
-    getEventXpMultiplier(zone),
+    getEventXpMultiplier(zone, now),
   );
   // Concours : seule cette voie (/capture) compte, jamais la capture ciblée ni les cadeaux admin.
   const countsForContest = isContestCapture(zone, now);

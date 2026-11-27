@@ -11,6 +11,11 @@ import {
   HALLOWEEN_ZONE_LABEL,
   isHalloweenEventActive,
 } from "../halloweenEvent/halloweenEventConfig";
+import {
+  CHRISTMAS_SHINY_RATE_FACTOR,
+  CHRISTMAS_XP_MULTIPLIER,
+  isChristmasEventActive,
+} from "../christmasEvent/christmasEventConfig";
 
 export interface EventZone {
   zoneId: string;
@@ -87,10 +92,25 @@ export function getEventCooldownFactor(zoneId?: string, now?: Date): number {
   return (zoneId && findActiveEventZone(zoneId, now)?.cooldownFactor) || 1;
 }
 
+/**
+ * Bonus global (toutes zones, raids, World Boss) : l'évènement de Noël.
+ * Hors fenêtre, facteur neutre.
+ */
+export function getGlobalEventXpMultiplier(now?: Date): number {
+  return isChristmasEventActive(now) ? CHRISTMAS_XP_MULTIPLIER : 1;
+}
+
+export function getGlobalEventShinyRateFactor(now?: Date): number {
+  return isChristmasEventActive(now) ? CHRISTMAS_SHINY_RATE_FACTOR : 1;
+}
+
+// Bonus de zone et bonus global se multiplient : Manoir (×2) pendant Noël (×2) = ×4.
 export function getEventXpMultiplier(zoneId?: string, now?: Date): number {
-  return (zoneId && findActiveEventZone(zoneId, now)?.xpMultiplier) || 1;
+  const zoneFactor = (zoneId && findActiveEventZone(zoneId, now)?.xpMultiplier) || 1;
+  return zoneFactor * getGlobalEventXpMultiplier(now);
 }
 
 export function getEventShinyRateFactor(zoneId?: string, now?: Date): number {
-  return (zoneId && findActiveEventZone(zoneId, now)?.shinyRateFactor) || 1;
+  const zoneFactor = (zoneId && findActiveEventZone(zoneId, now)?.shinyRateFactor) || 1;
+  return zoneFactor * getGlobalEventShinyRateFactor(now);
 }

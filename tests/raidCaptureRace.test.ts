@@ -171,6 +171,16 @@ function buildRaidState(): any {
   };
 }
 
+// Horloge figée hors de toute fenêtre d'évènement : sans cela, le bonus de Noël
+// (×2 en décembre) fausserait les gains attendus selon le jour où tourne la suite.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-06-01T12:00:00Z"));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe("raid reward / capture race on players.json (lost update)", () => {
   beforeEach(() => {
     fs.mkdirSync(guildDir(GUILD_ID), { recursive: true });
