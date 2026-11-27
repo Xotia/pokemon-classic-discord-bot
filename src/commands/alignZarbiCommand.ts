@@ -27,6 +27,8 @@ export const ALIGN_ZARBI_MESSAGES = {
   empty: "Les Zarbi ne reconnaissent que les lettres.",
   alreadySolved: "Les Zarbi t'ont déjà livré leur secret.",
   wrong: "Les Zarbi s'alignent un instant… puis se dispersent sans un bruit. Ils ne se réaligneront pas avant une heure.",
+  /** Répétition (CHRISTMAS_EVENT_DEBUG=1) : cooldown de 10 s. */
+  wrongDebug: "Les Zarbi s'alignent un instant… puis se dispersent sans un bruit. Ils ne se réaligneront pas avant 10 secondes.",
   first: "Les Zarbi s'illuminent ! Personne avant toi sur ce serveur n'avait percé leur secret.",
   follower: "Les Zarbi s'illuminent à nouveau. Leur secret est aussi le tien.",
   rewardError:
@@ -34,8 +36,12 @@ export const ALIGN_ZARBI_MESSAGES = {
 } as const;
 
 export function formatAlignZarbiDuration(ms: number): string {
+  if (ms < 60000) {
+    const seconds = Math.max(1, Math.ceil(ms / 1000));
+    return seconds === 1 ? "1 seconde" : `${seconds} secondes`;
+  }
   const minutes = Math.ceil(ms / 60000);
-  return minutes <= 1 ? "moins d'une minute" : `${minutes} minutes`;
+  return minutes === 1 ? "1 minute" : `${minutes} minutes`;
 }
 
 /** Texte de la réponse pour tout résultat autre qu'une réussite. */
@@ -53,7 +59,7 @@ export function buildAlignZarbiMessage(attempt: Exclude<AlignZarbiAttempt, { kin
     case "cooldown":
       return `Les Zarbi sont encore dispersés. Ils se réaligneront dans ${formatAlignZarbiDuration(attempt.remainingMs)}.`;
     case "wrong":
-      return ALIGN_ZARBI_MESSAGES.wrong;
+      return process.env.CHRISTMAS_EVENT_DEBUG === "1" ? ALIGN_ZARBI_MESSAGES.wrongDebug : ALIGN_ZARBI_MESSAGES.wrong;
   }
 }
 

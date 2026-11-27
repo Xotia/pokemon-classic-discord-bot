@@ -40,7 +40,9 @@ export function describeAlignZarbiAttempt(attempt: AlignZarbiAttempt): string {
     case "missing-letters":
       return `lettres manquantes : ${attempt.missing.join(", ")}`;
     case "cooldown":
-      return `cooldown (${Math.ceil(attempt.remainingMs / 60000)} min restantes)`;
+      return attempt.remainingMs < 60000
+        ? `cooldown (${Math.ceil(attempt.remainingMs / 1000)} s restantes)`
+        : `cooldown (${Math.ceil(attempt.remainingMs / 60000)} min restantes)`;
     case "wrong":
       return "mauvais mot";
     case "solved":

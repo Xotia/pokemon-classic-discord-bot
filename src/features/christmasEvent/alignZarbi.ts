@@ -22,6 +22,14 @@ export function getMissingLettersForWord(normalizedWord: string, player: Pick<Pl
   return [...new Set(normalizedWord.split(""))].filter((l) => !owned.has(l)).sort();
 }
 
+/** Répétition (`CHRISTMAS_EVENT_DEBUG=1`) : 10 s entre deux tentatives comparées. */
+export const ALIGN_ZARBI_DEBUG_COOLDOWN_MS = 10 * 1000;
+
+/** Cooldown en vigueur : 1 h, ou 10 s en répétition. */
+export function getAlignZarbiCooldownMs(): number {
+  return process.env.CHRISTMAS_EVENT_DEBUG === "1" ? ALIGN_ZARBI_DEBUG_COOLDOWN_MS : ALIGN_ZARBI_COOLDOWN_MS;
+}
+
 /** Temps restant (ms) avant la prochaine tentative comparée ; 0 si possible. */
 export function getAlignZarbiCooldownRemaining(
   player: Pick<Player, "lastAlignZarbiAt">,
@@ -29,7 +37,7 @@ export function getAlignZarbiCooldownRemaining(
 ): number {
   const last = player.lastAlignZarbiAt;
   if (typeof last !== "number") return 0;
-  return Math.max(0, last + ALIGN_ZARBI_COOLDOWN_MS - now.getTime());
+  return Math.max(0, last + getAlignZarbiCooldownMs() - now.getTime());
 }
 
 export type AlignZarbiReward = "first" | "follower";

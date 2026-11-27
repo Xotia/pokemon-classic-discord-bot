@@ -65,6 +65,7 @@ import {
   ALIGN_ZARBI_COOLDOWN_MS,
   UNOWN_DECIPHERER_TITLE,
   addPlayerTitle,
+  getAlignZarbiCooldownMs,
   getAlignZarbiCooldownRemaining,
   getMissingLettersForWord,
   pickFollowerRewardPokemon,
@@ -366,6 +367,38 @@ describe("/align-zarbi (commande)", () => {
     const a = fakeInteraction("p0", TEST_WORD);
     await alignZarbiCommand(a as any);
     expect(replyText(a)).toBe("Les Zarbi sont encore dispersés. Ils se réaligneront dans 40 minutes.");
+  });
+
+  describe("répétition (CHRISTMAS_EVENT_DEBUG=1) : cooldown de 10 s", () => {
+    afterEach(() => {
+      delete process.env.CHRISTMAS_EVENT_DEBUG;
+    });
+
+    it("10 s entre deux essais comparés, message adapté", async () => {
+      process.env.CHRISTMAS_EVENT_DEBUG = "1";
+      expect(getAlignZarbiCooldownMs()).toBe(10_000);
+
+      const first = fakeInteraction("p0", "CHAT");
+      await alignZarbiCommand(first as any);
+      expect(replyText(first)).toBe(ALIGN_ZARBI_MESSAGES.wrongDebug);
+
+      vi.setSystemTime(new Date(NOW.getTime() + 4_000));
+      const early = fakeInteraction("p0", "LUNE");
+      await alignZarbiCommand(early as any);
+      expect(replyText(early)).toBe("Les Zarbi sont encore dispersés. Ils se réaligneront dans 6 secondes.");
+
+      vi.setSystemTime(new Date(NOW.getTime() + 10_000));
+      const later = fakeInteraction("p0", TEST_WORD);
+      await alignZarbiCommand(later as any);
+      expect(replyText(later)).toBe(ALIGN_ZARBI_MESSAGES.first);
+    });
+
+    it("sans le flag : toujours 1 h", () => {
+      expect(getAlignZarbiCooldownMs()).toBe(ALIGN_ZARBI_COOLDOWN_MS);
+      expect(getAlignZarbiCooldownRemaining({ lastAlignZarbiAt: NOW.getTime() }, new Date(NOW.getTime() + 10_000))).toBe(
+        ALIGN_ZARBI_COOLDOWN_MS - 10_000,
+      );
+    });
   });
 
   describe("journal admin des essais", () => {

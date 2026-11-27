@@ -5,6 +5,14 @@ import { GuessPokemon } from "./guessData";
 /** D5 : délai entre deux essais d'un même joueur. */
 export const GUESS_COOLDOWN_MS = 20 * 60 * 1000;
 
+/** Répétition (`CHRISTMAS_EVENT_DEBUG=1`) : 10 s entre deux essais. */
+export const GUESS_DEBUG_COOLDOWN_MS = 10 * 1000;
+
+/** Cooldown en vigueur : 20 min, ou 10 s en répétition. */
+export function getGuessCooldownMs(): number {
+  return process.env.CHRISTMAS_EVENT_DEBUG === "1" ? GUESS_DEBUG_COOLDOWN_MS : GUESS_COOLDOWN_MS;
+}
+
 export type EqualityHint = "equal" | "different";
 /** Position du Pokémon mystère par rapport à l'essai : `higher` = le mystère est plus grand / plus lourd. */
 export type SizeHint = "equal" | "higher" | "lower";
@@ -238,8 +246,9 @@ export function playGuess(
   const last = rolled.lastGuessAt[userId];
   if (last) {
     const elapsed = now.getTime() - new Date(last).getTime();
-    if (elapsed < GUESS_COOLDOWN_MS) {
-      return { state: rolled, outcome: { kind: "cooldown", remainingMs: GUESS_COOLDOWN_MS - elapsed } };
+    const cooldownMs = getGuessCooldownMs();
+    if (elapsed < cooldownMs) {
+      return { state: rolled, outcome: { kind: "cooldown", remainingMs: cooldownMs - elapsed } };
     }
   }
 

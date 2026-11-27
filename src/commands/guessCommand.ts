@@ -97,9 +97,13 @@ function nameOf(id: number): string {
   return getGuessPokemon(id)?.name ?? `#${id}`;
 }
 
-function formatDuration(ms: number): string {
+export function formatDuration(ms: number): string {
+  if (ms < 60000) {
+    const seconds = Math.max(1, Math.ceil(ms / 1000));
+    return seconds === 1 ? "1 seconde" : `${seconds} secondes`;
+  }
   const minutes = Math.ceil(ms / 60000);
-  return minutes <= 1 ? "moins d'une minute" : `${minutes} minutes`;
+  return minutes === 1 ? "1 minute" : `${minutes} minutes`;
 }
 
 function previousReveal(previous: GuessDay | null): string | null {

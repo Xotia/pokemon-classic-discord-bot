@@ -10,6 +10,7 @@ import {
   getGuessParticipants,
   getGuessPodium,
   GUESS_COOLDOWN_MS,
+  getGuessCooldownMs,
   GuessState,
   parisDayKey,
   playGuess,
@@ -18,6 +19,7 @@ import {
 } from "../src/features/guess/guessGame";
 import { loadGuessState, updateGuessState } from "../src/features/guess/guessState.service";
 import { guildDir } from "../src/config/paths";
+import { formatDuration } from "../src/commands/guessCommand";
 
 function mon(id: number, over: Partial<GuessPokemon> = {}): GuessPokemon {
   return {
@@ -181,6 +183,23 @@ describe("playGuess", () => {
       const r = play(s1, { userId: "u2", guess: OTHER, now: new Date(DURING.getTime() + MIN) });
       expect(r.outcome.kind).toBe("wrong");
     });
+
+    it("CHRISTMAS_EVENT_DEBUG=1 : 10 s au lieu de 20 minutes", () => {
+      process.env.CHRISTMAS_EVENT_DEBUG = "1";
+      expect(getGuessCooldownMs()).toBe(10_000);
+      const s1 = play(createEmptyGuessState(), { userId: "u1", guess: OTHER, now: DURING }).state;
+      const early = play(s1, { userId: "u1", guess: OTHER, now: new Date(DURING.getTime() + 4_000) });
+      expect(early.outcome).toEqual({ kind: "cooldown", remainingMs: 6_000 });
+      const later = play(s1, { userId: "u1", guess: OTHER, now: new Date(DURING.getTime() + 10_000) });
+      expect(later.outcome.kind).toBe("wrong");
+    });
+  });
+
+  it("durée du cooldown affichée en secondes sous une minute", () => {
+    expect(formatDuration(6_000)).toBe("6 secondes");
+    expect(formatDuration(500)).toBe("1 seconde");
+    expect(formatDuration(60_000)).toBe("1 minute");
+    expect(formatDuration(19 * MIN + 1)).toBe("20 minutes");
   });
 
   describe("bonne réponse", () => {
