@@ -168,6 +168,12 @@ export const commands = [
         )
         .setRequired(false),
     )
+    .addBooleanOption((option) =>
+      option
+        .setName("bon")
+        .setDescription("true : utilise un bon de capture offert (podium de Noël), sans coût")
+        .setRequired(false),
+    )
     .toJSON(),
   new SlashCommandBuilder()
     .setName("capture-cible-admin")
@@ -303,4 +309,10 @@ export const commands = [
         .setMinValue(1),
     )
     .toJSON(),
+  // --- Noël 2026, étape 8 : clôture forcée (admin, dev) ---
+  new SlashCommandBuilder()
+    .setName("noel-force-cloture")
+    .setDescription("[Admin] Clôture l'évènement de Noël : podium /guess et récompenses (une seule fois).")
+    .toJSON(),
+  // --- fin clôture de Noël ---
 ];

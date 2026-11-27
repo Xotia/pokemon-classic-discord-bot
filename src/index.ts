@@ -22,6 +22,7 @@ import { getPokemonInfoCommand } from "./commands/getPokemonInfoCommand";
 import { autocompleteGuessPokemon, guessCommand } from "./commands/guessCommand";
 import { alignZarbiCommand } from "./commands/alignZarbiCommand";
 import { journalCommand } from "./commands/journalCommand";
+import { noelForceClotureCommand } from "./commands/noelForceClotureCommand";
 
 import { startRaidScheduler } from './features/raid/raidScheduler';
 import { startMeteoriteEventScheduler } from './features/meteoriteEvent/meteoriteEventScheduler';
@@ -29,6 +30,7 @@ import { startHalloweenEventScheduler } from './features/halloweenEvent/hallowee
 import { startHalloweenWorldBossScheduler } from "./features/halloweenEvent/halloweenWorldBossScheduler";
 import { startWorldBossScheduler } from './features/worldBoss/worldBossScheduler';
 import { startNoelLoreScheduler } from "./features/christmasEvent/noelLoreScheduler";
+import { startNoelClosureScheduler } from "./features/christmasEvent/noelClosureScheduler";
 import { listActiveEventZones } from './features/events/eventZones';
 
 import { raidCommand } from "./commands/raidCommand";
@@ -67,6 +69,7 @@ startHalloweenEventScheduler(client);
 startHalloweenWorldBossScheduler(client);
 startWorldBossScheduler(client);
 startNoelLoreScheduler(client);
+startNoelClosureScheduler(client);
 
 client.on(Events.Error, (error) => {
   logger.error({ err: error }, "❌ Erreur client Discord non gérée");
@@ -457,6 +460,12 @@ async function handleInteraction(interaction: Interaction) {
   if (interaction.commandName === "journal") {
     return await journalCommand(interaction);
   }
+
+  // --- Noël 2026, étape 8 : clôture forcée ---
+  if (interaction.commandName === "noel-force-cloture") {
+    return await noelForceClotureCommand(interaction);
+  }
+  // --- fin clôture de Noël ---
 
   // Filet : une commande déclarée dans commandDefinitions.ts mais absente de la
   // chaîne ci-dessus tombait jusqu'ici et la fonction retournait sans jamais

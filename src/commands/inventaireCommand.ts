@@ -6,6 +6,8 @@ import {
   getOwnedUnownLetters,
   isUnownDailyAccessActive,
 } from "../features/christmasEvent/unownLetters";
+import { describeVoucher, getCaptureVouchers } from "../features/christmasEvent/captureVouchers";
+import { rarityList } from "../config/rarity";
 
 export async function inventaireCommand(interaction: any) {
   await interaction.deferReply();
@@ -22,7 +24,9 @@ export async function inventaireCommand(interaction: any) {
   const showUnown =
     player != null && (isUnownDailyAccessActive() || getOwnedUnownLetters(player).length > 1);
 
-  if (owned.length === 0 && !showUnown) {
+  const vouchers = getCaptureVouchers(player ?? undefined);
+
+  if (owned.length === 0 && !showUnown && vouchers.length === 0) {
     await interaction.editReply("🎒 Ton inventaire est vide pour l'instant.");
     return;
   }
@@ -39,6 +43,15 @@ export async function inventaireCommand(interaction: any) {
 
   if (showUnown && player) {
     embed.addFields({ name: "🔤 Lettres de Zarbi", value: formatUnownLetters(player), inline: false });
+  }
+
+  if (vouchers.length > 0) {
+    const label = (r: string) => rarityList.find((x) => x.rarity === r)?.french ?? r;
+    embed.addFields({
+      name: "🎟️ Bons de capture (`/capture-cible bon: True`)",
+      value: vouchers.map((v) => `- ${describeVoucher(v, label)}`).join("\n"),
+      inline: false,
+    });
   }
 
   await interaction.editReply({ embeds: [embed] });

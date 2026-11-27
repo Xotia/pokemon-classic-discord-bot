@@ -10,6 +10,7 @@ import { getEventXpMultiplier } from "../../features/events/eventZones";
 import { Player } from "../../types/Player";
 import { Pokemon } from "../../types/Pokemon";
 import { Rarity } from "../../config/rarity";
+import { consumeCaptureVoucher } from "../../features/christmasEvent/captureVouchers";
 
 export interface GrantCapturedPokemonParams {
   guildId: string;
@@ -27,6 +28,19 @@ export interface GrantCapturedPokemonParams {
    * recherche ne sont ni débitées ni créditées.
    */
   cost: number | null;
+  /**
+   * Bon de capture à consommer dans la même écriture que la capture. Absent du
+   * profil (déjà utilisé) : `VoucherUnavailableError`, rien n'est enregistré.
+   */
+  consumeVoucherId?: string;
+}
+
+/** Le bon demandé n'est plus dans le profil (déjà consommé). */
+export class VoucherUnavailableError extends Error {
+  constructor(public readonly voucherId: string) {
+    super(`Bon de capture ${voucherId} indisponible`);
+    this.name = "VoucherUnavailableError";
+  }
 }
 
 export interface GrantCapturedPokemonResult {
@@ -48,7 +62,7 @@ export interface GrantCapturedPokemonResult {
 export async function grantCapturedPokemon(
   params: GrantCapturedPokemonParams,
 ): Promise<GrantCapturedPokemonResult> {
-  const { guildId, userId, fallbackName, pokemon, rarity, isShiny, zone, cost } = params;
+  const { guildId, userId, fallbackName, pokemon, rarity, isShiny, zone, cost, consumeVoucherId } = params;
 
   const players = await readPlayers(guildId);
   const playerSnapshot = players[userId];
@@ -67,6 +81,10 @@ export async function grantCapturedPokemon(
   let newLevel = playerSnapshot.level ?? 1;
 
   await updatePlayer(guildId, userId, (fresh) => {
+    // Avant toute mutation : un bon déjà consommé annule la capture entière.
+    if (consumeVoucherId !== undefined && !consumeCaptureVoucher(fresh, consumeVoucherId)) {
+      throw new VoucherUnavailableError(consumeVoucherId);
+    }
     const xpGain = addXp(fresh.xp ?? 0, gainedXp);
     fresh.xp = xpGain.xp;
     fresh.level = xpGain.level;
