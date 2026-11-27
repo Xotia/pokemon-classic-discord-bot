@@ -47,6 +47,8 @@ npm run start
 | `npm run deploy:dev:clear` | Supprime les commandes guild-scoped (a faire une fois que le deploiement global a propage, pour eviter les doublons dans le picker Discord) |
 | `npm run get-last-update` | Affiche la date de la derniere mise a jour deployee |
 | `npm run send-patchnote` | Envoie la derniere entree de `PATCHNOTE.md` en embed sur les salons dev de chaque serveur |
+| `npm run noel:secret` | Prepare `data/noel-secret.json` (non versionne) : saisie masquee, hash, validation. `-- --verifier` controle un fichier existant |
+| `npm run dev:horloge` | Lance le bot en dev avec une date simulee (`NOEL_FAKE_NOW`, fuseau obligatoire), pour repeter un evenement |
 
 ### Simulation et QA
 

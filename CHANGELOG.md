@@ -3,6 +3,50 @@
 Tous les changements notables du **Pokémon Classic Discord Bot** sont documentés ici.  
 Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [3.11.0] - 2026-11-30
+
+## Ajouts
+
+### Évènement de Noël (1er au 25 décembre 2026, heure de Paris)
+- `src/features/christmasEvent/christmasEventConfig.ts` : dates de l'évènement en UTC (`2026-11-30T23:00:00Z` → `2026-12-25T22:59:59Z`). `CHRISTMAS_EVENT_DEBUG=1` force l'activation en dev.
+- Bonus global ×2 sur l'XP et la chance de chromatique, dans toutes les zones, cumulé (multiplié) avec un éventuel bonus de zone : `getGlobalEventXpMultiplier` et `getGlobalEventShinyRateFactor` dans `eventZones.ts`. Les données de recherche suivant l'XP, elles doublent aussi. Raids et World Boss en profitent (`applyRaidRewards` et `applyWorldBossRewards` prennent un `now` optionnel).
+- Fichiers de données secrets, non versionnés (dépôt public) : `data/noel-secret.json` et `data/noel-journal.json`. Seuls `data/noel-secret.example.json` et `data/noel-journal.example.json`, aux valeurs factices, sont versionnés. Chargement validé ; fichier absent pendant l'évènement = erreur claire, sauf repli explicite sur l'exemple (`NOEL_EXAMPLE_FALLBACK=1`).
+- Script `npm run noel:secret` : prépare `data/noel-secret.json` sur la machine de l'admin, sans jamais afficher ni écrire de valeur en clair, et valide le fichier produit.
+- Script `npm run dev:horloge` : lance le bot en dev avec une horloge décalée (`NOEL_FAKE_NOW`), pour répéter l'évènement avant décembre. Outil de développement uniquement.
+
+### Lettres de Zarbi
+- Profil : `unownLetters` (A offerte à tous, profils existants migrés au démarrage) et `lastUnownCaptureDay`.
+- Une lettre se débloque par jour du 1er au 25 décembre. Une fois par jour, une capture dans les Ruines archéologiques donne une lettre débloquée que le joueur n'a pas encore. Ruines verrouillées : accès scellé, une capture par jour, lettre uniquement. Ruines débloquées : la première capture du jour donne la lettre, les suivantes suivent le tirage normal. La capture de lettre consomme le cooldown et rapporte l'XP d'un commun. Continue après décembre.
+- Lettres affichées dans `/inventaire`.
+
+### `/guess`
+- Un Pokémon par jour et par serveur, tiré parmi les générations 1 à 3, commun à tous les joueurs ; nouveau tirage à minuit (Paris). Indices : types, génération, habitat, couleur, stade d'évolution, taille et poids (plus grand ou plus petit). Essais publics, cooldown de 20 minutes par joueur.
+- Le premier qui trouve gagne 1 point et clôt la partie du jour. Classement de l'évènement (égalité départagée par l'instant où le score a été atteint), affiché par `/guess` sans option. Après le 25 décembre, le jeu continue sans points.
+- Données dans `data/pokemon-guess.json` (versionné), générées par `npm run generate-guess-data` depuis PokéAPI : le bot n'appelle pas PokéAPI en production.
+- État par serveur : `data/guilds/<id>/noel_guess.json`.
+
+### Journal du chercheur et lore quotidien
+- `/journal [page]` : pages retrouvées par le serveur. Textes dans `data/noel-journal.json`, relu à chaque appel (un fichier invalide garde l'ancien contenu). État par serveur : `data/guilds/<id>/noel_journal.json`.
+- Message de lore quotidien publié dans le salon `loreChannelId` (repli sur `mainChannelId`), textes dans `data/noel-secret.json`. État : `data/guilds/<id>/noel_lore.json`.
+
+### Clôture du 26 décembre
+- Le 26 décembre à 8h (Paris), un scheduler fige le classement de `/guess` et remet les récompenses en une écriture : bon de capture ciblée légendaire chromatique et titre « Maître du Guess 2026 » au 1er, bon chromatique (mythique ou moins) au 2e, bon non chromatique (mythique ou moins) au 3e, 5 000 données de recherche à chaque participant. Idempotent (`data/guilds/<id>/noel_closure.json` et marqueur dans le profil), annonce retentée si elle échoue.
+- Bons de capture (`Player.captureVouchers`), affichés dans `/inventaire` et utilisés par `/capture-cible bon:true` : capture cadeau, sans débit ni crédit de données ni cooldown ; le bon n'est retiré que dans l'écriture de la capture.
+- Titres de profil (`Player.titles`), affichés dans `/pokedex`.
+
+### Nouvelles commandes et options
+- `/guess [pokemon]`, `/journal [page]`, `/align-zarbi` (description volontairement sibylline, absente de `/help`).
+- `/noel-force-cloture` (réservée à `ADMIN_ID`) : même chemin que le scheduler, refusée avant la fin de l'évènement sauf avec `CHRISTMAS_EVENT_DEBUG=1`.
+- Option `bon` sur `/capture-cible`.
+
+## Modifications
+- Le cœur de la capture cadeau est extrait de `handleTargetedCapture` dans `grantCapturedPokemon` (comportement inchangé).
+- `/help` mentionne `/journal`.
+- Numéro de version : 3.10.0 → 3.11.0.
+- **Commandes à redéployer** (`npm run deploy`) : `/guess`, `/journal`, `/align-zarbi`, `/noel-force-cloture` et l'option `bon` de `/capture-cible`.
+
+---
+
 # [3.10.0] - 2026-10-29
 
 ## Ajouts

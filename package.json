@@ -1,6 +1,6 @@
 {
   "name": "pokemon-classic-discord-bot",
-  "version": "3.10.0",
+  "version": "3.11.0",
   "description": "",
   "main": "index.ts",
   "scripts": {
@@ -35,7 +35,9 @@
     "sync-env": "ts-node src/scripts/sync-env.ts",
     "raid-sim:build": "npx ts-node src/scripts/raid-tools/buildRaidSimulator.ts",
     "raid-sim": "npm run raid-sim:build && node tools/raid-simulator/server.js",
-    "generate-guess-data": "npx ts-node src/scripts/gen-json/generateGuessData.ts"
+    "generate-guess-data": "npx ts-node src/scripts/gen-json/generateGuessData.ts",
+    "noel:secret": "npx ts-node src/scripts/noel/createNoelSecret.ts",
+    "dev:horloge": "npx ts-node -r ./src/scripts/dev/fakeClock.ts src/index.ts"
   },
   "keywords": [],
   "author": "",
