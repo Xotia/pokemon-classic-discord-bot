@@ -16,6 +16,7 @@ export async function helpCommand(interaction: any) {
             { name: '/zone-progression', value: 'Affiche ta progression sur toutes les zones, ou sur une zone donnée.' },
             { name: '/leaderboard', value: 'Affiche le classement des joueurs' },
             { name: '/concours', value: 'Affiche ton score, ton rang et le top 10 du concours de capture d\'Halloween (Manoir hanté).' },
+            { name: '/guess', value: 'Évènement de Noël : devine le Pokémon mystère du jour (gen 1 à 3), commun au serveur. Essais publics, un toutes les 20 minutes. Le premier qui trouve gagne 1 point. Sans Pokémon : essais du jour et classement.' },
             { name: '/inventaire', value: 'Affiche les objets que tu possèdes (citrouilles...).' },
             { name: '/cheat', value: 'Commande de triche à utiliser à vos risques et périls.' },
             { name: '/get-shiny-rate', value: 'Affiche le taux d\'apparition des pokemon shinys.' },
