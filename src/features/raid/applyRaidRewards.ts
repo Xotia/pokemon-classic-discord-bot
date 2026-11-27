@@ -12,12 +12,17 @@ import {
   isMeteoriteEventActive,
   METEORITE_XP_MULTIPLIER,
 } from "../../features/meteoriteEvent/meteoriteEventConfig";
+import { getGlobalEventXpMultiplier } from "../../features/events/eventZones";
 
 function pickRandomElement<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)];
 }
 
-export async function applyRaidRewards(state: RaidState, guildId: string): Promise<RaidReward> {
+export async function applyRaidRewards(
+  state: RaidState,
+  guildId: string,
+  now: Date = new Date(),
+): Promise<RaidReward> {
   const logger = getLoggerForGuild(guildId);
 
   if (!state.result?.success || !state.raidPokemon) {
@@ -27,9 +32,11 @@ export async function applyRaidRewards(state: RaidState, guildId: string): Promi
 
   const bossHp = state.raidPokemon.baseStats.hp;
   let xpReward = bossHp * 10;
-  if (state.generation === null && isMeteoriteEventActive()) {
+  if (state.generation === null && isMeteoriteEventActive(now)) {
     xpReward *= METEORITE_XP_MULTIPLIER;
   }
+  // Noël (D12) : XP et données de recherche doublées, cumulé avec la Météorite.
+  xpReward *= getGlobalEventXpMultiplier(now);
 
   const participantIds = state.defenders.map((d) => d.userId);
   const luckyUserId = pickRandomElement(participantIds);

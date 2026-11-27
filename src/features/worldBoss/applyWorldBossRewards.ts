@@ -5,6 +5,7 @@ import { groupDefendersByGuild } from './buildWorldBossTeamEmbed';
 import { PlayersRecord } from '../../types/Player';
 import { WorldBossReward } from '../../types/worldBoss/WorldBossReward';
 import { WorldBossState } from '../../types/worldBoss/WorldBossState';
+import { getGlobalEventXpMultiplier } from '../events/eventZones';
 
 /**
  * Le world boss est hebdomadaire, mondial et à sens unique (pas de capture, pas
@@ -29,7 +30,10 @@ const NO_REWARD: WorldBossReward = {
  * Un joueur dont le profil a disparu du serveur est ignoré : il ne doit pas
  * faire échouer les gains des autres.
  */
-export async function applyWorldBossRewards(state: WorldBossState): Promise<WorldBossReward> {
+export async function applyWorldBossRewards(
+  state: WorldBossState,
+  now: Date = new Date(),
+): Promise<WorldBossReward> {
   const boss = state.boss;
 
   if (!state.result?.success || !boss) {
@@ -41,7 +45,9 @@ export async function applyWorldBossRewards(state: WorldBossState): Promise<Worl
   }
 
   // Les PV finaux du boss servent aux deux ressources, comme pour le raid.
-  const rewardPerPlayer = boss.baseStats.hp * boss.difficulty * WORLD_BOSS_REWARD_MULTIPLIER;
+  // Noël (D12) : XP et données de recherche doublées.
+  const rewardPerPlayer =
+    boss.baseStats.hp * boss.difficulty * WORLD_BOSS_REWARD_MULTIPLIER * getGlobalEventXpMultiplier(now);
   const rewardedUserIds: string[] = [];
 
   for (const group of groupDefendersByGuild(state.defenders)) {

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi, afterEach } from 'vitest';
 
 vi.mock('../../src/utils/logger', () => ({
   default: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
@@ -92,6 +92,16 @@ beforeEach(() => {
   fs.mkdirSync(tmp.dir, { recursive: true });
 });
 
+// Horloge figée hors de toute fenêtre d'évènement : sans cela, le bonus de Noël
+// (×2 en décembre) fausserait les gains attendus selon le jour où tourne la suite.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-06-01T12:00:00Z'));
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe('applyWorldBossRewards', () => {
   it('crédite les participants dans les players.json de leurs serveurs respectifs', async () => {
     writePlayers('g1', { u1: makePlayer('Sacha'), u2: makePlayer('Ondine', { xp: 500 }) });
@@ -155,5 +165,34 @@ describe('applyWorldBossRewards', () => {
     await applyWorldBossRewards(resolvedState(true, [makeDefender('u1', 'g1')]));
 
     expect(readPlayersFile('g1').u1).toMatchObject({ researchData: REWARD, worldBossWins: 1 });
+  });
+});
+
+describe('applyWorldBossRewards pendant Noël (D12)', () => {
+  it('double XP et données de recherche dans la fenêtre de Noël', async () => {
+    writePlayers('g1', { u1: makePlayer('Sacha') });
+
+    const reward = await applyWorldBossRewards(
+      resolvedState(true, [makeDefender('u1', 'g1')]),
+      new Date('2026-12-12T12:00:00Z'),
+    );
+
+    expect(reward.rewardPerPlayer).toBe(REWARD * 2);
+    expect(readPlayersFile('g1').u1).toMatchObject({
+      xp: addXp(0, REWARD * 2).xp,
+      researchData: REWARD * 2,
+    });
+  });
+
+  it('ne double rien après la fin de l’évènement', async () => {
+    writePlayers('g1', { u1: makePlayer('Sacha') });
+
+    const reward = await applyWorldBossRewards(
+      resolvedState(true, [makeDefender('u1', 'g1')]),
+      new Date('2026-12-25T23:00:00Z'),
+    );
+
+    expect(reward.rewardPerPlayer).toBe(REWARD);
+    expect(readPlayersFile('g1').u1.researchData).toBe(REWARD);
   });
 });
