@@ -41,6 +41,10 @@ import { TYPE_LABELS } from "./config/typeLabels";
 import { getRaidInfo } from "./commands/getRaidInfo";
 import { playersDb } from "./config/paths";
 import { loadGuildRegistry, getGuildConfig, ensureGuildDataFiles } from "./config/guilds";
+import {
+  getSealedUnownZoneSuggestion,
+  migrateUnownLettersForGuild,
+} from "./features/christmasEvent/unownCapture";
 import { getLoggerForGuild } from "./utils/logger";
 import { getShinyRate } from "./config/guildSettings";
 
@@ -78,6 +82,9 @@ client.once(Events.ClientReady, (c: typeof client) => {
 
   for (const guild of loadGuildRegistry()) {
     ensureGuildDataFiles(guild.guildId);
+    migrateUnownLettersForGuild(guild.guildId).catch((err) =>
+      getLoggerForGuild(guild.guildId).error({ err }, "❌ Migration des lettres de Zarbi"),
+    );
     getLoggerForGuild(guild.guildId).info(`[GUILDS] Données prêtes pour ${guild.name} (${guild.guildId}).`);
   }
 });
@@ -285,6 +292,12 @@ async function handleInteraction(interaction: Interaction) {
           for (const eventZone of listActiveEventZones()) {
             pool.push({ id: eventZone.zoneId, label: eventZone.label });
           }
+        }
+
+        // Ruines scellées (Noël, D25) : proposées pour la capture quotidienne de Zarbi.
+        if (interaction.commandName === "capture" && (!generation || generation === "gen2")) {
+          const sealedRuins = getSealedUnownZoneSuggestion(interaction.guildId);
+          if (sealedRuins) pool.push(sealedRuins);
         }
 
         const suggestions = pool
