@@ -282,4 +282,13 @@ export const commands = [
         .setAutocomplete(true),
     )
     .toJSON(),
+  // --- Noël 2026 : /align-zarbi (D19 à D24, D37 : description cryptique) ---
+  new SlashCommandBuilder()
+    .setName("align-zarbi")
+    .setDescription("Les Zarbi attendent…")
+    .addStringOption((option) =>
+      option.setName("mot").setDescription("…").setRequired(true).setMaxLength(32),
+    )
+    .toJSON(),
+  // --- fin /align-zarbi ---
 ];

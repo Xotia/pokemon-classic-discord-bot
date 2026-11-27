@@ -35,8 +35,11 @@ export async function buildPokedexPageEmbed(
   const seasonCount = Object.values(player.captureList ?? {})
     .filter((stats) => stats.capturedInCurrentSeason).length;
 
+  const titles = Array.isArray(player.titles) ? player.titles : [];
+
   const summary = [
     `👤 **Joueur :** ${trainerName}`,
+    ...(titles.length > 0 ? [`🏅 **Titre :** ${titles.join(" · ")}`] : []),
     `⭐ **Niveau :** ${playerLevel}`,
     `📖 **Pokédex :** ${uniqueCount}/${totalPokemonNumber}`,
     `🎯 **Saison :** ${seasonCount} capturés`,
