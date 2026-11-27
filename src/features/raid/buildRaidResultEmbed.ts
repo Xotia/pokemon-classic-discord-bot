@@ -2,6 +2,7 @@ import { EmbedBuilder } from "discord.js";
 import { RaidState } from "../../types/raid/RaidState";
 import { RaidStats } from "../../types/raid/RaidStats";
 import { getTypeLabel } from "../../config/typeLabels";
+import { formatRaidDifficulty } from "./formatRaidDifficulty";
 
 const STAT_LABELS: Record<keyof RaidStats, string> = {
   hp: "PV",
@@ -41,7 +42,7 @@ export function buildRaidResultEmbed(state: RaidState): EmbedBuilder {
 
   const parts: string[] = [
     `**Participants :** ${result.participantsCount}`,
-    `**Difficulté :** ${boss.difficulty}/5`,
+    `**Difficulté :** ${formatRaidDifficulty(boss.difficulty)}`,
   ];
 
   if (!result.success) {

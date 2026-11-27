@@ -53,6 +53,11 @@ vi.mock("../../src/utils/pokemonCatalog", () => ({
     })),
 }));
 
+vi.mock("../../src/features/raid/raidDifficulty.service", () => ({
+  loadRaidDifficultyState: async () => ({ expectedRegistrants: 3, powerPerPlayer: 0.9, pressure: 0.85, history: [] }),
+  countActivePlayers: async () => 3,
+}));
+
 import { generateRaidState } from "../../src/features/raid/raidGenerator.service";
 
 describe("sélection de la génération et de la zone d'un raid", () => {

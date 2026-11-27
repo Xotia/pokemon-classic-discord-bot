@@ -17,6 +17,7 @@
     "compare:rarity": "npx ts-node src/scripts/rarity/compareRarityWithManual.ts",
     "force-start-raid": "npx ts-node src/scripts/raid-tools/forceStartRaid.ts",
     "force-end-raid": "npx ts-node src/scripts/raid-tools/forceEndRaid.ts",
+    "analyze:raid-difficulty": "npx ts-node src/scripts/raid-tools/analyzeRaidDifficulty.ts",
     "simulate:raid-zones": "npx ts-node src/scripts/raid-tools/simulateRaidZones.ts",
     "generate-gen3": "npx ts-node src/scripts/gen-json/createGen3Json.ts",
     "generate-event-pokemon": "npx ts-node src/scripts/gen-json/createEventPokemonJson.ts",

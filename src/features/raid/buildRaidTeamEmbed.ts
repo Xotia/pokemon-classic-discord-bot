@@ -1,6 +1,7 @@
 import type { EmbedField, Guild } from "discord.js";
 import type { RaidState } from "../../types/raid/RaidState";
 import { getTypeLabel } from "../../config/typeLabels";
+import { formatRaidDifficulty } from "./formatRaidDifficulty";
 import { buildEmbed } from "../../methods/embed/buildEmbed";
 import { getPokemonByName } from "../../methods/pokemon/getPokemonByName";
 import { getPokemonSpriteUrl } from "../../methods/pokemon/getPokemonSpriteUrl";
@@ -32,7 +33,7 @@ export async function buildRaidTeamEmbed(state: RaidState, guild: Guild) {
   ].join("\n");
 
   const fields: EmbedField[] = [
-    { name: "Difficulté", value: `${boss.difficulty}/5`, inline: true },
+    { name: "Difficulté", value: `${formatRaidDifficulty(boss.difficulty)}`, inline: true },
     { name: "Zone", value: zoneLabel, inline: true },
     { name: "Inscrits", value: `${state.defenders.length}`, inline: true },
   ];
