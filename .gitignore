@@ -106,3 +106,5 @@ data/world-boss-history.json
 # Dépôt public : ne jamais commit. Les .example.json versionnés sont factices.
 data/noel-secret.json
 data/noel-journal.json
+# Doc admin de Noël : explique les mécanismes secrets, jamais versionnée.
+docs-noel-admin.md
