@@ -1,0 +1,6354 @@
+{
+  "source": "PokéAPI (pokemon-species, pokemon, evolution-chain), généré par src/scripts/gen-json/generateGuessData.ts",
+  "pokemon": {
+    "1": {
+      "id": 1,
+      "name": "Bulbizarre",
+      "originalName": "bulbasaur",
+      "speciesId": 1,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 6.9
+    },
+    "2": {
+      "id": 2,
+      "name": "Herbizarre",
+      "originalName": "ivysaur",
+      "speciesId": 2,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 13
+    },
+    "3": {
+      "id": 3,
+      "name": "Florizarre",
+      "originalName": "venusaur",
+      "speciesId": 3,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 2,
+      "weightKg": 100
+    },
+    "4": {
+      "id": 4,
+      "name": "Salamèche",
+      "originalName": "charmander",
+      "speciesId": 4,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 8.5
+    },
+    "5": {
+      "id": 5,
+      "name": "Reptincel",
+      "originalName": "charmeleon",
+      "speciesId": 5,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 19
+    },
+    "6": {
+      "id": 6,
+      "name": "Dracaufeu",
+      "originalName": "charizard",
+      "speciesId": 6,
+      "types": [
+        "fire",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 3,
+      "heightM": 1.7,
+      "weightKg": 90.5
+    },
+    "7": {
+      "id": 7,
+      "name": "Carapuce",
+      "originalName": "squirtle",
+      "speciesId": 7,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 9
+    },
+    "8": {
+      "id": 8,
+      "name": "Carabaffe",
+      "originalName": "wartortle",
+      "speciesId": 8,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 22.5
+    },
+    "9": {
+      "id": 9,
+      "name": "Tortank",
+      "originalName": "blastoise",
+      "speciesId": 9,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 1.6,
+      "weightKg": 85.5
+    },
+    "10": {
+      "id": 10,
+      "name": "Chenipan",
+      "originalName": "caterpie",
+      "speciesId": 10,
+      "types": [
+        "bug"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 2.9
+    },
+    "11": {
+      "id": 11,
+      "name": "Chrysacier",
+      "originalName": "metapod",
+      "speciesId": 11,
+      "types": [
+        "bug"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 0.7,
+      "weightKg": 9.9
+    },
+    "12": {
+      "id": 12,
+      "name": "Papilusion",
+      "originalName": "butterfree",
+      "speciesId": 12,
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "white",
+      "evolutionStage": 3,
+      "heightM": 1.1,
+      "weightKg": 32
+    },
+    "13": {
+      "id": 13,
+      "name": "Aspicot",
+      "originalName": "weedle",
+      "speciesId": 13,
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 3.2
+    },
+    "14": {
+      "id": 14,
+      "name": "Coconfort",
+      "originalName": "kakuna",
+      "speciesId": 14,
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 0.6,
+      "weightKg": 10
+    },
+    "15": {
+      "id": 15,
+      "name": "Dardargnan",
+      "originalName": "beedrill",
+      "speciesId": 15,
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "yellow",
+      "evolutionStage": 3,
+      "heightM": 1,
+      "weightKg": 29.5
+    },
+    "16": {
+      "id": 16,
+      "name": "Roucool",
+      "originalName": "pidgey",
+      "speciesId": 16,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 1.8
+    },
+    "17": {
+      "id": 17,
+      "name": "Roucoups",
+      "originalName": "pidgeotto",
+      "speciesId": 17,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 30
+    },
+    "18": {
+      "id": 18,
+      "name": "Roucarnage",
+      "originalName": "pidgeot",
+      "speciesId": 18,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 3,
+      "heightM": 1.5,
+      "weightKg": 39.5
+    },
+    "19": {
+      "id": 19,
+      "name": "Rattata",
+      "originalName": "rattata",
+      "speciesId": 19,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 3.5
+    },
+    "20": {
+      "id": 20,
+      "name": "Rattatac",
+      "originalName": "raticate",
+      "speciesId": 20,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 0.7,
+      "weightKg": 18.5
+    },
+    "21": {
+      "id": 21,
+      "name": "Piafabec",
+      "originalName": "spearow",
+      "speciesId": 21,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "rough-terrain",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 2
+    },
+    "22": {
+      "id": 22,
+      "name": "Rapasdepic",
+      "originalName": "fearow",
+      "speciesId": 22,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "rough-terrain",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 38
+    },
+    "23": {
+      "id": 23,
+      "name": "Abo",
+      "originalName": "ekans",
+      "speciesId": 23,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 2,
+      "weightKg": 6.9
+    },
+    "24": {
+      "id": 24,
+      "name": "Arbok",
+      "originalName": "arbok",
+      "speciesId": 24,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 3.5,
+      "weightKg": 65
+    },
+    "25": {
+      "id": 25,
+      "name": "Pikachu",
+      "originalName": "pikachu",
+      "speciesId": 25,
+      "types": [
+        "electric"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 0.4,
+      "weightKg": 6
+    },
+    "26": {
+      "id": 26,
+      "name": "Raichu",
+      "originalName": "raichu",
+      "speciesId": 26,
+      "types": [
+        "electric"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "yellow",
+      "evolutionStage": 3,
+      "heightM": 0.8,
+      "weightKg": 30
+    },
+    "27": {
+      "id": 27,
+      "name": "Sabelette",
+      "originalName": "sandshrew",
+      "speciesId": 27,
+      "types": [
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "rough-terrain",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 12
+    },
+    "28": {
+      "id": 28,
+      "name": "Sablaireau",
+      "originalName": "sandslash",
+      "speciesId": 28,
+      "types": [
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "rough-terrain",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 29.5
+    },
+    "29": {
+      "id": 29,
+      "name": "Nidoran♀",
+      "originalName": "nidoran-f",
+      "speciesId": 29,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 7
+    },
+    "30": {
+      "id": 30,
+      "name": "Nidorina",
+      "originalName": "nidorina",
+      "speciesId": 30,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 20
+    },
+    "31": {
+      "id": 31,
+      "name": "Nidoqueen",
+      "originalName": "nidoqueen",
+      "speciesId": 31,
+      "types": [
+        "poison",
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 1.3,
+      "weightKg": 60
+    },
+    "32": {
+      "id": 32,
+      "name": "Nidoran♂",
+      "originalName": "nidoran-m",
+      "speciesId": 32,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 9
+    },
+    "33": {
+      "id": 33,
+      "name": "Nidorino",
+      "originalName": "nidorino",
+      "speciesId": 33,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 19.5
+    },
+    "34": {
+      "id": 34,
+      "name": "Nidoking",
+      "originalName": "nidoking",
+      "speciesId": 34,
+      "types": [
+        "poison",
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "purple",
+      "evolutionStage": 3,
+      "heightM": 1.4,
+      "weightKg": 62
+    },
+    "35": {
+      "id": 35,
+      "name": "Mélofée",
+      "originalName": "clefairy",
+      "speciesId": 35,
+      "types": [
+        "fairy"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "pink",
+      "evolutionStage": 2,
+      "heightM": 0.6,
+      "weightKg": 7.5
+    },
+    "36": {
+      "id": 36,
+      "name": "Mélodelfe",
+      "originalName": "clefable",
+      "speciesId": 36,
+      "types": [
+        "fairy"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "pink",
+      "evolutionStage": 3,
+      "heightM": 1.3,
+      "weightKg": 40
+    },
+    "37": {
+      "id": 37,
+      "name": "Goupix",
+      "originalName": "vulpix",
+      "speciesId": 37,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 9.9
+    },
+    "38": {
+      "id": 38,
+      "name": "Feunard",
+      "originalName": "ninetales",
+      "speciesId": 38,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 19.9
+    },
+    "39": {
+      "id": 39,
+      "name": "Rondoudou",
+      "originalName": "jigglypuff",
+      "speciesId": 39,
+      "types": [
+        "normal",
+        "fairy"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "pink",
+      "evolutionStage": 2,
+      "heightM": 0.5,
+      "weightKg": 5.5
+    },
+    "40": {
+      "id": 40,
+      "name": "Grodoudou",
+      "originalName": "wigglytuff",
+      "speciesId": 40,
+      "types": [
+        "normal",
+        "fairy"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "pink",
+      "evolutionStage": 3,
+      "heightM": 1,
+      "weightKg": 12
+    },
+    "41": {
+      "id": 41,
+      "name": "Nosferapti",
+      "originalName": "zubat",
+      "speciesId": 41,
+      "types": [
+        "poison",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "cave",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 7.5
+    },
+    "42": {
+      "id": 42,
+      "name": "Nosferalto",
+      "originalName": "golbat",
+      "speciesId": 42,
+      "types": [
+        "poison",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "cave",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.6,
+      "weightKg": 55
+    },
+    "43": {
+      "id": 43,
+      "name": "Mystherbe",
+      "originalName": "oddish",
+      "speciesId": 43,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 5.4
+    },
+    "44": {
+      "id": 44,
+      "name": "Ortide",
+      "originalName": "gloom",
+      "speciesId": 44,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 8.6
+    },
+    "45": {
+      "id": 45,
+      "name": "Rafflesia",
+      "originalName": "vileplume",
+      "speciesId": 45,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "red",
+      "evolutionStage": 3,
+      "heightM": 1.2,
+      "weightKg": 18.6
+    },
+    "46": {
+      "id": 46,
+      "name": "Paras",
+      "originalName": "paras",
+      "speciesId": 46,
+      "types": [
+        "bug",
+        "grass"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 5.4
+    },
+    "47": {
+      "id": 47,
+      "name": "Parasect",
+      "originalName": "parasect",
+      "speciesId": 47,
+      "types": [
+        "bug",
+        "grass"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 29.5
+    },
+    "48": {
+      "id": 48,
+      "name": "Mimitoss",
+      "originalName": "venonat",
+      "speciesId": 48,
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 30
+    },
+    "49": {
+      "id": 49,
+      "name": "Aéromite",
+      "originalName": "venomoth",
+      "speciesId": 49,
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 12.5
+    },
+    "50": {
+      "id": 50,
+      "name": "Taupiqueur",
+      "originalName": "diglett",
+      "speciesId": 50,
+      "types": [
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "cave",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.2,
+      "weightKg": 0.8
+    },
+    "51": {
+      "id": 51,
+      "name": "Triopikeur",
+      "originalName": "dugtrio",
+      "speciesId": 51,
+      "types": [
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "cave",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 0.7,
+      "weightKg": 33.3
+    },
+    "52": {
+      "id": 52,
+      "name": "Miaouss",
+      "originalName": "meowth",
+      "speciesId": 52,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 4.2
+    },
+    "53": {
+      "id": 53,
+      "name": "Persian",
+      "originalName": "persian",
+      "speciesId": 53,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 32
+    },
+    "54": {
+      "id": 54,
+      "name": "Psykokwak",
+      "originalName": "psyduck",
+      "speciesId": 54,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 19.6
+    },
+    "55": {
+      "id": 55,
+      "name": "Akwakwak",
+      "originalName": "golduck",
+      "speciesId": 55,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.7,
+      "weightKg": 76.6
+    },
+    "56": {
+      "id": 56,
+      "name": "Férosinge",
+      "originalName": "mankey",
+      "speciesId": 56,
+      "types": [
+        "fighting"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 28
+    },
+    "57": {
+      "id": 57,
+      "name": "Colossinge",
+      "originalName": "primeape",
+      "speciesId": 57,
+      "types": [
+        "fighting"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 32
+    },
+    "58": {
+      "id": 58,
+      "name": "Caninos",
+      "originalName": "growlithe",
+      "speciesId": 58,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 19
+    },
+    "59": {
+      "id": 59,
+      "name": "Arcanin",
+      "originalName": "arcanine",
+      "speciesId": 59,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.9,
+      "weightKg": 155
+    },
+    "60": {
+      "id": 60,
+      "name": "Ptitard",
+      "originalName": "poliwag",
+      "speciesId": 60,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 12.4
+    },
+    "61": {
+      "id": 61,
+      "name": "Têtarte",
+      "originalName": "poliwhirl",
+      "speciesId": 61,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 20
+    },
+    "62": {
+      "id": 62,
+      "name": "Tartard",
+      "originalName": "poliwrath",
+      "speciesId": 62,
+      "types": [
+        "water",
+        "fighting"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 1.3,
+      "weightKg": 54
+    },
+    "63": {
+      "id": 63,
+      "name": "Abra",
+      "originalName": "abra",
+      "speciesId": 63,
+      "types": [
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.9,
+      "weightKg": 19.5
+    },
+    "64": {
+      "id": 64,
+      "name": "Kadabra",
+      "originalName": "kadabra",
+      "speciesId": 64,
+      "types": [
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 56.5
+    },
+    "65": {
+      "id": 65,
+      "name": "Alakazam",
+      "originalName": "alakazam",
+      "speciesId": 65,
+      "types": [
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "brown",
+      "evolutionStage": 3,
+      "heightM": 1.5,
+      "weightKg": 48
+    },
+    "66": {
+      "id": 66,
+      "name": "Machoc",
+      "originalName": "machop",
+      "speciesId": 66,
+      "types": [
+        "fighting"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 19.5
+    },
+    "67": {
+      "id": 67,
+      "name": "Machopeur",
+      "originalName": "machoke",
+      "speciesId": 67,
+      "types": [
+        "fighting"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 70.5
+    },
+    "68": {
+      "id": 68,
+      "name": "Mackogneur",
+      "originalName": "machamp",
+      "speciesId": 68,
+      "types": [
+        "fighting"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "gray",
+      "evolutionStage": 3,
+      "heightM": 1.6,
+      "weightKg": 130
+    },
+    "69": {
+      "id": 69,
+      "name": "Chétiflor",
+      "originalName": "bellsprout",
+      "speciesId": 69,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 4
+    },
+    "70": {
+      "id": 70,
+      "name": "Boustiflor",
+      "originalName": "weepinbell",
+      "speciesId": 70,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 6.4
+    },
+    "71": {
+      "id": 71,
+      "name": "Empiflor",
+      "originalName": "victreebel",
+      "speciesId": 71,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 1.7,
+      "weightKg": 15.5
+    },
+    "72": {
+      "id": 72,
+      "name": "Tentacool",
+      "originalName": "tentacool",
+      "speciesId": 72,
+      "types": [
+        "water",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.9,
+      "weightKg": 45.5
+    },
+    "73": {
+      "id": 73,
+      "name": "Tentacruel",
+      "originalName": "tentacruel",
+      "speciesId": 73,
+      "types": [
+        "water",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.6,
+      "weightKg": 55
+    },
+    "74": {
+      "id": 74,
+      "name": "Racaillou",
+      "originalName": "geodude",
+      "speciesId": 74,
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 20
+    },
+    "75": {
+      "id": 75,
+      "name": "Gravalanch",
+      "originalName": "graveler",
+      "speciesId": 75,
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 105
+    },
+    "76": {
+      "id": 76,
+      "name": "Grolem",
+      "originalName": "golem",
+      "speciesId": 76,
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 3,
+      "heightM": 1.4,
+      "weightKg": 300
+    },
+    "77": {
+      "id": 77,
+      "name": "Ponyta",
+      "originalName": "ponyta",
+      "speciesId": 77,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 30
+    },
+    "78": {
+      "id": 78,
+      "name": "Galopa",
+      "originalName": "rapidash",
+      "speciesId": 78,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 1.7,
+      "weightKg": 95
+    },
+    "79": {
+      "id": 79,
+      "name": "Ramoloss",
+      "originalName": "slowpoke",
+      "speciesId": 79,
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 1.2,
+      "weightKg": 36
+    },
+    "80": {
+      "id": 80,
+      "name": "Flagadoss",
+      "originalName": "slowbro",
+      "speciesId": 80,
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "pink",
+      "evolutionStage": 2,
+      "heightM": 1.6,
+      "weightKg": 78.5
+    },
+    "81": {
+      "id": 81,
+      "name": "Magnéti",
+      "originalName": "magnemite",
+      "speciesId": 81,
+      "types": [
+        "electric",
+        "steel"
+      ],
+      "generation": 1,
+      "habitat": "rough-terrain",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 6
+    },
+    "82": {
+      "id": 82,
+      "name": "Magnéton",
+      "originalName": "magneton",
+      "speciesId": 82,
+      "types": [
+        "electric",
+        "steel"
+      ],
+      "generation": 1,
+      "habitat": "rough-terrain",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 60
+    },
+    "83": {
+      "id": 83,
+      "name": "Canarticho",
+      "originalName": "farfetchd",
+      "speciesId": 83,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 15
+    },
+    "84": {
+      "id": 84,
+      "name": "Doduo",
+      "originalName": "doduo",
+      "speciesId": 84,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 1.4,
+      "weightKg": 39.2
+    },
+    "85": {
+      "id": 85,
+      "name": "Dodrio",
+      "originalName": "dodrio",
+      "speciesId": 85,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.8,
+      "weightKg": 85.2
+    },
+    "86": {
+      "id": 86,
+      "name": "Otaria",
+      "originalName": "seel",
+      "speciesId": 86,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 1.1,
+      "weightKg": 90
+    },
+    "87": {
+      "id": 87,
+      "name": "Lamantine",
+      "originalName": "dewgong",
+      "speciesId": 87,
+      "types": [
+        "water",
+        "ice"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "white",
+      "evolutionStage": 2,
+      "heightM": 1.7,
+      "weightKg": 120
+    },
+    "88": {
+      "id": 88,
+      "name": "Tadmorv",
+      "originalName": "grimer",
+      "speciesId": 88,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.9,
+      "weightKg": 30
+    },
+    "89": {
+      "id": 89,
+      "name": "Grotadmorv",
+      "originalName": "muk",
+      "speciesId": 89,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 30
+    },
+    "90": {
+      "id": 90,
+      "name": "Kokiyas",
+      "originalName": "shellder",
+      "speciesId": 90,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 4
+    },
+    "91": {
+      "id": 91,
+      "name": "Crustabri",
+      "originalName": "cloyster",
+      "speciesId": 91,
+      "types": [
+        "water",
+        "ice"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 132.5
+    },
+    "92": {
+      "id": 92,
+      "name": "Fantominus",
+      "originalName": "gastly",
+      "speciesId": 92,
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "cave",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 1.3,
+      "weightKg": 0.1
+    },
+    "93": {
+      "id": 93,
+      "name": "Spectrum",
+      "originalName": "haunter",
+      "speciesId": 93,
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "cave",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.6,
+      "weightKg": 0.1
+    },
+    "94": {
+      "id": 94,
+      "name": "Ectoplasma",
+      "originalName": "gengar",
+      "speciesId": 94,
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "cave",
+      "color": "purple",
+      "evolutionStage": 3,
+      "heightM": 1.5,
+      "weightKg": 40.5
+    },
+    "95": {
+      "id": 95,
+      "name": "Onix",
+      "originalName": "onix",
+      "speciesId": 95,
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "cave",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 8.8,
+      "weightKg": 210
+    },
+    "96": {
+      "id": 96,
+      "name": "Soporifik",
+      "originalName": "drowzee",
+      "speciesId": 96,
+      "types": [
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 32.4
+    },
+    "97": {
+      "id": 97,
+      "name": "Hypnomade",
+      "originalName": "hypno",
+      "speciesId": 97,
+      "types": [
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 1.6,
+      "weightKg": 75.6
+    },
+    "98": {
+      "id": 98,
+      "name": "Krabby",
+      "originalName": "krabby",
+      "speciesId": 98,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 6.5
+    },
+    "99": {
+      "id": 99,
+      "name": "Krabboss",
+      "originalName": "kingler",
+      "speciesId": 99,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 60
+    },
+    "100": {
+      "id": 100,
+      "name": "Voltorbe",
+      "originalName": "voltorb",
+      "speciesId": 100,
+      "types": [
+        "electric"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 10.4
+    },
+    "101": {
+      "id": 101,
+      "name": "Électrode",
+      "originalName": "electrode",
+      "speciesId": 101,
+      "types": [
+        "electric"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 66.6
+    },
+    "102": {
+      "id": 102,
+      "name": "Noeunoeuf",
+      "originalName": "exeggcute",
+      "speciesId": 102,
+      "types": [
+        "grass",
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 2.5
+    },
+    "103": {
+      "id": 103,
+      "name": "Noadkoko",
+      "originalName": "exeggutor",
+      "speciesId": 103,
+      "types": [
+        "grass",
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 2,
+      "weightKg": 120
+    },
+    "104": {
+      "id": 104,
+      "name": "Osselait",
+      "originalName": "cubone",
+      "speciesId": 104,
+      "types": [
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 6.5
+    },
+    "105": {
+      "id": 105,
+      "name": "Ossatueur",
+      "originalName": "marowak",
+      "speciesId": 105,
+      "types": [
+        "ground"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 45
+    },
+    "106": {
+      "id": 106,
+      "name": "Kicklee",
+      "originalName": "hitmonlee",
+      "speciesId": 106,
+      "types": [
+        "fighting"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 49.8
+    },
+    "107": {
+      "id": 107,
+      "name": "Tygnon",
+      "originalName": "hitmonchan",
+      "speciesId": 107,
+      "types": [
+        "fighting"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.4,
+      "weightKg": 50.2
+    },
+    "108": {
+      "id": 108,
+      "name": "Excelangue",
+      "originalName": "lickitung",
+      "speciesId": 108,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 1.2,
+      "weightKg": 65.5
+    },
+    "109": {
+      "id": 109,
+      "name": "Smogo",
+      "originalName": "koffing",
+      "speciesId": 109,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 1
+    },
+    "110": {
+      "id": 110,
+      "name": "Smogogo",
+      "originalName": "weezing",
+      "speciesId": 110,
+      "types": [
+        "poison"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 9.5
+    },
+    "111": {
+      "id": 111,
+      "name": "Rhinocorne",
+      "originalName": "rhyhorn",
+      "speciesId": 111,
+      "types": [
+        "ground",
+        "rock"
+      ],
+      "generation": 1,
+      "habitat": "rough-terrain",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 115
+    },
+    "112": {
+      "id": 112,
+      "name": "Rhinoféros",
+      "originalName": "rhydon",
+      "speciesId": 112,
+      "types": [
+        "ground",
+        "rock"
+      ],
+      "generation": 1,
+      "habitat": "rough-terrain",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 1.9,
+      "weightKg": 120
+    },
+    "113": {
+      "id": 113,
+      "name": "Leveinard",
+      "originalName": "chansey",
+      "speciesId": 113,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "pink",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 34.6
+    },
+    "114": {
+      "id": 114,
+      "name": "Saquedeneu",
+      "originalName": "tangela",
+      "speciesId": 114,
+      "types": [
+        "grass"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 35
+    },
+    "115": {
+      "id": 115,
+      "name": "Kangourex",
+      "originalName": "kangaskhan",
+      "speciesId": 115,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 2.2,
+      "weightKg": 80
+    },
+    "116": {
+      "id": 116,
+      "name": "Hypotrempe",
+      "originalName": "horsea",
+      "speciesId": 116,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 8
+    },
+    "117": {
+      "id": 117,
+      "name": "Hypocéan",
+      "originalName": "seadra",
+      "speciesId": 117,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 25
+    },
+    "118": {
+      "id": 118,
+      "name": "Poissirène",
+      "originalName": "goldeen",
+      "speciesId": 118,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 15
+    },
+    "119": {
+      "id": 119,
+      "name": "Poissoroy",
+      "originalName": "seaking",
+      "speciesId": 119,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 39
+    },
+    "120": {
+      "id": 120,
+      "name": "Stari",
+      "originalName": "staryu",
+      "speciesId": 120,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 34.5
+    },
+    "121": {
+      "id": 121,
+      "name": "Staross",
+      "originalName": "starmie",
+      "speciesId": 121,
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 80
+    },
+    "122": {
+      "id": 122,
+      "name": "M. Mime",
+      "originalName": "mr-mime",
+      "speciesId": 122,
+      "types": [
+        "psychic",
+        "fairy"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "pink",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 54.5
+    },
+    "123": {
+      "id": 123,
+      "name": "Insécateur",
+      "originalName": "scyther",
+      "speciesId": 123,
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 1.5,
+      "weightKg": 56
+    },
+    "124": {
+      "id": 124,
+      "name": "Lippoutou",
+      "originalName": "jynx",
+      "speciesId": 124,
+      "types": [
+        "ice",
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.4,
+      "weightKg": 40.6
+    },
+    "125": {
+      "id": 125,
+      "name": "Élektek",
+      "originalName": "electabuzz",
+      "speciesId": 125,
+      "types": [
+        "electric"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 30
+    },
+    "126": {
+      "id": 126,
+      "name": "Magmar",
+      "originalName": "magmar",
+      "speciesId": 126,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 44.5
+    },
+    "127": {
+      "id": 127,
+      "name": "Scarabrute",
+      "originalName": "pinsir",
+      "speciesId": 127,
+      "types": [
+        "bug"
+      ],
+      "generation": 1,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 1.5,
+      "weightKg": 55
+    },
+    "128": {
+      "id": 128,
+      "name": "Tauros",
+      "originalName": "tauros",
+      "speciesId": 128,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 1.4,
+      "weightKg": 88.4
+    },
+    "129": {
+      "id": 129,
+      "name": "Magicarpe",
+      "originalName": "magikarp",
+      "speciesId": 129,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.9,
+      "weightKg": 10
+    },
+    "130": {
+      "id": 130,
+      "name": "Léviator",
+      "originalName": "gyarados",
+      "speciesId": 130,
+      "types": [
+        "water",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 6.5,
+      "weightKg": 235
+    },
+    "131": {
+      "id": 131,
+      "name": "Lokhlass",
+      "originalName": "lapras",
+      "speciesId": 131,
+      "types": [
+        "water",
+        "ice"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 2.5,
+      "weightKg": 220
+    },
+    "132": {
+      "id": 132,
+      "name": "Métamorph",
+      "originalName": "ditto",
+      "speciesId": 132,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 4
+    },
+    "133": {
+      "id": 133,
+      "name": "Évoli",
+      "originalName": "eevee",
+      "speciesId": 133,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 6.5
+    },
+    "134": {
+      "id": 134,
+      "name": "Aquali",
+      "originalName": "vaporeon",
+      "speciesId": 134,
+      "types": [
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 29
+    },
+    "135": {
+      "id": 135,
+      "name": "Voltali",
+      "originalName": "jolteon",
+      "speciesId": 135,
+      "types": [
+        "electric"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 24.5
+    },
+    "136": {
+      "id": 136,
+      "name": "Pyroli",
+      "originalName": "flareon",
+      "speciesId": 136,
+      "types": [
+        "fire"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 25
+    },
+    "137": {
+      "id": 137,
+      "name": "Porygon",
+      "originalName": "porygon",
+      "speciesId": 137,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "urban",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 36.5
+    },
+    "138": {
+      "id": 138,
+      "name": "Amonita",
+      "originalName": "omanyte",
+      "speciesId": 138,
+      "types": [
+        "rock",
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 7.5
+    },
+    "139": {
+      "id": 139,
+      "name": "Amonistar",
+      "originalName": "omastar",
+      "speciesId": 139,
+      "types": [
+        "rock",
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 35
+    },
+    "140": {
+      "id": 140,
+      "name": "Kabuto",
+      "originalName": "kabuto",
+      "speciesId": 140,
+      "types": [
+        "rock",
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 11.5
+    },
+    "141": {
+      "id": 141,
+      "name": "Kabutops",
+      "originalName": "kabutops",
+      "speciesId": 141,
+      "types": [
+        "rock",
+        "water"
+      ],
+      "generation": 1,
+      "habitat": "sea",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 40.5
+    },
+    "142": {
+      "id": 142,
+      "name": "Ptéra",
+      "originalName": "aerodactyl",
+      "speciesId": 142,
+      "types": [
+        "rock",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 1.8,
+      "weightKg": 59
+    },
+    "143": {
+      "id": 143,
+      "name": "Ronflex",
+      "originalName": "snorlax",
+      "speciesId": 143,
+      "types": [
+        "normal"
+      ],
+      "generation": 1,
+      "habitat": "mountain",
+      "color": "black",
+      "evolutionStage": 2,
+      "heightM": 2.1,
+      "weightKg": 460
+    },
+    "144": {
+      "id": 144,
+      "name": "Artikodin",
+      "originalName": "articuno",
+      "speciesId": 144,
+      "types": [
+        "ice",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "rare",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 1.7,
+      "weightKg": 55.4
+    },
+    "145": {
+      "id": 145,
+      "name": "Électhor",
+      "originalName": "zapdos",
+      "speciesId": 145,
+      "types": [
+        "electric",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "rare",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 1.6,
+      "weightKg": 52.6
+    },
+    "146": {
+      "id": 146,
+      "name": "Sulfura",
+      "originalName": "moltres",
+      "speciesId": 146,
+      "types": [
+        "fire",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "rare",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 2,
+      "weightKg": 60
+    },
+    "147": {
+      "id": 147,
+      "name": "Minidraco",
+      "originalName": "dratini",
+      "speciesId": 147,
+      "types": [
+        "dragon"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 1.8,
+      "weightKg": 3.3
+    },
+    "148": {
+      "id": 148,
+      "name": "Draco",
+      "originalName": "dragonair",
+      "speciesId": 148,
+      "types": [
+        "dragon"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 4,
+      "weightKg": 16.5
+    },
+    "149": {
+      "id": 149,
+      "name": "Dracolosse",
+      "originalName": "dragonite",
+      "speciesId": 149,
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "generation": 1,
+      "habitat": "waters-edge",
+      "color": "brown",
+      "evolutionStage": 3,
+      "heightM": 2.2,
+      "weightKg": 210
+    },
+    "150": {
+      "id": 150,
+      "name": "Mewtwo",
+      "originalName": "mewtwo",
+      "speciesId": 150,
+      "types": [
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "rare",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 2,
+      "weightKg": 122
+    },
+    "151": {
+      "id": 151,
+      "name": "Mew",
+      "originalName": "mew",
+      "speciesId": 151,
+      "types": [
+        "psychic"
+      ],
+      "generation": 1,
+      "habitat": "rare",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 4
+    },
+    "152": {
+      "id": 152,
+      "name": "Germignon",
+      "originalName": "chikorita",
+      "speciesId": 152,
+      "types": [
+        "grass"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.9,
+      "weightKg": 6.4
+    },
+    "153": {
+      "id": 153,
+      "name": "Macronium",
+      "originalName": "bayleef",
+      "speciesId": 153,
+      "types": [
+        "grass"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 15.8
+    },
+    "154": {
+      "id": 154,
+      "name": "Méganium",
+      "originalName": "meganium",
+      "speciesId": 154,
+      "types": [
+        "grass"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 1.8,
+      "weightKg": 100.5
+    },
+    "155": {
+      "id": 155,
+      "name": "Héricendre",
+      "originalName": "cyndaquil",
+      "speciesId": 155,
+      "types": [
+        "fire"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 7.9
+    },
+    "156": {
+      "id": 156,
+      "name": "Feurisson",
+      "originalName": "quilava",
+      "speciesId": 156,
+      "types": [
+        "fire"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 19
+    },
+    "157": {
+      "id": 157,
+      "name": "Typhlosion",
+      "originalName": "typhlosion",
+      "speciesId": 157,
+      "types": [
+        "fire"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 3,
+      "heightM": 1.7,
+      "weightKg": 79.5
+    },
+    "158": {
+      "id": 158,
+      "name": "Kaiminus",
+      "originalName": "totodile",
+      "speciesId": 158,
+      "types": [
+        "water"
+      ],
+      "generation": 2,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 9.5
+    },
+    "159": {
+      "id": 159,
+      "name": "Crocrodil",
+      "originalName": "croconaw",
+      "speciesId": 159,
+      "types": [
+        "water"
+      ],
+      "generation": 2,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 25
+    },
+    "160": {
+      "id": 160,
+      "name": "Aligatueur",
+      "originalName": "feraligatr",
+      "speciesId": 160,
+      "types": [
+        "water"
+      ],
+      "generation": 2,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 2.3,
+      "weightKg": 88.8
+    },
+    "161": {
+      "id": 161,
+      "name": "Fouinette",
+      "originalName": "sentret",
+      "speciesId": 161,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 6
+    },
+    "162": {
+      "id": 162,
+      "name": "Fouinar",
+      "originalName": "furret",
+      "speciesId": 162,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.8,
+      "weightKg": 32.5
+    },
+    "163": {
+      "id": 163,
+      "name": "Hoothoot",
+      "originalName": "hoothoot",
+      "speciesId": 163,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 21.2
+    },
+    "164": {
+      "id": 164,
+      "name": "Noarfang",
+      "originalName": "noctowl",
+      "speciesId": 164,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.6,
+      "weightKg": 40.8
+    },
+    "165": {
+      "id": 165,
+      "name": "Coxy",
+      "originalName": "ledyba",
+      "speciesId": 165,
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 10.8
+    },
+    "166": {
+      "id": 166,
+      "name": "Coxyclaque",
+      "originalName": "ledian",
+      "speciesId": 166,
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.4,
+      "weightKg": 35.6
+    },
+    "167": {
+      "id": 167,
+      "name": "Mimigal",
+      "originalName": "spinarak",
+      "speciesId": 167,
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 8.5
+    },
+    "168": {
+      "id": 168,
+      "name": "Migalos",
+      "originalName": "ariados",
+      "speciesId": 168,
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 33.5
+    },
+    "169": {
+      "id": 169,
+      "name": "Nostenfer",
+      "originalName": "crobat",
+      "speciesId": 169,
+      "types": [
+        "poison",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "cave",
+      "color": "purple",
+      "evolutionStage": 3,
+      "heightM": 1.8,
+      "weightKg": 75
+    },
+    "170": {
+      "id": 170,
+      "name": "Loupio",
+      "originalName": "chinchou",
+      "speciesId": 170,
+      "types": [
+        "water",
+        "electric"
+      ],
+      "generation": 2,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 12
+    },
+    "171": {
+      "id": 171,
+      "name": "Lanturn",
+      "originalName": "lanturn",
+      "speciesId": 171,
+      "types": [
+        "water",
+        "electric"
+      ],
+      "generation": 2,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 22.5
+    },
+    "172": {
+      "id": 172,
+      "name": "Pichu",
+      "originalName": "pichu",
+      "speciesId": 172,
+      "types": [
+        "electric"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 2
+    },
+    "173": {
+      "id": 173,
+      "name": "Mélo",
+      "originalName": "cleffa",
+      "speciesId": 173,
+      "types": [
+        "fairy"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 3
+    },
+    "174": {
+      "id": 174,
+      "name": "Toudoudou",
+      "originalName": "igglybuff",
+      "speciesId": 174,
+      "types": [
+        "normal",
+        "fairy"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 1
+    },
+    "175": {
+      "id": 175,
+      "name": "Togepi",
+      "originalName": "togepi",
+      "speciesId": 175,
+      "types": [
+        "fairy"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 1.5
+    },
+    "176": {
+      "id": 176,
+      "name": "Togetic",
+      "originalName": "togetic",
+      "speciesId": 176,
+      "types": [
+        "fairy",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "white",
+      "evolutionStage": 2,
+      "heightM": 0.6,
+      "weightKg": 3.2
+    },
+    "177": {
+      "id": 177,
+      "name": "Natu",
+      "originalName": "natu",
+      "speciesId": 177,
+      "types": [
+        "psychic",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.2,
+      "weightKg": 2
+    },
+    "178": {
+      "id": 178,
+      "name": "Xatu",
+      "originalName": "xatu",
+      "speciesId": 178,
+      "types": [
+        "psychic",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 15
+    },
+    "179": {
+      "id": 179,
+      "name": "Wattouat",
+      "originalName": "mareep",
+      "speciesId": 179,
+      "types": [
+        "electric"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 7.8
+    },
+    "180": {
+      "id": 180,
+      "name": "Lainergie",
+      "originalName": "flaaffy",
+      "speciesId": 180,
+      "types": [
+        "electric"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "pink",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 13.3
+    },
+    "181": {
+      "id": 181,
+      "name": "Pharamp",
+      "originalName": "ampharos",
+      "speciesId": 181,
+      "types": [
+        "electric"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 3,
+      "heightM": 1.4,
+      "weightKg": 61.5
+    },
+    "182": {
+      "id": 182,
+      "name": "Joliflor",
+      "originalName": "bellossom",
+      "speciesId": 182,
+      "types": [
+        "grass"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 0.4,
+      "weightKg": 5.8
+    },
+    "183": {
+      "id": 183,
+      "name": "Marill",
+      "originalName": "marill",
+      "speciesId": 183,
+      "types": [
+        "water",
+        "fairy"
+      ],
+      "generation": 2,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 0.4,
+      "weightKg": 8.5
+    },
+    "184": {
+      "id": 184,
+      "name": "Azumarill",
+      "originalName": "azumarill",
+      "speciesId": 184,
+      "types": [
+        "water",
+        "fairy"
+      ],
+      "generation": 2,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 0.8,
+      "weightKg": 28.5
+    },
+    "185": {
+      "id": 185,
+      "name": "Simularbre",
+      "originalName": "sudowoodo",
+      "speciesId": 185,
+      "types": [
+        "rock"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 38
+    },
+    "186": {
+      "id": 186,
+      "name": "Tarpaud",
+      "originalName": "politoed",
+      "speciesId": 186,
+      "types": [
+        "water"
+      ],
+      "generation": 2,
+      "habitat": "waters-edge",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 1.1,
+      "weightKg": 33.9
+    },
+    "187": {
+      "id": 187,
+      "name": "Granivol",
+      "originalName": "hoppip",
+      "speciesId": 187,
+      "types": [
+        "grass",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 0.5
+    },
+    "188": {
+      "id": 188,
+      "name": "Floravol",
+      "originalName": "skiploom",
+      "speciesId": 188,
+      "types": [
+        "grass",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 0.6,
+      "weightKg": 1
+    },
+    "189": {
+      "id": 189,
+      "name": "Cotovol",
+      "originalName": "jumpluff",
+      "speciesId": 189,
+      "types": [
+        "grass",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 0.8,
+      "weightKg": 3
+    },
+    "190": {
+      "id": 190,
+      "name": "Capumain",
+      "originalName": "aipom",
+      "speciesId": 190,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 11.5
+    },
+    "191": {
+      "id": 191,
+      "name": "Tournegrin",
+      "originalName": "sunkern",
+      "speciesId": 191,
+      "types": [
+        "grass"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 1.8
+    },
+    "192": {
+      "id": 192,
+      "name": "Héliatronc",
+      "originalName": "sunflora",
+      "speciesId": 192,
+      "types": [
+        "grass"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 8.5
+    },
+    "193": {
+      "id": 193,
+      "name": "Yanma",
+      "originalName": "yanma",
+      "speciesId": 193,
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 1.2,
+      "weightKg": 38
+    },
+    "194": {
+      "id": 194,
+      "name": "Axoloto",
+      "originalName": "wooper",
+      "speciesId": 194,
+      "types": [
+        "water",
+        "ground"
+      ],
+      "generation": 2,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 8.5
+    },
+    "195": {
+      "id": 195,
+      "name": "Maraiste",
+      "originalName": "quagsire",
+      "speciesId": 195,
+      "types": [
+        "water",
+        "ground"
+      ],
+      "generation": 2,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.4,
+      "weightKg": 75
+    },
+    "196": {
+      "id": 196,
+      "name": "Mentali",
+      "originalName": "espeon",
+      "speciesId": 196,
+      "types": [
+        "psychic"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 26.5
+    },
+    "197": {
+      "id": 197,
+      "name": "Noctali",
+      "originalName": "umbreon",
+      "speciesId": 197,
+      "types": [
+        "dark"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "black",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 27
+    },
+    "198": {
+      "id": 198,
+      "name": "Cornèbre",
+      "originalName": "murkrow",
+      "speciesId": 198,
+      "types": [
+        "dark",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 2.1
+    },
+    "199": {
+      "id": 199,
+      "name": "Roigada",
+      "originalName": "slowking",
+      "speciesId": 199,
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "generation": 2,
+      "habitat": "waters-edge",
+      "color": "pink",
+      "evolutionStage": 2,
+      "heightM": 2,
+      "weightKg": 79.5
+    },
+    "200": {
+      "id": 200,
+      "name": "Feuforêve",
+      "originalName": "misdreavus",
+      "speciesId": 200,
+      "types": [
+        "ghost"
+      ],
+      "generation": 2,
+      "habitat": "cave",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 1
+    },
+    "201": {
+      "id": 201,
+      "name": "Zarbi",
+      "originalName": "unown",
+      "speciesId": 201,
+      "types": [
+        "psychic"
+      ],
+      "generation": 2,
+      "habitat": "rare",
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 5
+    },
+    "202": {
+      "id": 202,
+      "name": "Qulbutoké",
+      "originalName": "wobbuffet",
+      "speciesId": 202,
+      "types": [
+        "psychic"
+      ],
+      "generation": 2,
+      "habitat": "cave",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 28.5
+    },
+    "203": {
+      "id": 203,
+      "name": "Girafarig",
+      "originalName": "girafarig",
+      "speciesId": 203,
+      "types": [
+        "normal",
+        "psychic"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 1.5,
+      "weightKg": 41.5
+    },
+    "204": {
+      "id": 204,
+      "name": "Pomdepik",
+      "originalName": "pineco",
+      "speciesId": 204,
+      "types": [
+        "bug"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 7.2
+    },
+    "205": {
+      "id": 205,
+      "name": "Foretress",
+      "originalName": "forretress",
+      "speciesId": 205,
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 125.8
+    },
+    "206": {
+      "id": 206,
+      "name": "Insolourdo",
+      "originalName": "dunsparce",
+      "speciesId": 206,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "cave",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 1.5,
+      "weightKg": 14
+    },
+    "207": {
+      "id": 207,
+      "name": "Scorplane",
+      "originalName": "gligar",
+      "speciesId": 207,
+      "types": [
+        "ground",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 1.1,
+      "weightKg": 64.8
+    },
+    "208": {
+      "id": 208,
+      "name": "Steelix",
+      "originalName": "steelix",
+      "speciesId": 208,
+      "types": [
+        "steel",
+        "ground"
+      ],
+      "generation": 2,
+      "habitat": "cave",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 9.2,
+      "weightKg": 400
+    },
+    "209": {
+      "id": 209,
+      "name": "Snubbull",
+      "originalName": "snubbull",
+      "speciesId": 209,
+      "types": [
+        "fairy"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 7.8
+    },
+    "210": {
+      "id": 210,
+      "name": "Granbull",
+      "originalName": "granbull",
+      "speciesId": 210,
+      "types": [
+        "fairy"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.4,
+      "weightKg": 48.7
+    },
+    "211": {
+      "id": 211,
+      "name": "Qwilfish",
+      "originalName": "qwilfish",
+      "speciesId": 211,
+      "types": [
+        "water",
+        "poison"
+      ],
+      "generation": 2,
+      "habitat": "sea",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 3.9
+    },
+    "212": {
+      "id": 212,
+      "name": "Cizayox",
+      "originalName": "scizor",
+      "speciesId": 212,
+      "types": [
+        "bug",
+        "steel"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.8,
+      "weightKg": 118
+    },
+    "213": {
+      "id": 213,
+      "name": "Caratroc",
+      "originalName": "shuckle",
+      "speciesId": 213,
+      "types": [
+        "bug",
+        "rock"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 20.5
+    },
+    "214": {
+      "id": 214,
+      "name": "Scarhino",
+      "originalName": "heracross",
+      "speciesId": 214,
+      "types": [
+        "bug",
+        "fighting"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 1.5,
+      "weightKg": 54
+    },
+    "215": {
+      "id": 215,
+      "name": "Farfuret",
+      "originalName": "sneasel",
+      "speciesId": 215,
+      "types": [
+        "dark",
+        "ice"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 0.9,
+      "weightKg": 28
+    },
+    "216": {
+      "id": 216,
+      "name": "Teddiursa",
+      "originalName": "teddiursa",
+      "speciesId": 216,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 8.8
+    },
+    "217": {
+      "id": 217,
+      "name": "Ursaring",
+      "originalName": "ursaring",
+      "speciesId": 217,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.8,
+      "weightKg": 125.8
+    },
+    "218": {
+      "id": 218,
+      "name": "Limagma",
+      "originalName": "slugma",
+      "speciesId": 218,
+      "types": [
+        "fire"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 35
+    },
+    "219": {
+      "id": 219,
+      "name": "Volcaropod",
+      "originalName": "magcargo",
+      "speciesId": 219,
+      "types": [
+        "fire",
+        "rock"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 55
+    },
+    "220": {
+      "id": 220,
+      "name": "Marcacrin",
+      "originalName": "swinub",
+      "speciesId": 220,
+      "types": [
+        "ice",
+        "ground"
+      ],
+      "generation": 2,
+      "habitat": "cave",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 6.5
+    },
+    "221": {
+      "id": 221,
+      "name": "Cochignon",
+      "originalName": "piloswine",
+      "speciesId": 221,
+      "types": [
+        "ice",
+        "ground"
+      ],
+      "generation": 2,
+      "habitat": "cave",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 55.8
+    },
+    "222": {
+      "id": 222,
+      "name": "Corayon",
+      "originalName": "corsola",
+      "speciesId": 222,
+      "types": [
+        "water",
+        "rock"
+      ],
+      "generation": 2,
+      "habitat": "sea",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 5
+    },
+    "223": {
+      "id": 223,
+      "name": "Rémoraid",
+      "originalName": "remoraid",
+      "speciesId": 223,
+      "types": [
+        "water"
+      ],
+      "generation": 2,
+      "habitat": "sea",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 12
+    },
+    "224": {
+      "id": 224,
+      "name": "Octillery",
+      "originalName": "octillery",
+      "speciesId": 224,
+      "types": [
+        "water"
+      ],
+      "generation": 2,
+      "habitat": "sea",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 28.5
+    },
+    "225": {
+      "id": 225,
+      "name": "Cadoizo",
+      "originalName": "delibird",
+      "speciesId": 225,
+      "types": [
+        "ice",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.9,
+      "weightKg": 16
+    },
+    "226": {
+      "id": 226,
+      "name": "Démanta",
+      "originalName": "mantine",
+      "speciesId": 226,
+      "types": [
+        "water",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "sea",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 2.1,
+      "weightKg": 220
+    },
+    "227": {
+      "id": 227,
+      "name": "Airmure",
+      "originalName": "skarmory",
+      "speciesId": 227,
+      "types": [
+        "steel",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "rough-terrain",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 1.7,
+      "weightKg": 50.5
+    },
+    "228": {
+      "id": 228,
+      "name": "Malosse",
+      "originalName": "houndour",
+      "speciesId": 228,
+      "types": [
+        "dark",
+        "fire"
+      ],
+      "generation": 2,
+      "habitat": "rough-terrain",
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 10.8
+    },
+    "229": {
+      "id": 229,
+      "name": "Démolosse",
+      "originalName": "houndoom",
+      "speciesId": 229,
+      "types": [
+        "dark",
+        "fire"
+      ],
+      "generation": 2,
+      "habitat": "rough-terrain",
+      "color": "black",
+      "evolutionStage": 2,
+      "heightM": 1.4,
+      "weightKg": 35
+    },
+    "230": {
+      "id": 230,
+      "name": "Hyporoi",
+      "originalName": "kingdra",
+      "speciesId": 230,
+      "types": [
+        "water",
+        "dragon"
+      ],
+      "generation": 2,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 1.8,
+      "weightKg": 152
+    },
+    "231": {
+      "id": 231,
+      "name": "Phanpy",
+      "originalName": "phanpy",
+      "speciesId": 231,
+      "types": [
+        "ground"
+      ],
+      "generation": 2,
+      "habitat": "rough-terrain",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 33.5
+    },
+    "232": {
+      "id": 232,
+      "name": "Donphan",
+      "originalName": "donphan",
+      "speciesId": 232,
+      "types": [
+        "ground"
+      ],
+      "generation": 2,
+      "habitat": "rough-terrain",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 120
+    },
+    "233": {
+      "id": 233,
+      "name": "Porygon2",
+      "originalName": "porygon2",
+      "speciesId": 233,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 0.6,
+      "weightKg": 32.5
+    },
+    "234": {
+      "id": 234,
+      "name": "Cerfrousse",
+      "originalName": "stantler",
+      "speciesId": 234,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 1.4,
+      "weightKg": 71.2
+    },
+    "235": {
+      "id": 235,
+      "name": "Queulorior",
+      "originalName": "smeargle",
+      "speciesId": 235,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 1.2,
+      "weightKg": 58
+    },
+    "236": {
+      "id": 236,
+      "name": "Debugant",
+      "originalName": "tyrogue",
+      "speciesId": 236,
+      "types": [
+        "fighting"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 21
+    },
+    "237": {
+      "id": 237,
+      "name": "Kapoera",
+      "originalName": "hitmontop",
+      "speciesId": 237,
+      "types": [
+        "fighting"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1.4,
+      "weightKg": 48
+    },
+    "238": {
+      "id": 238,
+      "name": "Lippouti",
+      "originalName": "smoochum",
+      "speciesId": 238,
+      "types": [
+        "ice",
+        "psychic"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 6
+    },
+    "239": {
+      "id": 239,
+      "name": "Élekid",
+      "originalName": "elekid",
+      "speciesId": 239,
+      "types": [
+        "electric"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 23.5
+    },
+    "240": {
+      "id": 240,
+      "name": "Magby",
+      "originalName": "magby",
+      "speciesId": 240,
+      "types": [
+        "fire"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 21.4
+    },
+    "241": {
+      "id": 241,
+      "name": "Écrémeuh",
+      "originalName": "miltank",
+      "speciesId": 241,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 1.2,
+      "weightKg": 75.5
+    },
+    "242": {
+      "id": 242,
+      "name": "Leuphorie",
+      "originalName": "blissey",
+      "speciesId": 242,
+      "types": [
+        "normal"
+      ],
+      "generation": 2,
+      "habitat": "urban",
+      "color": "pink",
+      "evolutionStage": 3,
+      "heightM": 1.5,
+      "weightKg": 46.8
+    },
+    "243": {
+      "id": 243,
+      "name": "Raikou",
+      "originalName": "raikou",
+      "speciesId": 243,
+      "types": [
+        "electric"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 1.9,
+      "weightKg": 178
+    },
+    "244": {
+      "id": 244,
+      "name": "Entei",
+      "originalName": "entei",
+      "speciesId": 244,
+      "types": [
+        "fire"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 2.1,
+      "weightKg": 198
+    },
+    "245": {
+      "id": 245,
+      "name": "Suicune",
+      "originalName": "suicune",
+      "speciesId": 245,
+      "types": [
+        "water"
+      ],
+      "generation": 2,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 2,
+      "weightKg": 187
+    },
+    "246": {
+      "id": 246,
+      "name": "Embrylex",
+      "originalName": "larvitar",
+      "speciesId": 246,
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 72
+    },
+    "247": {
+      "id": 247,
+      "name": "Ymphect",
+      "originalName": "pupitar",
+      "speciesId": 247,
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 152
+    },
+    "248": {
+      "id": 248,
+      "name": "Tyranocif",
+      "originalName": "tyranitar",
+      "speciesId": 248,
+      "types": [
+        "rock",
+        "dark"
+      ],
+      "generation": 2,
+      "habitat": "mountain",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 2,
+      "weightKg": 202
+    },
+    "249": {
+      "id": 249,
+      "name": "Lugia",
+      "originalName": "lugia",
+      "speciesId": 249,
+      "types": [
+        "psychic",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "rare",
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 5.2,
+      "weightKg": 216
+    },
+    "250": {
+      "id": 250,
+      "name": "Ho-Oh",
+      "originalName": "ho-oh",
+      "speciesId": 250,
+      "types": [
+        "fire",
+        "flying"
+      ],
+      "generation": 2,
+      "habitat": "rare",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 3.8,
+      "weightKg": 199
+    },
+    "251": {
+      "id": 251,
+      "name": "Celebi",
+      "originalName": "celebi",
+      "speciesId": 251,
+      "types": [
+        "psychic",
+        "grass"
+      ],
+      "generation": 2,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 5
+    },
+    "252": {
+      "id": 252,
+      "name": "Arcko",
+      "originalName": "treecko",
+      "speciesId": 252,
+      "types": [
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 5
+    },
+    "253": {
+      "id": 253,
+      "name": "Massko",
+      "originalName": "grovyle",
+      "speciesId": 253,
+      "types": [
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 21.6
+    },
+    "254": {
+      "id": 254,
+      "name": "Jungko",
+      "originalName": "sceptile",
+      "speciesId": 254,
+      "types": [
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 1.7,
+      "weightKg": 52.2
+    },
+    "255": {
+      "id": 255,
+      "name": "Poussifeu",
+      "originalName": "torchic",
+      "speciesId": 255,
+      "types": [
+        "fire"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 2.5
+    },
+    "256": {
+      "id": 256,
+      "name": "Galifeu",
+      "originalName": "combusken",
+      "speciesId": 256,
+      "types": [
+        "fire",
+        "fighting"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 19.5
+    },
+    "257": {
+      "id": 257,
+      "name": "Braségali",
+      "originalName": "blaziken",
+      "speciesId": 257,
+      "types": [
+        "fire",
+        "fighting"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "red",
+      "evolutionStage": 3,
+      "heightM": 1.9,
+      "weightKg": 52
+    },
+    "258": {
+      "id": 258,
+      "name": "Gobou",
+      "originalName": "mudkip",
+      "speciesId": 258,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 7.6
+    },
+    "259": {
+      "id": 259,
+      "name": "Flobio",
+      "originalName": "marshtomp",
+      "speciesId": 259,
+      "types": [
+        "water",
+        "ground"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 0.7,
+      "weightKg": 28
+    },
+    "260": {
+      "id": 260,
+      "name": "Laggron",
+      "originalName": "swampert",
+      "speciesId": 260,
+      "types": [
+        "water",
+        "ground"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 1.5,
+      "weightKg": 81.9
+    },
+    "261": {
+      "id": 261,
+      "name": "Medhyèna",
+      "originalName": "poochyena",
+      "speciesId": 261,
+      "types": [
+        "dark"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 13.6
+    },
+    "262": {
+      "id": 262,
+      "name": "Grahyèna",
+      "originalName": "mightyena",
+      "speciesId": 262,
+      "types": [
+        "dark"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 37
+    },
+    "263": {
+      "id": 263,
+      "name": "Zigzaton",
+      "originalName": "zigzagoon",
+      "speciesId": 263,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 17.5
+    },
+    "264": {
+      "id": 264,
+      "name": "Linéon",
+      "originalName": "linoone",
+      "speciesId": 264,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "white",
+      "evolutionStage": 2,
+      "heightM": 0.5,
+      "weightKg": 32.5
+    },
+    "265": {
+      "id": 265,
+      "name": "Chenipotte",
+      "originalName": "wurmple",
+      "speciesId": 265,
+      "types": [
+        "bug"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 3.6
+    },
+    "266": {
+      "id": 266,
+      "name": "Armulys",
+      "originalName": "silcoon",
+      "speciesId": 266,
+      "types": [
+        "bug"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "white",
+      "evolutionStage": 2,
+      "heightM": 0.6,
+      "weightKg": 10
+    },
+    "267": {
+      "id": 267,
+      "name": "Charmillon",
+      "originalName": "beautifly",
+      "speciesId": 267,
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "yellow",
+      "evolutionStage": 3,
+      "heightM": 1,
+      "weightKg": 28.4
+    },
+    "268": {
+      "id": 268,
+      "name": "Blindalys",
+      "originalName": "cascoon",
+      "speciesId": 268,
+      "types": [
+        "bug"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 0.7,
+      "weightKg": 11.5
+    },
+    "269": {
+      "id": 269,
+      "name": "Papinox",
+      "originalName": "dustox",
+      "speciesId": 269,
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 1.2,
+      "weightKg": 31.6
+    },
+    "270": {
+      "id": 270,
+      "name": "Nénupiot",
+      "originalName": "lotad",
+      "speciesId": 270,
+      "types": [
+        "water",
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 2.6
+    },
+    "271": {
+      "id": 271,
+      "name": "Lombre",
+      "originalName": "lombre",
+      "speciesId": 271,
+      "types": [
+        "water",
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 32.5
+    },
+    "272": {
+      "id": 272,
+      "name": "Ludicolo",
+      "originalName": "ludicolo",
+      "speciesId": 272,
+      "types": [
+        "water",
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 1.5,
+      "weightKg": 55
+    },
+    "273": {
+      "id": 273,
+      "name": "Grainipiot",
+      "originalName": "seedot",
+      "speciesId": 273,
+      "types": [
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 4
+    },
+    "274": {
+      "id": 274,
+      "name": "Pifeuil",
+      "originalName": "nuzleaf",
+      "speciesId": 274,
+      "types": [
+        "grass",
+        "dark"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 28
+    },
+    "275": {
+      "id": 275,
+      "name": "Tengalice",
+      "originalName": "shiftry",
+      "speciesId": 275,
+      "types": [
+        "grass",
+        "dark"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 3,
+      "heightM": 1.3,
+      "weightKg": 59.6
+    },
+    "276": {
+      "id": 276,
+      "name": "Nirondelle",
+      "originalName": "taillow",
+      "speciesId": 276,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 2.3
+    },
+    "277": {
+      "id": 277,
+      "name": "Hélédelle",
+      "originalName": "swellow",
+      "speciesId": 277,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 0.7,
+      "weightKg": 19.8
+    },
+    "278": {
+      "id": 278,
+      "name": "Goélise",
+      "originalName": "wingull",
+      "speciesId": 278,
+      "types": [
+        "water",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 9.5
+    },
+    "279": {
+      "id": 279,
+      "name": "Bekipan",
+      "originalName": "pelipper",
+      "speciesId": 279,
+      "types": [
+        "water",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 28
+    },
+    "280": {
+      "id": 280,
+      "name": "Tarsal",
+      "originalName": "ralts",
+      "speciesId": 280,
+      "types": [
+        "psychic",
+        "fairy"
+      ],
+      "generation": 3,
+      "habitat": "urban",
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 6.6
+    },
+    "281": {
+      "id": 281,
+      "name": "Kirlia",
+      "originalName": "kirlia",
+      "speciesId": 281,
+      "types": [
+        "psychic",
+        "fairy"
+      ],
+      "generation": 3,
+      "habitat": "urban",
+      "color": "white",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 20.2
+    },
+    "282": {
+      "id": 282,
+      "name": "Gardevoir",
+      "originalName": "gardevoir",
+      "speciesId": 282,
+      "types": [
+        "psychic",
+        "fairy"
+      ],
+      "generation": 3,
+      "habitat": "urban",
+      "color": "white",
+      "evolutionStage": 3,
+      "heightM": 1.6,
+      "weightKg": 48.4
+    },
+    "283": {
+      "id": 283,
+      "name": "Arakdo",
+      "originalName": "surskit",
+      "speciesId": 283,
+      "types": [
+        "bug",
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 1.7
+    },
+    "284": {
+      "id": 284,
+      "name": "Maskadra",
+      "originalName": "masquerain",
+      "speciesId": 284,
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 3.6
+    },
+    "285": {
+      "id": 285,
+      "name": "Balignon",
+      "originalName": "shroomish",
+      "speciesId": 285,
+      "types": [
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 4.5
+    },
+    "286": {
+      "id": 286,
+      "name": "Chapignon",
+      "originalName": "breloom",
+      "speciesId": 286,
+      "types": [
+        "grass",
+        "fighting"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 39.2
+    },
+    "287": {
+      "id": 287,
+      "name": "Parecool",
+      "originalName": "slakoth",
+      "speciesId": 287,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 24
+    },
+    "288": {
+      "id": 288,
+      "name": "Vigoroth",
+      "originalName": "vigoroth",
+      "speciesId": 288,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "white",
+      "evolutionStage": 2,
+      "heightM": 1.4,
+      "weightKg": 46.5
+    },
+    "289": {
+      "id": 289,
+      "name": "Monaflèmit",
+      "originalName": "slaking",
+      "speciesId": 289,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 3,
+      "heightM": 2,
+      "weightKg": 130.5
+    },
+    "290": {
+      "id": 290,
+      "name": "Ningale",
+      "originalName": "nincada",
+      "speciesId": 290,
+      "types": [
+        "bug",
+        "ground"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 5.5
+    },
+    "291": {
+      "id": 291,
+      "name": "Ninjask",
+      "originalName": "ninjask",
+      "speciesId": 291,
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 12
+    },
+    "292": {
+      "id": 292,
+      "name": "Munja",
+      "originalName": "shedinja",
+      "speciesId": 292,
+      "types": [
+        "bug",
+        "ghost"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 0.8,
+      "weightKg": 1.2
+    },
+    "293": {
+      "id": 293,
+      "name": "Chuchmur",
+      "originalName": "whismur",
+      "speciesId": 293,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 16.3
+    },
+    "294": {
+      "id": 294,
+      "name": "Ramboum",
+      "originalName": "loudred",
+      "speciesId": 294,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1,
+      "weightKg": 40.5
+    },
+    "295": {
+      "id": 295,
+      "name": "Brouhabam",
+      "originalName": "exploud",
+      "speciesId": 295,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 1.5,
+      "weightKg": 84
+    },
+    "296": {
+      "id": 296,
+      "name": "Makuhita",
+      "originalName": "makuhita",
+      "speciesId": 296,
+      "types": [
+        "fighting"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 86.4
+    },
+    "297": {
+      "id": 297,
+      "name": "Hariyama",
+      "originalName": "hariyama",
+      "speciesId": 297,
+      "types": [
+        "fighting"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 2.3,
+      "weightKg": 253.8
+    },
+    "298": {
+      "id": 298,
+      "name": "Azurill",
+      "originalName": "azurill",
+      "speciesId": 298,
+      "types": [
+        "normal",
+        "fairy"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.2,
+      "weightKg": 2
+    },
+    "299": {
+      "id": 299,
+      "name": "Tarinor",
+      "originalName": "nosepass",
+      "speciesId": 299,
+      "types": [
+        "rock"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 97
+    },
+    "300": {
+      "id": 300,
+      "name": "Skitty",
+      "originalName": "skitty",
+      "speciesId": 300,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 11
+    },
+    "301": {
+      "id": 301,
+      "name": "Delcatty",
+      "originalName": "delcatty",
+      "speciesId": 301,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 32.6
+    },
+    "302": {
+      "id": 302,
+      "name": "Ténéfix",
+      "originalName": "sableye",
+      "speciesId": 302,
+      "types": [
+        "dark",
+        "ghost"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 11
+    },
+    "303": {
+      "id": 303,
+      "name": "Mysdibule",
+      "originalName": "mawile",
+      "speciesId": 303,
+      "types": [
+        "steel",
+        "fairy"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 11.5
+    },
+    "304": {
+      "id": 304,
+      "name": "Galekid",
+      "originalName": "aron",
+      "speciesId": 304,
+      "types": [
+        "steel",
+        "rock"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 60
+    },
+    "305": {
+      "id": 305,
+      "name": "Galegon",
+      "originalName": "lairon",
+      "speciesId": 305,
+      "types": [
+        "steel",
+        "rock"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 120
+    },
+    "306": {
+      "id": 306,
+      "name": "Galeking",
+      "originalName": "aggron",
+      "speciesId": 306,
+      "types": [
+        "steel",
+        "rock"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "gray",
+      "evolutionStage": 3,
+      "heightM": 2.1,
+      "weightKg": 360
+    },
+    "307": {
+      "id": 307,
+      "name": "Méditikka",
+      "originalName": "meditite",
+      "speciesId": 307,
+      "types": [
+        "fighting",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 11.2
+    },
+    "308": {
+      "id": 308,
+      "name": "Charmina",
+      "originalName": "medicham",
+      "speciesId": 308,
+      "types": [
+        "fighting",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 31.5
+    },
+    "309": {
+      "id": 309,
+      "name": "Dynavolt",
+      "originalName": "electrike",
+      "speciesId": 309,
+      "types": [
+        "electric"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 15.2
+    },
+    "310": {
+      "id": 310,
+      "name": "Élecsprint",
+      "originalName": "manectric",
+      "speciesId": 310,
+      "types": [
+        "electric"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 40.2
+    },
+    "311": {
+      "id": 311,
+      "name": "Posipi",
+      "originalName": "plusle",
+      "speciesId": 311,
+      "types": [
+        "electric"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 4.2
+    },
+    "312": {
+      "id": 312,
+      "name": "Négapi",
+      "originalName": "minun",
+      "speciesId": 312,
+      "types": [
+        "electric"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 4.2
+    },
+    "313": {
+      "id": 313,
+      "name": "Muciole",
+      "originalName": "volbeat",
+      "speciesId": 313,
+      "types": [
+        "bug"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 17.7
+    },
+    "314": {
+      "id": 314,
+      "name": "Lumivole",
+      "originalName": "illumise",
+      "speciesId": 314,
+      "types": [
+        "bug"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 17.7
+    },
+    "315": {
+      "id": 315,
+      "name": "Rosélia",
+      "originalName": "roselia",
+      "speciesId": 315,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 0.3,
+      "weightKg": 2
+    },
+    "316": {
+      "id": 316,
+      "name": "Gloupti",
+      "originalName": "gulpin",
+      "speciesId": 316,
+      "types": [
+        "poison"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 10.3
+    },
+    "317": {
+      "id": 317,
+      "name": "Avaltout",
+      "originalName": "swalot",
+      "speciesId": 317,
+      "types": [
+        "poison"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 1.7,
+      "weightKg": 80
+    },
+    "318": {
+      "id": 318,
+      "name": "Carvanha",
+      "originalName": "carvanha",
+      "speciesId": 318,
+      "types": [
+        "water",
+        "dark"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 20.8
+    },
+    "319": {
+      "id": 319,
+      "name": "Sharpedo",
+      "originalName": "sharpedo",
+      "speciesId": 319,
+      "types": [
+        "water",
+        "dark"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.8,
+      "weightKg": 88.8
+    },
+    "320": {
+      "id": 320,
+      "name": "Wailmer",
+      "originalName": "wailmer",
+      "speciesId": 320,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 2,
+      "weightKg": 130
+    },
+    "321": {
+      "id": 321,
+      "name": "Wailord",
+      "originalName": "wailord",
+      "speciesId": 321,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 14.5,
+      "weightKg": 398
+    },
+    "322": {
+      "id": 322,
+      "name": "Chamallot",
+      "originalName": "numel",
+      "speciesId": 322,
+      "types": [
+        "fire",
+        "ground"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 24
+    },
+    "323": {
+      "id": 323,
+      "name": "Camérupt",
+      "originalName": "camerupt",
+      "speciesId": 323,
+      "types": [
+        "fire",
+        "ground"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.9,
+      "weightKg": 220
+    },
+    "324": {
+      "id": 324,
+      "name": "Chartor",
+      "originalName": "torkoal",
+      "speciesId": 324,
+      "types": [
+        "fire"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 80.4
+    },
+    "325": {
+      "id": 325,
+      "name": "Spoink",
+      "originalName": "spoink",
+      "speciesId": 325,
+      "types": [
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 30.6
+    },
+    "326": {
+      "id": 326,
+      "name": "Groret",
+      "originalName": "grumpig",
+      "speciesId": 326,
+      "types": [
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 71.5
+    },
+    "327": {
+      "id": 327,
+      "name": "Spinda",
+      "originalName": "spinda",
+      "speciesId": 327,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 1.1,
+      "weightKg": 5
+    },
+    "328": {
+      "id": 328,
+      "name": "Kraknoix",
+      "originalName": "trapinch",
+      "speciesId": 328,
+      "types": [
+        "ground"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 15
+    },
+    "329": {
+      "id": 329,
+      "name": "Vibraninf",
+      "originalName": "vibrava",
+      "speciesId": 329,
+      "types": [
+        "ground",
+        "dragon"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 15.3
+    },
+    "330": {
+      "id": 330,
+      "name": "Libégon",
+      "originalName": "flygon",
+      "speciesId": 330,
+      "types": [
+        "ground",
+        "dragon"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 2,
+      "weightKg": 82
+    },
+    "331": {
+      "id": 331,
+      "name": "Cacnea",
+      "originalName": "cacnea",
+      "speciesId": 331,
+      "types": [
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 51.3
+    },
+    "332": {
+      "id": 332,
+      "name": "Cacturne",
+      "originalName": "cacturne",
+      "speciesId": 332,
+      "types": [
+        "grass",
+        "dark"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 77.4
+    },
+    "333": {
+      "id": 333,
+      "name": "Tylton",
+      "originalName": "swablu",
+      "speciesId": 333,
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 1.2
+    },
+    "334": {
+      "id": 334,
+      "name": "Altaria",
+      "originalName": "altaria",
+      "speciesId": 334,
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 20.6
+    },
+    "335": {
+      "id": 335,
+      "name": "Mangriff",
+      "originalName": "zangoose",
+      "speciesId": 335,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 1.3,
+      "weightKg": 40.3
+    },
+    "336": {
+      "id": 336,
+      "name": "Séviper",
+      "originalName": "seviper",
+      "speciesId": 336,
+      "types": [
+        "poison"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 2.7,
+      "weightKg": 52.5
+    },
+    "337": {
+      "id": 337,
+      "name": "Séléroc",
+      "originalName": "lunatone",
+      "speciesId": 337,
+      "types": [
+        "rock",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 168
+    },
+    "338": {
+      "id": 338,
+      "name": "Solaroc",
+      "originalName": "solrock",
+      "speciesId": 338,
+      "types": [
+        "rock",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 1.2,
+      "weightKg": 154
+    },
+    "339": {
+      "id": 339,
+      "name": "Barloche",
+      "originalName": "barboach",
+      "speciesId": 339,
+      "types": [
+        "water",
+        "ground"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 1.9
+    },
+    "340": {
+      "id": 340,
+      "name": "Barbicha",
+      "originalName": "whiscash",
+      "speciesId": 340,
+      "types": [
+        "water",
+        "ground"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 23.6
+    },
+    "341": {
+      "id": 341,
+      "name": "Écrapince",
+      "originalName": "corphish",
+      "speciesId": 341,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 11.5
+    },
+    "342": {
+      "id": 342,
+      "name": "Colhomard",
+      "originalName": "crawdaunt",
+      "speciesId": 342,
+      "types": [
+        "water",
+        "dark"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "red",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 32.8
+    },
+    "343": {
+      "id": 343,
+      "name": "Balbuto",
+      "originalName": "baltoy",
+      "speciesId": 343,
+      "types": [
+        "ground",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.5,
+      "weightKg": 21.5
+    },
+    "344": {
+      "id": 344,
+      "name": "Kaorine",
+      "originalName": "claydol",
+      "speciesId": 344,
+      "types": [
+        "ground",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "black",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 108
+    },
+    "345": {
+      "id": 345,
+      "name": "Lilia",
+      "originalName": "lileep",
+      "speciesId": 345,
+      "types": [
+        "rock",
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 23.8
+    },
+    "346": {
+      "id": 346,
+      "name": "Vacilys",
+      "originalName": "cradily",
+      "speciesId": 346,
+      "types": [
+        "rock",
+        "grass"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "green",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 60.4
+    },
+    "347": {
+      "id": 347,
+      "name": "Anorith",
+      "originalName": "anorith",
+      "speciesId": 347,
+      "types": [
+        "rock",
+        "bug"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 12.5
+    },
+    "348": {
+      "id": 348,
+      "name": "Armaldo",
+      "originalName": "armaldo",
+      "speciesId": 348,
+      "types": [
+        "rock",
+        "bug"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 68.2
+    },
+    "349": {
+      "id": 349,
+      "name": "Barpau",
+      "originalName": "feebas",
+      "speciesId": 349,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 7.4
+    },
+    "350": {
+      "id": 350,
+      "name": "Milobellus",
+      "originalName": "milotic",
+      "speciesId": 350,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "pink",
+      "evolutionStage": 2,
+      "heightM": 6.2,
+      "weightKg": 162
+    },
+    "351": {
+      "id": 351,
+      "name": "Morphéo",
+      "originalName": "castform",
+      "speciesId": 351,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 0.8
+    },
+    "352": {
+      "id": 352,
+      "name": "Kecleon",
+      "originalName": "kecleon",
+      "speciesId": 352,
+      "types": [
+        "normal"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 22
+    },
+    "353": {
+      "id": 353,
+      "name": "Polichombr",
+      "originalName": "shuppet",
+      "speciesId": 353,
+      "types": [
+        "ghost"
+      ],
+      "generation": 3,
+      "habitat": "urban",
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 2.3
+    },
+    "354": {
+      "id": 354,
+      "name": "Branette",
+      "originalName": "banette",
+      "speciesId": 354,
+      "types": [
+        "ghost"
+      ],
+      "generation": 3,
+      "habitat": "urban",
+      "color": "black",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 12.5
+    },
+    "355": {
+      "id": 355,
+      "name": "Skelénox",
+      "originalName": "duskull",
+      "speciesId": 355,
+      "types": [
+        "ghost"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 15
+    },
+    "356": {
+      "id": 356,
+      "name": "Téraclope",
+      "originalName": "dusclops",
+      "speciesId": 356,
+      "types": [
+        "ghost"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "black",
+      "evolutionStage": 2,
+      "heightM": 1.6,
+      "weightKg": 30.6
+    },
+    "357": {
+      "id": 357,
+      "name": "Tropius",
+      "originalName": "tropius",
+      "speciesId": 357,
+      "types": [
+        "grass",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "forest",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 2,
+      "weightKg": 100
+    },
+    "358": {
+      "id": 358,
+      "name": "Éoko",
+      "originalName": "chimecho",
+      "speciesId": 358,
+      "types": [
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "grassland",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 0.6,
+      "weightKg": 1
+    },
+    "359": {
+      "id": 359,
+      "name": "Absol",
+      "originalName": "absol",
+      "speciesId": 359,
+      "types": [
+        "dark"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 1.2,
+      "weightKg": 47
+    },
+    "360": {
+      "id": 360,
+      "name": "Okéoké",
+      "originalName": "wynaut",
+      "speciesId": 360,
+      "types": [
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 14
+    },
+    "361": {
+      "id": 361,
+      "name": "Stalgamin",
+      "originalName": "snorunt",
+      "speciesId": 361,
+      "types": [
+        "ice"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 0.7,
+      "weightKg": 16.8
+    },
+    "362": {
+      "id": 362,
+      "name": "Oniglali",
+      "originalName": "glalie",
+      "speciesId": 362,
+      "types": [
+        "ice"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "gray",
+      "evolutionStage": 2,
+      "heightM": 1.5,
+      "weightKg": 256.5
+    },
+    "363": {
+      "id": 363,
+      "name": "Obalie",
+      "originalName": "spheal",
+      "speciesId": 363,
+      "types": [
+        "ice",
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.8,
+      "weightKg": 39.5
+    },
+    "364": {
+      "id": 364,
+      "name": "Phogleur",
+      "originalName": "sealeo",
+      "speciesId": 364,
+      "types": [
+        "ice",
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 87.6
+    },
+    "365": {
+      "id": 365,
+      "name": "Kaimorse",
+      "originalName": "walrein",
+      "speciesId": 365,
+      "types": [
+        "ice",
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 1.4,
+      "weightKg": 150.6
+    },
+    "366": {
+      "id": 366,
+      "name": "Coquiperl",
+      "originalName": "clamperl",
+      "speciesId": 366,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 52.5
+    },
+    "367": {
+      "id": 367,
+      "name": "Serpang",
+      "originalName": "huntail",
+      "speciesId": 367,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.7,
+      "weightKg": 27
+    },
+    "368": {
+      "id": 368,
+      "name": "Rosabyss",
+      "originalName": "gorebyss",
+      "speciesId": 368,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "pink",
+      "evolutionStage": 2,
+      "heightM": 1.8,
+      "weightKg": 22.6
+    },
+    "369": {
+      "id": 369,
+      "name": "Relicanth",
+      "originalName": "relicanth",
+      "speciesId": 369,
+      "types": [
+        "water",
+        "rock"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 23.4
+    },
+    "370": {
+      "id": 370,
+      "name": "Lovdisc",
+      "originalName": "luvdisc",
+      "speciesId": 370,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "pink",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 8.7
+    },
+    "371": {
+      "id": 371,
+      "name": "Draby",
+      "originalName": "bagon",
+      "speciesId": 371,
+      "types": [
+        "dragon"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 42.1
+    },
+    "372": {
+      "id": 372,
+      "name": "Drackhaus",
+      "originalName": "shelgon",
+      "speciesId": 372,
+      "types": [
+        "dragon"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "white",
+      "evolutionStage": 2,
+      "heightM": 1.1,
+      "weightKg": 110.5
+    },
+    "373": {
+      "id": 373,
+      "name": "Drattak",
+      "originalName": "salamence",
+      "speciesId": 373,
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 1.5,
+      "weightKg": 102.6
+    },
+    "374": {
+      "id": 374,
+      "name": "Terhal",
+      "originalName": "beldum",
+      "speciesId": 374,
+      "types": [
+        "steel",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 0.6,
+      "weightKg": 95.2
+    },
+    "375": {
+      "id": 375,
+      "name": "Métang",
+      "originalName": "metang",
+      "speciesId": 375,
+      "types": [
+        "steel",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "blue",
+      "evolutionStage": 2,
+      "heightM": 1.2,
+      "weightKg": 202.5
+    },
+    "376": {
+      "id": 376,
+      "name": "Métalosse",
+      "originalName": "metagross",
+      "speciesId": 376,
+      "types": [
+        "steel",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "blue",
+      "evolutionStage": 3,
+      "heightM": 1.6,
+      "weightKg": 550
+    },
+    "377": {
+      "id": 377,
+      "name": "Regirock",
+      "originalName": "regirock",
+      "speciesId": 377,
+      "types": [
+        "rock"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 1.7,
+      "weightKg": 230
+    },
+    "378": {
+      "id": 378,
+      "name": "Regice",
+      "originalName": "regice",
+      "speciesId": 378,
+      "types": [
+        "ice"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 1.8,
+      "weightKg": 175
+    },
+    "379": {
+      "id": 379,
+      "name": "Registeel",
+      "originalName": "registeel",
+      "speciesId": 379,
+      "types": [
+        "steel"
+      ],
+      "generation": 3,
+      "habitat": "cave",
+      "color": "gray",
+      "evolutionStage": 1,
+      "heightM": 1.9,
+      "weightKg": 205
+    },
+    "380": {
+      "id": 380,
+      "name": "Latias",
+      "originalName": "latias",
+      "speciesId": 380,
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 1.4,
+      "weightKg": 40
+    },
+    "381": {
+      "id": 381,
+      "name": "Latios",
+      "originalName": "latios",
+      "speciesId": 381,
+      "types": [
+        "dragon",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "waters-edge",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 2,
+      "weightKg": 60
+    },
+    "382": {
+      "id": 382,
+      "name": "Kyogre",
+      "originalName": "kyogre",
+      "speciesId": 382,
+      "types": [
+        "water"
+      ],
+      "generation": 3,
+      "habitat": "sea",
+      "color": "blue",
+      "evolutionStage": 1,
+      "heightM": 4.5,
+      "weightKg": 352
+    },
+    "383": {
+      "id": 383,
+      "name": "Groudon",
+      "originalName": "groudon",
+      "speciesId": 383,
+      "types": [
+        "ground"
+      ],
+      "generation": 3,
+      "habitat": "rough-terrain",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 3.5,
+      "weightKg": 950
+    },
+    "384": {
+      "id": 384,
+      "name": "Rayquaza",
+      "originalName": "rayquaza",
+      "speciesId": 384,
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "generation": 3,
+      "habitat": "rare",
+      "color": "green",
+      "evolutionStage": 1,
+      "heightM": 7,
+      "weightKg": 206.5
+    },
+    "385": {
+      "id": 385,
+      "name": "Jirachi",
+      "originalName": "jirachi",
+      "speciesId": 385,
+      "types": [
+        "steel",
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "mountain",
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 1.1
+    },
+    "386": {
+      "id": 386,
+      "name": "Deoxys",
+      "originalName": "deoxys-normal",
+      "speciesId": 386,
+      "types": [
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "rare",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 1.7,
+      "weightKg": 60.8
+    },
+    "407": {
+      "id": 407,
+      "name": "Roserade",
+      "originalName": "roserade",
+      "speciesId": 407,
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "green",
+      "evolutionStage": 3,
+      "heightM": 0.9,
+      "weightKg": 14.5
+    },
+    "429": {
+      "id": 429,
+      "name": "Magirêve",
+      "originalName": "mismagius",
+      "speciesId": 429,
+      "types": [
+        "ghost"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 4.4
+    },
+    "430": {
+      "id": 430,
+      "name": "Corboss",
+      "originalName": "honchkrow",
+      "speciesId": 430,
+      "types": [
+        "dark",
+        "flying"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "black",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 27.3
+    },
+    "442": {
+      "id": 442,
+      "name": "Spiritomb",
+      "originalName": "spiritomb",
+      "speciesId": 442,
+      "types": [
+        "ghost",
+        "dark"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 1,
+      "weightKg": 108
+    },
+    "477": {
+      "id": 477,
+      "name": "Noctunoir",
+      "originalName": "dusknoir",
+      "speciesId": 477,
+      "types": [
+        "ghost"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "black",
+      "evolutionStage": 3,
+      "heightM": 2.2,
+      "weightKg": 106.6
+    },
+    "478": {
+      "id": 478,
+      "name": "Momartik",
+      "originalName": "froslass",
+      "speciesId": 478,
+      "types": [
+        "ice",
+        "ghost"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "white",
+      "evolutionStage": 2,
+      "heightM": 1.3,
+      "weightKg": 26.6
+    },
+    "479": {
+      "id": 479,
+      "name": "Motisma",
+      "originalName": "rotom",
+      "speciesId": 479,
+      "types": [
+        "electric",
+        "ghost"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 0.3
+    },
+    "491": {
+      "id": 491,
+      "name": "Darkrai",
+      "originalName": "darkrai",
+      "speciesId": 491,
+      "types": [
+        "dark"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "black",
+      "evolutionStage": 1,
+      "heightM": 1.5,
+      "weightKg": 50.5
+    },
+    "607": {
+      "id": 607,
+      "name": "Funécire",
+      "originalName": "litwick",
+      "speciesId": 607,
+      "types": [
+        "ghost",
+        "fire"
+      ],
+      "generation": 5,
+      "habitat": null,
+      "color": "white",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 3.1
+    },
+    "608": {
+      "id": 608,
+      "name": "Mélancolux",
+      "originalName": "lampent",
+      "speciesId": 608,
+      "types": [
+        "ghost",
+        "fire"
+      ],
+      "generation": 5,
+      "habitat": null,
+      "color": "black",
+      "evolutionStage": 2,
+      "heightM": 0.6,
+      "weightKg": 13
+    },
+    "609": {
+      "id": 609,
+      "name": "Lugulabre",
+      "originalName": "chandelure",
+      "speciesId": 609,
+      "types": [
+        "ghost",
+        "fire"
+      ],
+      "generation": 5,
+      "habitat": null,
+      "color": "black",
+      "evolutionStage": 3,
+      "heightM": 1,
+      "weightKg": 34.3
+    },
+    "710": {
+      "id": 710,
+      "name": "Pitrouille",
+      "originalName": "pumpkaboo",
+      "speciesId": 710,
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "generation": 6,
+      "habitat": null,
+      "color": "brown",
+      "evolutionStage": 1,
+      "heightM": 0.4,
+      "weightKg": 5
+    },
+    "711": {
+      "id": 711,
+      "name": "Banshitrouye",
+      "originalName": "gourgeist",
+      "speciesId": 711,
+      "types": [
+        "ghost",
+        "grass"
+      ],
+      "generation": 6,
+      "habitat": null,
+      "color": "brown",
+      "evolutionStage": 2,
+      "heightM": 0.9,
+      "weightKg": 12.5
+    },
+    "778": {
+      "id": 778,
+      "name": "Mimiqui",
+      "originalName": "mimikyu",
+      "speciesId": 778,
+      "types": [
+        "ghost",
+        "fairy"
+      ],
+      "generation": 7,
+      "habitat": null,
+      "color": "yellow",
+      "evolutionStage": 1,
+      "heightM": 0.2,
+      "weightKg": 0.7
+    },
+    "854": {
+      "id": 854,
+      "name": "Théffroi",
+      "originalName": "sinistea",
+      "speciesId": 854,
+      "types": [
+        "ghost"
+      ],
+      "generation": 8,
+      "habitat": null,
+      "color": "purple",
+      "evolutionStage": 1,
+      "heightM": 0.1,
+      "weightKg": 0.2
+    },
+    "855": {
+      "id": 855,
+      "name": "Polthégeist",
+      "originalName": "polteageist",
+      "speciesId": 855,
+      "types": [
+        "ghost"
+      ],
+      "generation": 8,
+      "habitat": null,
+      "color": "purple",
+      "evolutionStage": 2,
+      "heightM": 0.2,
+      "weightKg": 0.4
+    },
+    "4103": {
+      "id": 4103,
+      "name": "Deoxys (Forme Attaque)",
+      "originalName": "deoxys-attack",
+      "speciesId": 386,
+      "types": [
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "rare",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 1.7,
+      "weightKg": 60.8
+    },
+    "4104": {
+      "id": 4104,
+      "name": "Deoxys (Forme Défense)",
+      "originalName": "deoxys-defense",
+      "speciesId": 386,
+      "types": [
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "rare",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 1.7,
+      "weightKg": 60.8
+    },
+    "4105": {
+      "id": 4105,
+      "name": "Deoxys (Forme Vitesse)",
+      "originalName": "deoxys-speed",
+      "speciesId": 386,
+      "types": [
+        "psychic"
+      ],
+      "generation": 3,
+      "habitat": "rare",
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 1.7,
+      "weightKg": 60.8
+    },
+    "4106": {
+      "id": 4106,
+      "name": "Motisma (Forme Chaleur)",
+      "originalName": "rotom-heat",
+      "speciesId": 479,
+      "types": [
+        "electric",
+        "fire"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 0.3
+    },
+    "4107": {
+      "id": 4107,
+      "name": "Motisma (Forme Lavage)",
+      "originalName": "rotom-wash",
+      "speciesId": 479,
+      "types": [
+        "electric",
+        "water"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 0.3
+    },
+    "4108": {
+      "id": 4108,
+      "name": "Motisma (Forme Froid)",
+      "originalName": "rotom-frost",
+      "speciesId": 479,
+      "types": [
+        "electric",
+        "ice"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 0.3
+    },
+    "4109": {
+      "id": 4109,
+      "name": "Motisma (Forme Hélice)",
+      "originalName": "rotom-fan",
+      "speciesId": 479,
+      "types": [
+        "electric",
+        "flying"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 0.3
+    },
+    "4110": {
+      "id": 4110,
+      "name": "Motisma (Forme Tonte)",
+      "originalName": "rotom-mow",
+      "speciesId": 479,
+      "types": [
+        "electric",
+        "grass"
+      ],
+      "generation": 4,
+      "habitat": null,
+      "color": "red",
+      "evolutionStage": 1,
+      "heightM": 0.3,
+      "weightKg": 0.3
+    }
+  },
+  "failures": []
+}
