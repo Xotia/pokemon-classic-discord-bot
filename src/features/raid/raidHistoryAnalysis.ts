@@ -8,6 +8,7 @@ import {
   type ZoneType,
 } from "./adaptiveDifficulty";
 import { HALLOWEEN_ZONE_LABEL } from "../halloweenEvent/halloweenEventConfig";
+import { RAID_DIFFICULTY_SETTINGS } from "../../config/raidDifficultySettings";
 import { matchesMeteoriteZone } from "../meteoriteEvent/meteoriteEventConfig";
 
 /** Un raid normal reconstitué depuis les journaux (ouverture + résolution appariées). */
@@ -223,6 +224,12 @@ export type RaidReplayResult = {
  * Rejoue les règles de mise à jour sur l'historique (ordre chronologique)
  * depuis l'état par défaut, et en tire l'état recommandé et la fourchette de
  * la prochaine difficulté.
+ *
+ * La pression rejouée ne descend pas sous la valeur par défaut : les défaites
+ * de l'historique ancien venaient d'une difficulté tirée au hasard (2 à 5),
+ * pas d'un calcul trop ambitieux. Les garder ferait démarrer un petit serveur
+ * au plancher de pression et retarderait sa remontée de plusieurs raids. La
+ * force des équipes, elle, est bien apprise (P).
  */
 export function replayRaidHistory(raids: AnalyzedRaid[], activePlayers: number): RaidReplayResult {
   const ordered = [...raids].sort((a, b) => a.resolvedAt.localeCompare(b.resolvedAt));
@@ -232,6 +239,7 @@ export function replayRaidHistory(raids: AnalyzedRaid[], activePlayers: number):
     const { raidId, resolvedAt, difficulty, participants, success, ratio } = raid;
     state = updateDifficultyState(state, { raidId, resolvedAt, difficulty, participants, success, ratio });
   }
+  state = { ...state, pressure: Math.max(state.pressure, RAID_DIFFICULTY_SETTINGS.defaultPressure) };
 
   return {
     state,

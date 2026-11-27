@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";
+import { parseAnalyzeArgs } from "./analyzeRaidDifficultyArgs";
 import { playersDb, raidDifficultyDb } from "../../config/paths";
 import { loadRaidDifficultyState, countActivePlayers, saveRaidDifficultyState } from "../../features/raid/raidDifficulty.service";
 import {
@@ -13,14 +14,10 @@ import {
  * Analyse l'historique des raids à partir des journaux et recommande l'état
  * de difficulté adaptative (N, P, T) du serveur.
  *
- * Usage : npm run analyze:raid-difficulty -- [--logs-dir <dossier>] [--guild <id>] [--apply]
+ * Usage : npm run analyze:raid-difficulty [logs=<dossier>] [guild=<id>] [apply]
+ * (aussi : -- --logs-dir <dossier> --guild <id> --apply, voir analyzeRaidDifficultyArgs.ts)
  * Par défaut : rapport seul. --apply écrit data/guilds/<id>/raid_difficulty.json.
  */
-
-function getArg(argv: string[], name: string): string | null {
-  const index = argv.indexOf(name);
-  return index !== -1 && argv[index + 1] ? argv[index + 1] : null;
-}
 
 async function readLines(file: string): Promise<string[]> {
   const lines: string[] = [];
@@ -110,10 +107,11 @@ async function analyzeGuild(guildId: string, logFile: string, apply: boolean): P
 }
 
 async function main(): Promise<void> {
-  const argv = process.argv.slice(2);
-  const logsDir = path.resolve(getArg(argv, "--logs-dir") ?? "logs");
-  const onlyGuild = getArg(argv, "--guild");
-  const apply = argv.includes("--apply");
+  const args = parseAnalyzeArgs(process.argv.slice(2));
+  const logsDir = path.resolve(args.logsDir ?? "logs");
+  const onlyGuild = args.guild;
+  const apply = args.apply;
+  console.log(`Journaux lus dans : ${logsDir}`);
 
   const guildsLogDir = path.join(logsDir, "guilds");
   const guildIds = onlyGuild ? [onlyGuild] : listGuildIds(guildsLogDir);

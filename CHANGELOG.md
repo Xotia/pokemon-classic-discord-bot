@@ -8,11 +8,11 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## Ajouts
 
 ### Difficulté adaptative des raids, par serveur
-- La difficulté des raids normaux n'est plus tirée entre 2 et 5 : elle est calculée pour chaque serveur, `D = clamp(2, 8, N_attendu × P × T × aléa × facteurZone)`, arrondie à l'entier (`src/features/raid/adaptiveDifficulty.ts`). `N_attendu` : moyenne lissée des inscrits, plafonnée par les joueurs actifs (capture dans les 7 derniers jours). `P` : puissance par joueur apprise des raids passés. `T` : pression, qui monte après une victoire et baisse après une défaite. Aléa entre 0,85 et 1,15 ; facteur 0,85 pour un raid « nouvelle zone ».
-- Réglages regroupés dans `src/config/raidDifficultySettings.ts`.
+- La difficulté des raids normaux n'est plus tirée entre 2 et 5 : elle est calculée pour chaque serveur, `D = clamp(1, 8, N_attendu × P × T × aléa × facteurZone)`, arrondie à l'entier (`src/features/raid/adaptiveDifficulty.ts`). `N_attendu` : moyenne lissée des inscrits, plafonnée par les joueurs actifs (capture dans les 7 derniers jours). `P` : puissance par joueur apprise des raids passés. `T` : pression, qui monte après une victoire et baisse après une défaite. Aléa entre 0,85 et 1,15 ; facteur 0,85 pour un raid « nouvelle zone ».
+- Réglages regroupés dans `src/config/raidDifficultySettings.ts`. Plancher ×1 (et non ×2) : sur l'historique de prod, un petit serveur joué à 1 ou 2 joueurs perdait 83 % de ses raids à ×2 et en aurait gagné 78 % à ×1. Lissage de N à 0,5, pour suivre en 2 à 3 raids un serveur qui se remet à jouer.
 - État et historique des 20 derniers raids par serveur : `data/guilds/<id>/raid_difficulty.json`, mis à jour à la résolution de chaque raid normal. Un échec de mise à jour est journalisé (`raid_difficulty_update_failed`) sans bloquer le cycle du raid.
 - `RaidState` gagne `difficultyMode` (`"adaptive"` ou `"fixed"`, absent = fixe) et `zoneType`. Les raids d'évènement gardent une difficulté fixe et ne font pas évoluer l'état.
-- Script `npm run analyze:raid-difficulty` : analyse de l'historique des raids d'un serveur.
+- Script `npm run analyze:raid-difficulty` : analyse de l'historique des raids d'un serveur. Arguments sans tirets (`logs=<dossier> guild=<id> apply`), car sous PowerShell le `--` de `npm run … -- --logs-dir` est retiré et npm garde l'option pour lui. La forme `--logs-dir` reste acceptée, avec repli sur `npm_config_logs_dir`. L'état rejoué garde une pression d'au moins 0,85 : les défaites de l'ancien tirage aléatoire ne doivent pas retarder la remontée d'un petit serveur.
 
 ### Préparation de l'évènement de Noël (actif du 1er au 25 décembre 2026, heure de Paris)
 - Code livré dans la 3.11.0 mais inactif avant le 1er décembre. Le patchnote des joueurs n'en dit rien : les nouveautés sont dans `PATCHNOTE-NOEL.md`, publié automatiquement par le bot le 1er décembre à 00h00 (voir plus bas).

@@ -7,11 +7,15 @@
  */
 export const RAID_DIFFICULTY_SETTINGS = {
   /** Bornes de la difficulté finale (entière). */
-  minDifficulty: 2,
+  minDifficulty: 1,
   maxDifficulty: 8,
 
-  /** N_attendu : lissage (EMA) du nombre d'inscrits, 0 inclus. */
-  registrantsAlpha: 0.3,
+  /**
+   * N_attendu : lissage (EMA) du nombre d'inscrits, 0 inclus. 0,5 plutôt que
+   * 0,3 : un serveur qui se remet à jouer est suivi en 2 à 3 raids au lieu de 5
+   * à 8 (simulation sur l'historique de prod, nov. 2026).
+   */
+  registrantsAlpha: 0.5,
   /** Valeur de départ d'un serveur sans historique (plafonnée par les joueurs actifs). */
   defaultExpectedRegistrants: 3,
   /** Plancher du nombre d'inscrits attendu une fois plafonné. */

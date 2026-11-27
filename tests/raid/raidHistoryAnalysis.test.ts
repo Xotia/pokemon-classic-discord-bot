@@ -82,16 +82,33 @@ describe("replayRaidHistory", () => {
     const { raids } = parseRaidLogLines(lines, GUILD);
     const { state, nextRange } = replayRaidHistory([...raids].reverse(), 10);
 
-    // a : N 3 -> 2,7 ; P 0,9 + 0,25 x (3 x 1,5 / 2 - 0,9) = 1,2375 ; T 0,88
-    // b (vide) : N 2,7 -> 1,89 ; P et T inchangés
-    expect(state.expectedRegistrants).toBeCloseTo(1.89);
+    // a : N 3 -> 2,5 ; P 0,9 + 0,25 x (3 x 1,5 / 2 - 0,9) = 1,2375 ; T 0,88
+    // b (vide) : N 2,5 -> 1,25 ; P et T inchangés
+    expect(state.expectedRegistrants).toBeCloseTo(1.25);
     expect(state.powerPerPlayer).toBeCloseTo(1.2375);
     expect(state.pressure).toBeCloseTo(0.88);
     expect(state.history.map((h) => h.raidId)).toEqual(["a", "b"]);
 
-    const base = 1.89 * 1.2375 * 0.88;
+    const base = 1.25 * 1.2375 * 0.88;
     expect(nextRange.available.min).toBe(Math.round(base * 0.85));
     expect(nextRange.available.max).toBe(Math.round(base * 1.15));
     expect(nextRange.next.max).toBeLessThanOrEqual(nextRange.available.max);
+  });
+
+  it("la pression rejouée ne descend pas sous la valeur par défaut (défaites de l'ancien tirage)", () => {
+    const losses = Array.from({ length: 10 }, (_, i) => ({
+      raidId: `l${i}`,
+      resolvedAt: new Date(Date.UTC(2026, 9, i + 1)).toISOString(),
+      difficulty: 4,
+      participants: 1,
+      success: false,
+      ratio: 0.15, // force 4 x 0,15 = 0,6 boss x1, sous le P par défaut (0,9)
+      zone: "Route",
+      zoneType: null,
+      legacy: true,
+    }));
+    const { state } = replayRaidHistory(losses, 10);
+    expect(state.pressure).toBe(0.85); // sans plancher : 0,85 - 10 x 0,05 → 0,6
+    expect(state.powerPerPlayer).toBeLessThan(0.9); // la force réelle, elle, est apprise
   });
 });

@@ -46,9 +46,31 @@ describe("computeAdaptiveDifficulty", () => {
     expect(computeAdaptiveDifficulty(s, 10, "next", MIDDLE).difficulty).toBe(7); // 6,8
   });
 
-  it("borne la difficulté entre 2 et 8", () => {
-    expect(computeAdaptiveDifficulty(state({ powerPerPlayer: 0.05 }), 10, "available", MIDDLE).difficulty).toBe(2);
+  it("borne la difficulté entre 1 et 8", () => {
+    expect(computeAdaptiveDifficulty(state({ powerPerPlayer: 0.05 }), 10, "available", MIDDLE).difficulty).toBe(1);
     expect(computeAdaptiveDifficulty(state({ expectedRegistrants: 50, powerPerPlayer: 5 }), 100, "available", MIDDLE).difficulty).toBe(8);
+  });
+
+  it("un petit serveur qui se met à gagner voit la difficulté remonter (plancher ×1)", () => {
+    // Départ type du petit serveur de prod : raids souvent vides, pression au plancher.
+    let s = state({ expectedRegistrants: 0.16, powerPerPlayer: 0.96, pressure: 0.6 });
+    const difficulties: number[] = [];
+    for (let i = 0; i < 20; i++) {
+      const d = computeAdaptiveDifficulty(s, 10, "available", MIDDLE).difficulty;
+      difficulties.push(d);
+      const power = 2.15; // deux joueurs, force exprimée en « boss ×1 »
+      s = updateDifficultyState(s, {
+        raidId: `r${i}`,
+        resolvedAt: new Date(2027, 0, i + 1).toISOString(),
+        difficulty: d,
+        participants: 2,
+        success: power >= d,
+        ratio: power / d,
+      });
+    }
+    expect(difficulties[0]).toBe(1);
+    expect(Math.max(...difficulties)).toBeGreaterThanOrEqual(2);
+    expect(difficulties.slice(-5).every((d) => d >= 2)).toBe(true);
   });
 
   it("computeDifficultyRange : alea au plus bas et au plus haut", () => {
@@ -85,7 +107,7 @@ describe("updateDifficultyState", () => {
     const next = updateDifficultyState(state(), obs({ participants: 0, success: false, ratio: 0 }));
     expect(next.powerPerPlayer).toBe(0.9);
     expect(next.pressure).toBe(0.85);
-    expect(next.expectedRegistrants).toBeCloseTo(3 + 0.3 * (0 - 3));
+    expect(next.expectedRegistrants).toBeCloseTo(3 + 0.5 * (0 - 3));
     expect(next.history).toHaveLength(1);
   });
 
@@ -111,8 +133,8 @@ describe("updateDifficultyState", () => {
     expect(next.history[0].ratio).toBe(3);
   });
 
-  it("met N à jour par EMA 0,3 sur les inscrits", () => {
-    expect(updateDifficultyState(state(), obs({ participants: 5 })).expectedRegistrants).toBeCloseTo(3.6);
+  it("met N à jour par EMA 0,5 sur les inscrits", () => {
+    expect(updateDifficultyState(state(), obs({ participants: 5 })).expectedRegistrants).toBeCloseTo(4);
   });
 
   it("ignore un raid déjà enregistré et borne l'historique à 20", () => {
