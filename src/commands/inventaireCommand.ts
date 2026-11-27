@@ -42,7 +42,7 @@ export async function inventaireCommand(interaction: any) {
     .setDescription(itemLines.length > 0 ? itemLines.join("\n") : "Aucun objet pour l'instant.");
 
   if (showUnown && player) {
-    embed.addFields({ name: "🔤 Lettres de Zarbi", value: formatUnownLetters(player), inline: false });
+    embed.addFields({ name: "📖 Carnet des lettres de Zarbi", value: formatUnownLetters(player), inline: false });
   }
 
   if (vouchers.length > 0) {

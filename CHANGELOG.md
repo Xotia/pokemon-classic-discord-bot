@@ -17,7 +17,7 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Lettres de Zarbi
 - Profil : `unownLetters` (A offerte à tous, profils existants migrés au démarrage) et `lastUnownCaptureDay`.
 - Une lettre se débloque par jour du 1er au 25 décembre. Une fois par jour, une capture dans les Ruines archéologiques donne une lettre débloquée que le joueur n'a pas encore. Ruines verrouillées : accès scellé, une capture par jour, lettre uniquement. Ruines débloquées : la première capture du jour donne la lettre, les suivantes suivent le tirage normal. La capture de lettre consomme le cooldown et rapporte l'XP d'un commun. Continue après décembre.
-- Lettres affichées dans `/inventaire`.
+- Lettres affichées dans `/inventaire`, rubrique « Carnet des lettres de Zarbi » (liste et total sur 26).
 
 ### `/guess`
 - Un Pokémon par jour et par serveur, tiré parmi les générations 1 à 3, commun à tous les joueurs ; nouveau tirage à minuit (Paris). Indices : types, génération, habitat, couleur, stade d'évolution, taille et poids (plus grand ou plus petit). Essais publics, cooldown de 20 minutes par joueur.
