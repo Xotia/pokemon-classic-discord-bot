@@ -14,6 +14,11 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `RaidState` gagne `difficultyMode` (`"adaptive"` ou `"fixed"`, absent = fixe) et `zoneType`. Les raids d'évènement gardent une difficulté fixe et ne font pas évoluer l'état.
 - Script `npm run analyze:raid-difficulty` : analyse de l'historique des raids d'un serveur. Arguments sans tirets (`logs=<dossier> guild=<id> apply`), car sous PowerShell le `--` de `npm run … -- --logs-dir` est retiré et npm garde l'option pour lui. La forme `--logs-dir` reste acceptée, avec repli sur `npm_config_logs_dir`. L'état rejoué garde une pression d'au moins 0,85 : les défaites de l'ancien tirage aléatoire ne doivent pas retarder la remontée d'un petit serveur.
 
+### Simulateur de raid : mode world boss
+- `npm run raid-sim:build` publie aussi `world-bosses.json` : les 33 world boss de `data/world-boss-list.json` (id, nom, sprite, types, type d'attaque, stats, efficacités défensives ; ni lore ni portail) et les paliers de portail (`WORLD_BOSS_PORTAL_TIERS`).
+- L'interface gagne un choix « Raid / World boss ». En world boss : liste des Gigamax, type d'attaque imposé, menace saisie par la couleur du portail (vert = 1 … noir = 8 ; blanc = 9 ou plus, à préciser). En raid, la menace va de 1 à 15, ce qui couvre la nouvelle échelle ×1 à ×8.
+- Test de parité : pour chaque world boss publié et plusieurs menaces, le simulateur donne le même combat que le moteur du bot.
+
 ### Préparation de l'évènement de Noël (actif du 1er au 25 décembre 2026, heure de Paris)
 - Code livré dans la 3.11.0 mais inactif avant le 1er décembre. Le patchnote des joueurs n'en dit rien : les nouveautés sont dans `PATCHNOTE-NOEL.md`, publié automatiquement par le bot le 1er décembre à 00h00 (voir plus bas).
 - `src/features/christmasEvent/christmasEventConfig.ts` : dates de l'évènement en UTC (`2026-11-30T23:00:00Z` → `2026-12-25T22:59:59Z`). `CHRISTMAS_EVENT_DEBUG=1` force l'activation en dev ; en plus, une « journée » de Zarbi y dure 10 s (une lettre de plus et une capture de Zarbi toutes les 10 s depuis le démarrage du bot), une page du journal tombe à chaque capture dans sa zone, et les cooldowns de `/align-zarbi` (1 h) et de `/guess` (20 min) passent à 10 s. Les messages de cooldown affichent les secondes sous une minute.

@@ -52,6 +52,15 @@ Le pokédex publié (`pokedex.json`) est **reconstruit champ par champ** par
 efficacités défensives. Ni rareté, ni zones, ni génération.
 `tests/scripts/buildRaidSimulator.test.ts` verrouille cette liste blanche.
 
+Les world boss (`world-bosses.json`) suivent la même règle : id, nom, sprite,
+types, type d'attaque imposé, stats et efficacités défensives, lus depuis
+`data/world-boss-list.json` (validée au build). Ni lore, ni nom de portail, ni
+`eventOnly`. Le fichier publie aussi les paliers de portail
+(`WORLD_BOSS_PORTAL_TIERS`) : le joueur saisit la **couleur** annoncée, le
+simulateur en déduit la menace (vert = 1 … noir = 8, blanc = 9 et plus, à
+préciser). `tests/raid/raidSimulatorParity.test.ts` vérifie, pour chaque world
+boss publié, que le simulateur donne le même combat que le bot.
+
 Le serveur d'aperçu exposait autrefois une route `/data/` qui servait
 n'importe quel JSON du dossier `data/` du bot — `players.json` et
 `guilds.json` compris. Elle a été supprimée. **Ne la réintroduisez pas** : le

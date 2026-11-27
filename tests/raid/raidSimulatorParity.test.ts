@@ -6,6 +6,10 @@ import {
   BruteBattleDefender,
 } from "../../src/features/raid/computeBruteRaidResult";
 import { RaidStats } from "../../src/types/raid/RaidStats";
+import { multiplyStats } from "../../src/features/raid/raidGenerator.service";
+import { loadWorldBossList } from "../../src/features/worldBoss/worldBossCatalog";
+import { WORLD_BOSS_PORTAL_TIERS } from "../../src/features/worldBoss/worldBossPortalTier";
+import { buildPublishedWorldBosses } from "../../src/scripts/raid-tools/buildRaidSimulator";
 
 /**
  * Le simulateur web rejoue le combat dans le navigateur, sans TypeScript et
@@ -149,6 +153,63 @@ describe("parité simulateur web / moteur de raid du bot", () => {
       expect(actual.participantsCount).toBe(expected.participantsCount);
       expect(actual.teamStats).toEqual(expected.teamStats);
       expect(actual.statDiffs).toEqual(expected.statDiffs);
+    });
+  }
+});
+
+/**
+ * World boss : le simulateur combat avec l'entrée PUBLIÉE (world-bosses.json),
+ * le bot avec le boss que construit generateWorldBossState depuis la liste.
+ * Si le build oublie ou déforme un champ (type d'attaque, efficacités), les
+ * deux résultats divergent ici.
+ */
+describe("parité simulateur web / bot pour les world boss", () => {
+  const published = buildPublishedWorldBosses();
+  const catalog = loadWorldBossList();
+  const team: SimDefender[] = [
+    { attackType: "water", stats: stats(100, 120, 90, 80, 95, 110), defenseEffectiveness: NEUTRAL },
+    { attackType: "fire", stats: stats(80, 90, 130, 110, 120, 70), defenseEffectiveness: RESISTANT },
+    { attackType: "grass", stats: stats(95, 110, 100, 100, 100, 100), defenseEffectiveness: IMMUNE },
+  ];
+
+  it("publie tous les world boss de la liste et tous les paliers de portail", () => {
+    expect(published.bosses.map((b) => b.id)).toEqual(catalog.map((e) => e.id));
+    expect(published.portalTiers.map((t) => t.minDifficulty)).toEqual(
+      WORLD_BOSS_PORTAL_TIERS.map((t) => t.minDifficulty),
+    );
+  });
+
+  for (const difficulty of [1, 4, 9, 14]) {
+    it(`même résultat que le bot pour chaque world boss, menace ${difficulty}`, () => {
+      for (const entry of catalog) {
+        const simBoss = published.bosses.find((b) => b.id === entry.id)!;
+        const botBoss: BruteBattleBoss = {
+          finalStats: multiplyStats(entry.stats, difficulty),
+          attackType: entry.attackType,
+          defenseEffectiveness: entry.defenseEffectiveness,
+        };
+        const expected = computeBruteBattleResult(
+          botBoss,
+          team.map((d) => ({ attackType: d.attackType, snapshot: { defenseEffectiveness: d.defenseEffectiveness, stats: d.stats } })),
+        );
+        const actual = core.computeBattle(
+          {
+            finalStats: core.multiplyStats(simBoss.stats as RaidStats, difficulty),
+            attackType: simBoss.attackType,
+            defenseEffectiveness: simBoss.effectiveness.defense,
+          },
+          team,
+        );
+        const { success, missingStats, participantsCount, teamStats, statDiffs } = actual;
+        expect({ id: entry.id, success, missingStats, participantsCount, teamStats, statDiffs }).toEqual({
+          id: entry.id,
+          success: expected.success,
+          missingStats: expected.missingStats,
+          participantsCount: expected.participantsCount,
+          teamStats: expected.teamStats,
+          statDiffs: expected.statDiffs,
+        });
+      }
     });
   }
 });

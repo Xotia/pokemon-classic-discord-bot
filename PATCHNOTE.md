@@ -21,6 +21,12 @@ Les coulisses s'activent pour décembre. Rendez-vous le **1er décembre**…
 
 ---
 
+## Le simulateur affronte les world boss
+
+Le simulateur de raid propose maintenant un mode **World boss**. Choisissez le Gigamax, la **couleur du portail** annoncée, et votre équipe : le simulateur rejoue le combat comme le centre le fera.
+
+---
+
 ## Corrections et coulisses
 
 - `/pokedex` affiche désormais les titres gagnés pendant les évènements.

@@ -19,6 +19,8 @@ import {
   POKEMON_GEN2_DB,
   POKEMON_GEN3_DB,
 } from "../../config/paths";
+import { loadWorldBossList } from "../../features/worldBoss/worldBossCatalog";
+import { WORLD_BOSS_PORTAL_TIERS } from "../../features/worldBoss/worldBossPortalTier";
 
 const PROJECT_ROOT = path.resolve(__dirname, "..", "..", "..");
 const SOURCE_DIR = path.join(PROJECT_ROOT, "tools", "raid-simulator", "src");
@@ -132,6 +134,53 @@ export function buildPublishedPokedex(): PublishedPokemon[] {
   return [...byId.values()].sort((a, b) => a.id - b.id);
 }
 
+/**
+ * World boss publiés : les seuls champs utiles au combat et à l'affichage.
+ * Le lore et le nom du portail restent au bot (ce sont des textes de mise en
+ * scène, révélés à l'ouverture), tout comme `eventOnly`.
+ */
+type PublishedWorldBoss = {
+  id: string;
+  name: string;
+  image: string;
+  types: string[];
+  attackType: string;
+  stats: Record<string, number>;
+  effectiveness: { defense: Record<string, number> };
+};
+
+/** Paliers de portail : la couleur que voient les joueurs, et la difficulté qu'elle cache. */
+type PublishedPortalTier = { id: string; label: string; emoji: string; minDifficulty: number };
+
+export type PublishedWorldBosses = { bosses: PublishedWorldBoss[]; portalTiers: PublishedPortalTier[] };
+
+export function buildPublishedWorldBosses(): PublishedWorldBosses {
+  // loadWorldBossList valide déjà chaque entrée (types connus, six stats,
+  // efficacités atteignables) : une liste invalide fait échouer le build.
+  const bosses = loadWorldBossList().map((entry) => {
+    const stats: Record<string, number> = {};
+    for (const key of STAT_KEYS) stats[key] = entry.stats[key];
+    return {
+      id: entry.id,
+      name: entry.name,
+      image: entry.sprite,
+      types: [...entry.types],
+      attackType: entry.attackType,
+      stats,
+      effectiveness: { defense: { ...entry.defenseEffectiveness } },
+    };
+  });
+
+  const portalTiers = WORLD_BOSS_PORTAL_TIERS.map((tier) => ({
+    id: tier.id,
+    label: tier.label,
+    emoji: tier.emoji,
+    minDifficulty: tier.minDifficulty,
+  }));
+
+  return { bosses, portalTiers };
+}
+
 function build(): void {
   fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -148,10 +197,16 @@ function build(): void {
   const pokedexPath = path.join(OUTPUT_DIR, "pokedex.json");
   fs.writeFileSync(pokedexPath, JSON.stringify(pokedex), "utf-8");
 
+  const worldBosses = buildPublishedWorldBosses();
+  fs.writeFileSync(path.join(OUTPUT_DIR, "world-bosses.json"), JSON.stringify(worldBosses), "utf-8");
+
   const sizeKb = Math.round(fs.statSync(pokedexPath).size / 1024);
   console.log(`Simulateur de raid construit dans dist-web/raid-simulator/`);
   console.log(`  ${STATIC_FILES.length} fichiers statiques`);
   console.log(`  pokedex.json : ${pokedex.length} Pokémon, ${sizeKb} Ko`);
+  console.log(
+    `  world-bosses.json : ${worldBosses.bosses.length} world boss, ${worldBosses.portalTiers.length} paliers de portail`,
+  );
 }
 
 if (require.main === module) {
