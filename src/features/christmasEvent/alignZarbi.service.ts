@@ -87,7 +87,9 @@ export interface AlignZarbiOptions {
  * vide, déjà trouvé, lettres manquantes, cooldown (D23), puis comparaison du
  * hash. Le cooldown n'est consommé que par une tentative comparée.
  *
- * Le mot proposé n'est ni stocké ni journalisé.
+ * Le mot proposé n'est stocké ni dans le profil ni dans l'état du serveur.
+ * La commande l'écrit dans le journal admin des essais (alignZarbiLog.ts),
+ * sauf s'il est juste.
  */
 export async function attemptAlignZarbi(
   guildId: string,

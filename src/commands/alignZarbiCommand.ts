@@ -13,7 +13,12 @@ import {
   UNOWN_DECIPHERER_TITLE,
   pickFollowerRewardPokemon,
 } from "../features/christmasEvent/alignZarbi";
-import { AlignZarbiAttempt, attemptAlignZarbi } from "../features/christmasEvent/alignZarbi.service";
+import { AlignZarbiAttempt, attemptAlignZarbi, getAlignZarbiSecret } from "../features/christmasEvent/alignZarbi.service";
+import { isMysteryWord } from "../features/christmasEvent/noelSecret";
+import { logAlignZarbiAttempt } from "../features/christmasEvent/alignZarbiLog";
+
+/** Nom de l'option : Discord en impose un, affiché devant la saisie (`___: …`). */
+export const ALIGN_ZARBI_OPTION = "___";
 
 // Textes de /align-zarbi. Aucun ne dépend du mot mystère, et la réponse à un
 // mauvais mot est la même quel que soit le mot proposé (D19).
@@ -83,9 +88,21 @@ export async function alignZarbiCommand(interaction: ChatInputCommandInteraction
   const name = interaction.user.globalName || interaction.user.username;
   const logger = getLoggerForGuild(guildId);
 
-  const attempt = await attemptAlignZarbi(guildId, userId, name, interaction.options.getString("mot", true));
-  // Jamais le mot proposé dans les logs : seulement le résultat.
+  const word = interaction.options.getString(ALIGN_ZARBI_OPTION, true);
+  const now = new Date();
+  const attempt = await attemptAlignZarbi(guildId, userId, name, word, { now });
+  // Jamais le mot proposé dans les logs du bot : seulement le résultat. Le mot
+  // va dans le journal admin des essais (data/guilds/, non versionné), sauf le bon.
   logger.info(`🔤 /align-zarbi : joueur = ${userId} | résultat = ${attempt.kind}`);
+  try {
+    const secret = getAlignZarbiSecret();
+    const isSecretWord = secret !== undefined && isMysteryWord(word, secret);
+    await logAlignZarbiAttempt(guildId, { at: now, userId, name, word, attempt, isMysteryWord: isSecretWord });
+  } catch (error) {
+    logger.error(
+      `❌ /align-zarbi : essai non journalisé : ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
 
   if (attempt.kind !== "solved") {
     await interaction.editReply(buildAlignZarbiMessage(attempt));

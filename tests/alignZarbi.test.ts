@@ -77,6 +77,11 @@ import {
   loadAlignZarbiState,
 } from "../src/features/christmasEvent/alignZarbi.service";
 import { ALIGN_ZARBI_MESSAGES, alignZarbiCommand } from "../src/commands/alignZarbiCommand";
+import {
+  ALIGN_ZARBI_SOLVED_PLACEHOLDER,
+  alignZarbiAttemptsLog,
+  formatAlignZarbiAttemptLine,
+} from "../src/features/christmasEvent/alignZarbiLog";
 import { commands } from "../src/commandDefinitions";
 
 const GUILD = "align-guild";
@@ -362,13 +367,65 @@ describe("/align-zarbi (commande)", () => {
     await alignZarbiCommand(a as any);
     expect(replyText(a)).toBe("Les Zarbi sont encore dispersés. Ils se réaligneront dans 40 minutes.");
   });
+
+  describe("journal admin des essais", () => {
+    const logLines = () =>
+      fs.existsSync(alignZarbiAttemptsLog(GUILD))
+        ? fs.readFileSync(alignZarbiAttemptsLog(GUILD), "utf-8").trimEnd().split("\n")
+        : [];
+
+    it("une ligne par essai : date de Paris, joueur, mot proposé, résultat", async () => {
+      await alignZarbiCommand(fakeInteraction("p0", "Chat") as any);
+      await alignZarbiCommand(fakeInteraction("poor", "chat") as any);
+      vi.setSystemTime(new Date(NOW.getTime() + 20 * 60 * 1000));
+      await alignZarbiCommand(fakeInteraction("p0", "lune") as any);
+
+      expect(logLines()).toEqual([
+        "10/12/2026 13:00:00 | p0 (p0) | Chat | mauvais mot",
+        "10/12/2026 13:00:00 | poor (poor) | chat | lettres manquantes : C, H, T",
+        "10/12/2026 13:20:00 | p0 (p0) | lune | cooldown (40 min restantes)",
+      ]);
+    });
+
+    it("le bon mot n'apparaît jamais, même refusé par le cooldown ou déjà trouvé", async () => {
+      await alignZarbiCommand(fakeInteraction("p1", "CHAT") as any);
+      await alignZarbiCommand(fakeInteraction("p1", "zébu") as any); // cooldown
+      await alignZarbiCommand(fakeInteraction("p0", "zebu") as any); // trouvé
+      await alignZarbiCommand(fakeInteraction("p0", "ZEBU") as any); // déjà trouvé
+
+      const lines = logLines();
+      expect(lines).toHaveLength(4);
+      expect(lines[1]).toContain(`| ${ALIGN_ZARBI_SOLVED_PLACEHOLDER} | cooldown`);
+      expect(lines[2]).toContain(`| ${ALIGN_ZARBI_SOLVED_PLACEHOLDER} | TROUVÉ (premier du serveur)`);
+      expect(lines[3]).toContain(`| ${ALIGN_ZARBI_SOLVED_PLACEHOLDER} | déjà trouvé`);
+      expect(lines.join("\n")).not.toMatch(/z[eé]bu/i);
+    });
+
+    it("bon mot avec lettres manquantes : ni le mot ni ses lettres", async () => {
+      await alignZarbiCommand(fakeInteraction("poor", "zebu") as any);
+      expect(logLines()).toEqual([
+        `10/12/2026 13:00:00 | poor (poor) | ${ALIGN_ZARBI_SOLVED_PLACEHOLDER} | lettres manquantes (4)`,
+      ]);
+    });
+
+    it("neutralise le séparateur et les retours à la ligne saisis", () => {
+      const line = formatAlignZarbiAttemptLine({
+        at: NOW,
+        userId: "u",
+        name: "Bob|\nle\rmalin",
+        word: "a|b",
+        attempt: { kind: "wrong" },
+      });
+      expect(line).toBe("10/12/2026 13:00:00 | Bob le malin (u) | a b | mauvais mot\n");
+    });
+  });
 });
 
 describe("déclaration de /align-zarbi (D37)", () => {
-  it("description cryptique, une option « mot »", () => {
+  it("description cryptique, une option « ___ » (aucun nom parlant)", () => {
     const def = commands.find((c) => c.name === "align-zarbi") as any;
-    expect(def.description).toBe("Les Zarbi attendent…");
-    expect(def.options.map((o: any) => o.name)).toEqual(["mot"]);
+    expect(def.description).toBe("…");
+    expect(def.options.map((o: any) => o.name)).toEqual(["___"]);
   });
 
   it("absente de /help", () => {

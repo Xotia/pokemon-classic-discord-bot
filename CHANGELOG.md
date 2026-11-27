@@ -42,7 +42,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Script `npm run analyze:raid-difficulty` : analyse de l'historique des raids d'un serveur.
 
 ### Nouvelles commandes et options
-- `/guess [pokemon]`, `/journal [page]`, `/align-zarbi` (description volontairement sibylline, absente de `/help`).
+- `/guess [pokemon]`, `/journal [page]`, `/align-zarbi ___` (description et nom d'option volontairement sibyllins, absente de `/help`).
+- Journal admin des essais de `/align-zarbi` : `data/guilds/<id>/noel_align_zarbi_essais.log`, une ligne par essai (date et heure de Paris, joueur, mot proposé, résultat). Le bon mot n'y est jamais écrit : il est remplacé par « (mot mystère) », même quand l'essai est refusé (cooldown, lettres manquantes, déjà trouvé).
 - `/noel-force-cloture` (réservée à `ADMIN_ID`) : même chemin que le scheduler, refusée avant la fin de l'évènement sauf avec `CHRISTMAS_EVENT_DEBUG=1`.
 - Option `bon` sur `/capture-cible`.
 
