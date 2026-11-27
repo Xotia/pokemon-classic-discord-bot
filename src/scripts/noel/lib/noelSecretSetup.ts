@@ -72,7 +72,7 @@ export function buildNoelSecretContent(
   const warnings: string[] = [];
   if (options.sourceIsExample) {
     warnings.push(
-      "ordreLettres et loreQuotidien viennent du fichier d'exemple (valeurs factices) : remplace-les dans data/noel-secret.json, puis relance `npm run noel:secret -- --verifier`.",
+      "ordreLettres et loreQuotidien viennent du fichier d'exemple (valeurs factices) : remplace-les dans data/noel-secret.json, puis relance `npm run noel:secret verifier`.",
     );
   }
   const loreCount = validation.secret?.loreMessages.length ?? 0;
@@ -128,4 +128,77 @@ export function applyKeystrokes(state: HiddenInputState, chunk: string): HiddenI
     value += char;
   }
   return { value, done: false, cancelled: false };
+}
+
+// ---------------------------------------------------------------------------
+// Lettres du mot en gras dans le journal (indice) : chaque lettre du mot doit
+// apparaître en gras exactement une fois, sur l'ensemble des pages, dans le
+// texte (jamais dans la phrase finale, déjà en gras, ni dans un mot masqué).
+// Les messages ne nomment aucune lettre : seulement des nombres et des pages.
+// ---------------------------------------------------------------------------
+
+/** Une lettre seule entre `**` : `fo**r**êt`. */
+const BOLD_SINGLE_LETTER = /\*\*(\p{L})\*\*/gu;
+const MASKED_SPAN = /\[\[[^\[\]]*?\]\]/g;
+
+export interface JournalPageForBoldCheck {
+  page: number;
+  text: string;
+  referral: string;
+}
+
+export interface JournalBoldLettersReport {
+  problems: string[];
+  /** Nombre de lettres en gras par page, dans l'ordre des pages. */
+  perPage: { page: number; count: number }[];
+}
+
+export function checkJournalBoldLetters(word: string, pages: JournalPageForBoldCheck[]): JournalBoldLettersReport {
+  const target = normalizeMysteryWord(word).split("");
+  const problems: string[] = [];
+  const perPage: { page: number; count: number }[] = [];
+  /** lettre -> pages où elle est en gras */
+  const found = new Map<string, number[]>();
+
+  for (const { page, text, referral } of pages) {
+    const masked: Array<[number, number]> = [];
+    for (const m of text.matchAll(MASKED_SPAN)) masked.push([m.index!, m.index! + m[0].length]);
+
+    let count = 0;
+    for (const m of text.matchAll(BOLD_SINGLE_LETTER)) {
+      if (masked.some(([start, end]) => m.index! >= start && m.index! < end)) {
+        problems.push(`page ${page} : une lettre en gras est dans un mot masqué [[…]] (elle s'afficherait ▒)`);
+        continue;
+      }
+      count++;
+      const letter = normalizeMysteryWord(m[1]);
+      if (letter.length !== 1) {
+        problems.push(`page ${page} : une lettre en gras n'est pas une lettre de A à Z`);
+        continue;
+      }
+      found.set(letter, [...(found.get(letter) ?? []), page]);
+    }
+    perPage.push({ page, count });
+
+    if (referral.includes("**")) {
+      problems.push(`page ${page} : du gras dans la phrase finale (renvoi), déjà affichée en gras : à retirer`);
+    }
+  }
+
+  const missing = target.filter((letter) => !found.has(letter)).length;
+  if (missing > 0) {
+    problems.push(`${missing} lettre${missing > 1 ? "s" : ""} du mot ${missing > 1 ? "ne sont" : "n'est"} en gras nulle part`);
+  }
+  for (const [letter, onPages] of found) {
+    if (!target.includes(letter)) {
+      problems.push(`page${onPages.length > 1 ? "s" : ""} ${onPages.join(", ")} : une lettre en gras ne fait pas partie du mot`);
+    } else if (onPages.length > 1) {
+      const unique = [...new Set(onPages)];
+      problems.push(
+        `une lettre du mot est en gras ${onPages.length} fois (page${unique.length > 1 ? "s" : ""} ${unique.join(", ")}) : une seule suffit`,
+      );
+    }
+  }
+
+  return { problems, perPage };
 }

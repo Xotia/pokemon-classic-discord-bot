@@ -2,22 +2,27 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
+  NOEL_JOURNAL_FILE,
   NOEL_SECRET_EXAMPLE_FILE,
   NOEL_SECRET_FILE,
 } from "../../features/christmasEvent/noelDataFiles";
+import { loadNoelJournal } from "../../features/christmasEvent/noelJournal";
 import { loadNoelSecret } from "../../features/christmasEvent/noelSecret";
 import {
   EMPTY_INPUT,
   HiddenInputState,
   applyKeystrokes,
   buildNoelSecretContent,
+  checkJournalBoldLetters,
   verifyNoelSecretWord,
 } from "./lib/noelSecretSetup";
 
 // Prépare data/noel-secret.json (non versionné) sur la machine de l'admin.
 //
 //   npm run noel:secret                 saisit le mot, écrit son hash
-//   npm run noel:secret -- --verifier   vérifie le fichier existant avec un mot saisi
+//   npm run noel:secret verifier        vérifie le fichier existant avec un mot saisi
+//   (aussi : -- --verifier ; sous PowerShell le -- est retiré et npm garde
+//   l'option, d'où le repli sur npm_config_verifier)
 //
 // Le mot est lu au clavier sans écho, jamais affiché, jamais écrit : seul son
 // hash SHA-256 l'est. Si data/noel-secret.json existe déjà, son ordre des
@@ -87,12 +92,36 @@ async function verify(): Promise<number> {
   }
   const word = await readLine("Mot mystère (saisie masquée) : ", true);
   const { matches, problems } = verifyNoelSecretWord(readJson(NOEL_SECRET_FILE), word);
-  if (matches && problems.length === 0) {
-    console.log("✔ Le mot correspond au hash, et toutes ses lettres sortent à temps.");
-    checkIgnoredByGit(NOEL_SECRET_FILE);
+  if (!matches || problems.length > 0) {
+    printList("❌ Problèmes :", problems);
+    return 1;
+  }
+  console.log("✔ Le mot correspond au hash, et toutes ses lettres sortent à temps.");
+  checkIgnoredByGit(NOEL_SECRET_FILE);
+  return verifyJournalBoldLetters(word);
+}
+
+/** Les lettres du mot en gras dans le journal : une fois chacune, sans nommer de lettre. */
+function verifyJournalBoldLetters(word: string): number {
+  if (!existsSync(NOEL_JOURNAL_FILE)) {
+    console.log(`ℹ ${NOEL_JOURNAL_FILE} absent : lettres en gras du journal non vérifiées.`);
     return 0;
   }
-  printList("❌ Problèmes :", problems);
+  let pages;
+  try {
+    pages = loadNoelJournal({ eventActive: true }).pages;
+  } catch (error) {
+    console.error(`❌ Journal illisible : ${error instanceof Error ? error.message : String(error)}`);
+    return 1;
+  }
+  const { problems, perPage } = checkJournalBoldLetters(word, pages);
+  console.log(`Lettres en gras par page : ${perPage.map((p) => `p${p.page}=${p.count}`).join("  ")}`);
+  if (problems.length === 0) {
+    console.log("✔ Journal : chaque lettre du mot est en gras une seule fois, au bon endroit.");
+    checkIgnoredByGit(NOEL_JOURNAL_FILE);
+    return 0;
+  }
+  printList("❌ Journal :", problems);
   return 1;
 }
 
@@ -132,7 +161,11 @@ async function create(): Promise<number> {
   return 0;
 }
 
-const run = process.argv.includes("--verifier") ? verify : create;
+const wantsVerify =
+  process.argv.includes("--verifier") ||
+  process.argv.includes("verifier") ||
+  process.env.npm_config_verifier === "true";
+const run = wantsVerify ? verify : create;
 run()
   .then((code) => process.exit(code))
   .catch((error: Error) => {

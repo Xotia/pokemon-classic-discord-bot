@@ -6,6 +6,7 @@ import {
   EMPTY_INPUT,
   applyKeystrokes,
   buildNoelSecretContent,
+  checkJournalBoldLetters,
   verifyNoelSecretWord,
 } from "../../src/scripts/noel/lib/noelSecretSetup";
 import { computeClockOffset, installFakeClock } from "../../src/scripts/dev/fakeClock";
@@ -182,5 +183,60 @@ describe("horloge simulée", () => {
     expect(new Shifted(0).getTime()).toBe(0);
     expect(new Shifted("2026-12-01T00:00:00Z").toISOString()).toBe("2026-12-01T00:00:00.000Z");
     expect(new Shifted() instanceof Date).toBe(true);
+  });
+});
+
+describe("checkJournalBoldLetters (indice dans le journal)", () => {
+  // Mot de test : ZEBU. Jamais le vrai mot.
+  const page = (n: number, text: string, referral = "Rendez-vous plus loin.") => ({ page: n, text, referral });
+
+  it("chaque lettre du mot en gras une fois : aucun problème, compte par page", () => {
+    const report = checkJournalBoldLetters("zébu", [
+      page(1, "Le **z**éphyr souffle, l'**e**au gèle."),
+      page(2, "Rien de spécial ici."),
+      page(3, "Le **b**ois craque sous la **U**ne lune."),
+    ]);
+    expect(report.problems).toEqual([]);
+    expect(report.perPage).toEqual([
+      { page: 1, count: 2 },
+      { page: 2, count: 0 },
+      { page: 3, count: 2 },
+    ]);
+  });
+
+  it("lettres manquantes, en double ou hors du mot : signalées sans nommer de lettre", () => {
+    const report = checkJournalBoldLetters("ZEBU", [
+      page(1, "Le **z**éphyr et le **z**èbre."),
+      page(2, "Un **x**ylophone et l'**e**au."),
+    ]);
+    expect(report.problems).toEqual([
+      "2 lettres du mot ne sont en gras nulle part",
+      "une lettre du mot est en gras 2 fois (page 1) : une seule suffit",
+      "page 2 : une lettre en gras ne fait pas partie du mot",
+    ]);
+    for (const problem of report.problems) expect(problem).not.toMatch(/[ZEBUX]/);
+  });
+
+  it("gras dans un mot masqué ou dans la phrase finale : refusé", () => {
+    const report = checkJournalBoldLetters("ZEBU", [
+      page(1, "Le [[**z**èbre]] et **e**, **b**, **u**.", "Va vers la **r**ivière."),
+    ]);
+    expect(report.problems).toContain("page 1 : une lettre en gras est dans un mot masqué [[…]] (elle s'afficherait ▒)");
+    expect(report.problems).toContain("page 1 : du gras dans la phrase finale (renvoi), déjà affichée en gras : à retirer");
+    expect(report.problems).toContain("1 lettre du mot n'est en gras nulle part");
+  });
+
+  it("un passage entier en gras n'est pas compté comme une lettre", () => {
+    const report = checkJournalBoldLetters("ZEBU", [page(1, "**Attention** : **z** **e** **b** **u**")]);
+    expect(report.problems).toEqual([]);
+    expect(report.perPage[0].count).toBe(4);
+  });
+
+  it("le vrai journal se lit (avant que les lettres soient placées, il en manque)", () => {
+    const journalPath = path.resolve(__dirname, "../../data/noel-journal.example.json");
+    const raw = JSON.parse(fs.readFileSync(journalPath, "utf-8"));
+    const pages = raw.pages.map((p: any) => ({ page: p.page, text: p.texte, referral: p.renvoi }));
+    const report = checkJournalBoldLetters("ZEBU", pages);
+    expect(report.perPage).toHaveLength(pages.length);
   });
 });
