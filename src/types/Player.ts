@@ -27,6 +27,11 @@ export interface Player {
   items?: Record<string, number>;
   // Suivi par évènement, clé = id d'évènement (ex. "halloween2026").
   events?: Record<string, ContestProgress>;
+  // Lettres de Zarbi possédées (Noël 2026), hors Pokédex. A d'office ;
+  // optionnel pour les profils pas encore migrés (lire via getOwnedUnownLetters).
+  unownLetters?: string[];
+  // Jour (Paris, AAAA-MM-JJ) de la dernière capture de Zarbi dans les Ruines.
+  lastUnownCaptureDay?: string;
 }
 
 export type PlayersRecord = Record<string, Player>;
