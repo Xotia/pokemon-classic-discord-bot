@@ -67,6 +67,19 @@ Ouvrez **`/journal`** pour lire celles que votre serveur a déjà retrouvées. L
 
 ---
 
+## Des raids à la mesure de votre serveur
+
+La difficulté des raids ne se tire plus au hasard : elle s'adapte désormais à **chaque serveur**.
+
+- Elle tient compte du nombre de dresseurs qui participent d'habitude, et de la force de vos équipes lors des derniers raids.
+- Vous gagnez souvent ? Les boss deviennent plus coriaces. Vous perdez ? Ils se calment un peu.
+- Les raids dans une **nouvelle zone** restent un peu plus abordables.
+- La difficulté s'affiche maintenant sous la forme **×2** à **×8**.
+
+Les raids d'évènement gardent leur difficulté fixe.
+
+---
+
 ## Corrections et coulisses
 
 - `/pokedex` affiche désormais les titres gagnés pendant les évènements.

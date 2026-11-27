@@ -34,6 +34,13 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Bons de capture (`Player.captureVouchers`), affichés dans `/inventaire` et utilisés par `/capture-cible bon:true` : capture cadeau, sans débit ni crédit de données ni cooldown ; le bon n'est retiré que dans l'écriture de la capture.
 - Titres de profil (`Player.titles`), affichés dans `/pokedex`.
 
+### Difficulté adaptative des raids, par serveur
+- La difficulté des raids normaux n'est plus tirée entre 2 et 5 : elle est calculée pour chaque serveur, `D = clamp(2, 8, N_attendu × P × T × aléa × facteurZone)`, arrondie à l'entier (`src/features/raid/adaptiveDifficulty.ts`). `N_attendu` : moyenne lissée des inscrits, plafonnée par les joueurs actifs (capture dans les 7 derniers jours). `P` : puissance par joueur apprise des raids passés. `T` : pression, qui monte après une victoire et baisse après une défaite. Aléa entre 0,85 et 1,15 ; facteur 0,85 pour un raid « nouvelle zone ».
+- Réglages regroupés dans `src/config/raidDifficultySettings.ts`.
+- État et historique des 20 derniers raids par serveur : `data/guilds/<id>/raid_difficulty.json`, mis à jour à la résolution de chaque raid normal. Un échec de mise à jour est journalisé (`raid_difficulty_update_failed`) sans bloquer le cycle du raid.
+- `RaidState` gagne `difficultyMode` (`"adaptive"` ou `"fixed"`, absent = fixe) et `zoneType`. Les raids d'évènement gardent une difficulté fixe et ne font pas évoluer l'état.
+- Script `npm run analyze:raid-difficulty` : analyse de l'historique des raids d'un serveur.
+
 ### Nouvelles commandes et options
 - `/guess [pokemon]`, `/journal [page]`, `/align-zarbi` (description volontairement sibylline, absente de `/help`).
 - `/noel-force-cloture` (réservée à `ADMIN_ID`) : même chemin que le scheduler, refusée avant la fin de l'évènement sauf avec `CHRISTMAS_EVENT_DEBUG=1`.
@@ -42,6 +49,7 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## Modifications
 - Le cœur de la capture cadeau est extrait de `handleTargetedCapture` dans `grantCapturedPokemon` (comportement inchangé).
 - `/help` mentionne `/journal`.
+- Difficulté des raids affichée `×N` au lieu de `N/5` dans les embeds d'annonce, d'équipe et de résultat (`formatRaidDifficulty`).
 - Numéro de version : 3.10.0 → 3.11.0.
 - **Commandes à redéployer** (`npm run deploy`) : `/guess`, `/journal`, `/align-zarbi`, `/noel-force-cloture` et l'option `bon` de `/capture-cible`.
 
