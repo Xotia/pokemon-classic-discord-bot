@@ -74,9 +74,9 @@ export async function tryFindJournalPage(
 export function buildJournalDiscoveryEmbed(discovery: JournalDiscovery): EmbedBuilder {
   return new EmbedBuilder()
     .setColor(JOURNAL_COLOR)
-    .setTitle("📜 Une page du journal retrouvée !")
+    .setTitle("📜 Une page du journal a été trouvée !")
     .setDescription(
-      `**${discovery.find.name}** a retrouvé la page ${discovery.page.page} du vieux journal ` +
+      `**${discovery.find.name}** a trouvé la page ${discovery.page.page} du vieux journal ` +
         `(${discovery.page.page}/${discovery.totalPages}).\n\nTout le serveur peut la lire avec \`/journal\`.`,
     );
 }
