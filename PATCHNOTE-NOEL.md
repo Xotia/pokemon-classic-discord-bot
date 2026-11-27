@@ -23,10 +23,11 @@ Chaque jour, un Pokémon mystère des **générations 1 à 3** se cache, le mêm
 Chaque essai vous dit si vous brûlez : types, génération, habitat, couleur, stade d'évolution, et si le mystère est plus grand ou plus lourd que votre proposition. Les essais sont **publics** : ceux des autres vous aident aussi.
 
 - Un essai toutes les **20 minutes** par joueur.
-- Le **premier** qui trouve gagne **1 point** et met fin à la partie du jour. Un nouveau Pokémon arrive chaque matin à **7h**.
+- Le **premier** qui trouve gagne **1 pièce en chocolat** 🪙 et met fin à la partie du jour. Un nouveau Pokémon arrive chaque matin à **7h**.
 - **`/guess`** sans Pokémon affiche les essais du jour et le classement de l'évènement.
+- Vos pièces en chocolat sont rangées dans **`/inventaire`**.
 
-En cas d'égalité au classement, le premier arrivé à ce score passe devant.
+En cas d'égalité au classement, le premier arrivé à ce total passe devant.
 
 ---
 
@@ -35,32 +36,30 @@ En cas d'égalité au classement, le premier arrivé à ce score passe devant.
 Le **26 décembre au matin**, le classement de `/guess` est figé et récompensé :
 
 ```
-1er    capture ciblée légendaire chromatique + le titre « Maître du Guess 2026 »
+1er    capture ciblée, jusqu'à légendaire, au choix + le titre « Maître du Guess 2026 »
 2e     capture ciblée chromatique, jusqu'à mythique, au choix
 3e     capture ciblée, jusqu'à mythique, au choix
 Tous   5 000 données de recherche, pour au moins un /guess en décembre
 ```
 
-Les captures ciblées du podium sont des **bons**, visibles dans **`/inventaire`**. Pour en utiliser un : **`/capture-cible bon:True`**, en choisissant la zone et la rareté. C'est gratuit, et le bon n'est consommé que si la capture a bien lieu.
+Les captures du podium sont offertes par l'administrateur, dans la zone et la rareté de votre choix.
 
-Après Noël, `/guess` continue, pour le plaisir : il ne rapporte plus de points.
+Après Noël, `/guess` continue, pour le plaisir : il ne rapporte plus de pièces en chocolat.
 
 ---
 
-## Les Zarbi sont de retour
+## Les pierres s'éveillent
 
-Depuis toujours, vous possédez le Zarbi **A**. Mais il n'est pas seul.
+Depuis quelques nuits, les **Ruines archéologiques** ne dorment plus. Des glyphes luisent sur les murs, puis s'éteignent. Des silhouettes étranges flottent entre les colonnes et disparaissent dès qu'on les regarde.
 
-Du 1er au 25 décembre, une nouvelle forme de Zarbi se réveille chaque jour dans les **Ruines archéologiques**. Une fois par jour, une capture dans les Ruines vous en fait croiser un, et sa lettre rejoint votre collection.
+Même scellées, les Ruines laissent parfois filtrer quelque chose.
 
-Si les Ruines ne sont pas encore ouvertes sur votre serveur, elles restent scellées, mais un Zarbi parvient tout de même à se faufiler entre les pierres, une fois par jour.
-
-Retrouvez vos lettres dans **`/inventaire`**. Après Noël, les Zarbi continueront de se montrer dans les Ruines.
+Personne ne sait ce qu'elles cherchent à dire. Peut-être que quelqu'un, un jour, saura les lire.
 
 ---
 
 ## Un vieux journal
 
-Un chercheur est passé par ici avant vous. Il a laissé derrière lui un journal, et ses pages se sont éparpillées.
+Un chercheur est passé par ici avant vous. Il n'est jamais revenu.
 
-Ouvrez **`/journal`** pour lire celles que votre serveur a déjà retrouvées. Les autres attendent quelque part. Ceux qui les ramènent en seront récompensés.
+De lui, il ne reste qu'un journal aux pages arrachées, dispersées on ne sait où. **`/journal`** garde la trace de ce que votre serveur a déjà retrouvé.

@@ -223,14 +223,14 @@ describe("playGuess", () => {
     it("mystère trouvé : pas de ligne de points ni de message d'évènement terminé", () => {
       const s1 = play(createEmptyGuessState(), { userId: "u1", guess: TARGET, now: AFTER });
       const reply = buildOutcomeReply("guess-guild", "Bob", TARGET, s1.outcome, "after");
-      expect(text(reply)).not.toMatch(/point|classement|Noël|évènement/i);
+      expect(text(reply)).not.toMatch(/point|pièce|chocolat|classement|Noël|évènement/i);
       expect(text(reply)).toContain("nouveau mystère à 7h");
     });
 
     it("pendant : la ligne de points reste", () => {
       const s1 = play(createEmptyGuessState(), { userId: "u1", guess: TARGET, now: DURING });
       const reply = buildOutcomeReply("guess-guild", "Bob", TARGET, s1.outcome, "during");
-      expect(text(reply)).toContain("+1 point au classement de Noël");
+      expect(text(reply)).toContain("+1 pièce en chocolat ! Total : **1 pièce en chocolat**.");
     });
 
     it("déjà trouvé : sapin pendant l'évènement, plus après", () => {
@@ -247,7 +247,7 @@ describe("playGuess", () => {
     it("essai raté : pied sans mention de points", () => {
       const wrong = play(createEmptyGuessState(), { userId: "u1", guess: OTHER, now: AFTER }).outcome;
       const reply = buildOutcomeReply("guess-guild", "Bob", OTHER, wrong, "after");
-      expect(text(reply)).not.toMatch(/point|évènement/i);
+      expect(text(reply)).not.toMatch(/point|pièce|chocolat|évènement/i);
     });
   });
 

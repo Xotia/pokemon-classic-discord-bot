@@ -1,5 +1,4 @@
 import { Rarity } from "../config/rarity";
-import type { CaptureVoucher } from "../features/christmasEvent/captureVouchers";
 
 export interface PokemonCaptureStats {
   total: number;
@@ -39,8 +38,6 @@ export interface Player {
   lastAlignZarbiAt?: number;
   // Date ISO à laquelle le joueur a formé le mot des Zarbi (une seule fois).
   unownWordFoundAt?: string;
-  // Bons de capture ciblée gratuite (podium /guess de Noël), consommés par /capture-cible bon:true.
-  captureVouchers?: CaptureVoucher[];
   // Récompenses uniques déjà remises (ex. "noel2026-guess-closure"), pour ne jamais les remettre deux fois.
   grantedRewards?: string[];
 }

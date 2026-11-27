@@ -30,7 +30,8 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### `/guess`
 - Un Pokémon par jour et par serveur, tiré parmi les générations 1 à 3, commun à tous les joueurs ; nouveau tirage chaque matin à 7h (Paris), première partie le 1er décembre à 7h. Entre minuit et 7h, le mystère de la veille reste en jeu (le 26 décembre avant 7h, sans points). Indices : types, génération, habitat, couleur, stade d'évolution, taille et poids (plus grand ou plus petit). Essais publics, cooldown de 20 minutes par joueur.
 - Après l'évènement, les messages de `/guess` ne parlent plus de Noël ni de points (pas de 🎄, pas de ligne de score).
-- Le premier qui trouve gagne 1 point et clôt la partie du jour. Classement de l'évènement (égalité départagée par l'instant où le score a été atteint), affiché par `/guess` sans option. Après le 25 décembre, le jeu continue sans points.
+- Les points s'appellent « pièces en chocolat » 🪙 pour les joueurs (`src/features/guess/chocolateCoins.ts`) : messages de `/guess`, classement, annonce de clôture et `/help`. Ils restent stockés dans `leaderboard[userId].points`. `/inventaire` affiche une rubrique « 🪙 Pièces en chocolat » pendant l'évènement (même à 0), puis seulement si le joueur en a.
+- Le premier qui trouve gagne 1 pièce en chocolat et clôt la partie du jour. Classement de l'évènement (égalité départagée par l'instant où le score a été atteint), affiché par `/guess` sans option. Après le 25 décembre, le jeu continue sans points.
 - Données dans `data/pokemon-guess.json` (versionné), générées par `npm run generate-guess-data` depuis PokéAPI : le bot n'appelle pas PokéAPI en production.
 - État par serveur : `data/guilds/<id>/noel_guess.json`.
 
@@ -40,22 +41,20 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Message de lore quotidien publié dans le salon `loreChannelId` (repli sur `mainChannelId`), textes dans `data/noel-secret.json`. État : `data/guilds/<id>/noel_lore.json`.
 
 ### Clôture du 26 décembre
-- Le 26 décembre à 8h (Paris), un scheduler fige le classement de `/guess` et remet les récompenses en une écriture : bon de capture ciblée légendaire chromatique et titre « Maître du Guess 2026 » au 1er, bon chromatique (mythique ou moins) au 2e, bon non chromatique (mythique ou moins) au 3e, 5 000 données de recherche à chaque participant. Idempotent (`data/guilds/<id>/noel_closure.json` et marqueur dans le profil), annonce retentée si elle échoue.
-- Bons de capture (`Player.captureVouchers`), affichés dans `/inventaire` et utilisés par `/capture-cible bon:true` : capture cadeau, sans débit ni crédit de données ni cooldown ; le bon n'est retiré que dans l'écriture de la capture.
+- Le 26 décembre à 8h (Paris), un scheduler fige le classement de `/guess`, annonce le podium et remet en une écriture les récompenses automatiques : titre « Maître du Guess 2026 » au 1er, 5 000 données de recherche à chaque participant. Les captures du podium (1er : non chromatique, légendaire ou moins ; 2e : chromatique, mythique ou moins ; 3e : non chromatique, mythique ou moins) sont remises à la main par l'admin avec `/capture-cible-admin` ; l'annonce le dit. Idempotent (`data/guilds/<id>/noel_closure.json` et marqueur dans le profil), annonce retentée si elle échoue.
 - Titres de profil (`Player.titles`), affichés dans `/pokedex`.
 
 ### Nouvelles commandes et options
 - `/guess [pokemon]`, `/journal [page]`, `/align-zarbi ___` (description et nom d'option volontairement sibyllins, absente de `/help`).
 - Journal admin des essais de `/align-zarbi` : `data/guilds/<id>/noel_align_zarbi_essais.log`, une ligne par essai (date et heure de Paris, joueur, mot proposé, résultat). Le bon mot n'y est jamais écrit : il est remplacé par « (mot mystère) », même quand l'essai est refusé (cooldown, lettres manquantes, déjà trouvé).
 - `/noel-force-cloture` (réservée à `ADMIN_ID`) : même chemin que le scheduler, refusée avant la fin de l'évènement sauf avec `CHRISTMAS_EVENT_DEBUG=1`.
-- Option `bon` sur `/capture-cible`.
 
 ## Modifications
 - Le cœur de la capture cadeau est extrait de `handleTargetedCapture` dans `grantCapturedPokemon` (comportement inchangé).
 - `/help` mentionne `/journal`.
 - Difficulté des raids affichée `×N` au lieu de `N/5` dans les embeds d'annonce, d'équipe et de résultat (`formatRaidDifficulty`).
 - Numéro de version : 3.10.0 → 3.11.0.
-- **Commandes à redéployer** (`npm run deploy`) : `/guess`, `/journal`, `/align-zarbi`, `/noel-force-cloture` et l'option `bon` de `/capture-cible`.
+- **Commandes à redéployer** (`npm run deploy`) : `/guess`, `/journal`, `/align-zarbi` et `/noel-force-cloture`.
 
 ---
 

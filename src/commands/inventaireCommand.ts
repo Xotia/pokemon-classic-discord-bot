@@ -6,8 +6,8 @@ import {
   getOwnedUnownLetters,
   isUnownDailyAccessActive,
 } from "../features/christmasEvent/unownLetters";
-import { describeVoucher, getCaptureVouchers } from "../features/christmasEvent/captureVouchers";
-import { rarityList } from "../config/rarity";
+import { CHOCOLATE_COIN_EMOJI, formatChocolateCoins, getChocolateCoins } from "../features/guess/chocolateCoins";
+import { isChristmasEventActive } from "../features/christmasEvent/christmasEventConfig";
 
 export async function inventaireCommand(interaction: any) {
   await interaction.deferReply();
@@ -24,9 +24,11 @@ export async function inventaireCommand(interaction: any) {
   const showUnown =
     player != null && (isUnownDailyAccessActive() || getOwnedUnownLetters(player).length > 1);
 
-  const vouchers = getCaptureVouchers(player ?? undefined);
+  // Pièces en chocolat (/guess) : affichées pendant l'évènement, puis seulement si le joueur en a.
+  const chocolateCoins = player ? await getChocolateCoins(guildId, interaction.user.id) : 0;
+  const showCoins = player != null && (chocolateCoins > 0 || isChristmasEventActive());
 
-  if (owned.length === 0 && !showUnown && vouchers.length === 0) {
+  if (owned.length === 0 && !showUnown && !showCoins) {
     await interaction.editReply("🎒 Ton inventaire est vide pour l'instant.");
     return;
   }
@@ -45,11 +47,10 @@ export async function inventaireCommand(interaction: any) {
     embed.addFields({ name: "📖 Carnet des lettres de Zarbi", value: formatUnownLetters(player), inline: false });
   }
 
-  if (vouchers.length > 0) {
-    const label = (r: string) => rarityList.find((x) => x.rarity === r)?.french ?? r;
+  if (showCoins) {
     embed.addFields({
-      name: "🎟️ Bons de capture (`/capture-cible bon: True`)",
-      value: vouchers.map((v) => `- ${describeVoucher(v, label)}`).join("\n"),
+      name: `${CHOCOLATE_COIN_EMOJI} Pièces en chocolat`,
+      value: formatChocolateCoins(chocolateCoins),
       inline: false,
     });
   }

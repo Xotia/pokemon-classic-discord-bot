@@ -168,12 +168,6 @@ export const commands = [
         )
         .setRequired(false),
     )
-    .addBooleanOption((option) =>
-      option
-        .setName("bon")
-        .setDescription("true : utilise un bon de capture offert (podium de Noël), sans coût")
-        .setRequired(false),
-    )
     .toJSON(),
   new SlashCommandBuilder()
     .setName("capture-cible-admin")

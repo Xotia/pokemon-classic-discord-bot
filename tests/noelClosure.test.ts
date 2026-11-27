@@ -65,7 +65,6 @@ import {
   NOEL_CLOSURE_REWARD_KEY,
   applyClosureReward,
   buildClosureAnnouncement,
-  buildPodiumVoucher,
   isClosureDue,
   isForcedClosureAllowed,
   planClosure,
@@ -77,12 +76,6 @@ import {
   runNoelClosure,
   runNoelClosureTick,
 } from "../src/features/christmasEvent/noelClosureScheduler";
-import {
-  LEGENDARY_RARITIES,
-  MYTHIC_OR_LOWER_RARITIES,
-  findVoucherForRarity,
-} from "../src/features/christmasEvent/captureVouchers";
-import { captureCibleCommand } from "../src/commands/captureCibleCommand";
 import { commands } from "../src/commandDefinitions";
 
 const NOW = new Date("2026-12-26T07:00:00Z");
@@ -140,43 +133,37 @@ describe("planClosure : podium et participants", () => {
 
   it("annonce : médailles, mentions, et le montant des participants", () => {
     const text = buildClosureAnnouncement(planClosure({ a: entry(2, "2026-12-10T10:00:00Z"), z: entry(0, null, 1) }))!;
-    expect(text).toContain("🥇 <@a> (2 points)");
+    expect(text).toContain("🥇 <@a> (2 pièces en chocolat)");
     expect(text).toContain(GUESS_MASTER_TITLE);
     expect(text).not.toContain("🥈");
     expect(text).toContain("Les 2 participants");
+    expect(text).toContain("seront remises par l'administrateur");
+    expect(text).not.toMatch(/\bbons?\b|capture-cible/);
   });
 });
 
-describe("bons du podium (D11)", () => {
-  it("1er : légendaire chromatique ; 2e : chromatique mythique ou moins ; 3e : non chromatique mythique ou moins", () => {
-    const [v1, v2, v3] = ([1, 2, 3] as const).map((r) => buildPodiumVoucher(r, NOW));
-    expect(v1).toMatchObject({ shiny: true, allowedRarities: LEGENDARY_RARITIES });
-    expect(v2).toMatchObject({ shiny: true, allowedRarities: MYTHIC_OR_LOWER_RARITIES });
-    expect(v3).toMatchObject({ shiny: false, allowedRarities: MYTHIC_OR_LOWER_RARITIES });
-    expect(v2.allowedRarities).not.toContain("legendary");
-    expect(v2.allowedRarities).toContain("mythic");
-  });
-
-  it("applyClosureReward : 5 000 données, bon et titre une seule fois", () => {
+describe("récompenses automatiques (D11, D13) : titre et données, pas de capture", () => {
+  it("applyClosureReward : 5 000 données et titre du 1er, une seule fois", () => {
     const p = profile();
-    expect(applyClosureReward(p, 1, NOW)).toBe(true);
-    expect(applyClosureReward(p, 1, NOW)).toBe(false);
+    expect(applyClosureReward(p, 1)).toBe(true);
+    expect(applyClosureReward(p, 1)).toBe(false);
     expect(p.researchData).toBe(100 + GUESS_PARTICIPANT_REWARD);
-    expect(p.captureVouchers).toHaveLength(1);
     expect(p.titles).toEqual([GUESS_MASTER_TITLE]);
     expect(p.grantedRewards).toEqual([NOEL_CLOSURE_REWARD_KEY]);
+    expect(p.captureList).toBeUndefined(); // les captures du podium sont remises par l'admin
+  });
+
+  it("2e et 3e : seulement les données, pas de titre", () => {
+    const p = profile();
+    applyClosureReward(p, 2);
+    expect(p.researchData).toBe(100 + GUESS_PARTICIPANT_REWARD);
+    expect(p.titles).toBeUndefined();
   });
 
   it("le titre de l'étape 4 est conservé à côté du nouveau", () => {
     const p = profile({ titles: ["Déchiffreur des Zarbi"] });
-    applyClosureReward(p, 1, NOW);
+    applyClosureReward(p, 1);
     expect(p.titles).toEqual(["Déchiffreur des Zarbi", GUESS_MASTER_TITLE]);
-  });
-
-  it("findVoucherForRarity choisit le bon le plus restrictif", () => {
-    const p = profile({ captureVouchers: [buildPodiumVoucher(2, NOW), buildPodiumVoucher(1, NOW)] });
-    expect(findVoucherForRarity(p, "legendary")?.id).toBe("noel2026-guess-podium-1");
-    expect(findVoucherForRarity(p, "common")?.id).toBe("noel2026-guess-podium-2");
   });
 });
 
@@ -213,11 +200,7 @@ describe("rewardNoelClosure / runNoelClosure : idempotence", () => {
     for (const id of ["p1", "p2", "p3", "p4", "p5"]) {
       expect(after[id].researchData).toBe(100 + GUESS_PARTICIPANT_REWARD);
     }
-    expect(after.p1.captureVouchers?.map((v) => v.id)).toEqual(["noel2026-guess-podium-1"]);
     expect(after.p1.titles).toEqual([GUESS_MASTER_TITLE]);
-    expect(after.p2.captureVouchers?.map((v) => v.id)).toEqual(["noel2026-guess-podium-2"]);
-    expect(after.p3.captureVouchers?.map((v) => v.id)).toEqual(["noel2026-guess-podium-3"]);
-    expect(after.p4.captureVouchers).toBeUndefined();
     expect(after.p2.titles).toBeUndefined();
   });
 
@@ -228,7 +211,7 @@ describe("rewardNoelClosure / runNoelClosure : idempotence", () => {
     await rewardNoelClosure(GUILD, NOW);
     const after = await readPlayers(GUILD);
     expect(after.p1.researchData).toBe(100 + GUESS_PARTICIPANT_REWARD);
-    expect(after.p1.captureVouchers).toHaveLength(1);
+    expect(after.p1.titles).toEqual([GUESS_MASTER_TITLE]);
   });
 
   it("deux clôtures simultanées : une seule remise", async () => {
@@ -283,87 +266,11 @@ describe("rewardNoelClosure / runNoelClosure : idempotence", () => {
   });
 });
 
-describe("/capture-cible bon:true", () => {
-  function interaction(opts: Record<string, string | boolean | null>): any {
-    return {
-      guildId: GUILD,
-      user: { id: "p1", username: "Joueur", globalName: "Joueur", tag: "Joueur#0" },
-      options: {
-        getString: (n: string) => (opts[n] as string) ?? null,
-        getBoolean: (n: string) => (opts[n] as boolean) ?? null,
-      },
-      deferReply: vi.fn().mockResolvedValue(undefined),
-      editReply: vi.fn().mockResolvedValue(undefined),
-      reply: vi.fn().mockResolvedValue(undefined),
-    };
-  }
-
-  async function seedWithVouchers(...ranks: (1 | 2 | 3)[]) {
-    fs.mkdirSync(guildDirOf(GUILD), { recursive: true });
-    await writePlayers(GUILD, { p1: profile({ captureVouchers: ranks.map((r) => buildPodiumVoucher(r, NOW)) }) });
-  }
-
-  it("bon du 1er : légendaire chromatique gratuit, consommé une seule fois", async () => {
-    await seedWithVouchers(1);
-    await captureCibleCommand(interaction({ zone: "pastoral-route", rarity: "legendary", bon: true }));
-    let p = (await readPlayers(GUILD)).p1;
-    expect(p.captureList?.["150"]).toMatchObject({ total: 1, shiny: 1 });
-    expect(p.captureVouchers).toEqual([]);
-    expect(p.researchData).toBe(100); // capture cadeau : ni débit ni crédit
-    expect(p.lastCapture).toBeUndefined(); // pas de cooldown
-
-    const second = interaction({ zone: "pastoral-route", rarity: "legendary", bon: true });
-    await captureCibleCommand(second);
-    p = (await readPlayers(GUILD)).p1;
-    expect(p.captureList?.["150"]?.total).toBe(1);
-    expect(second.editReply).toHaveBeenCalledWith("Tu n'as aucun bon de capture.");
-  });
-
-  it("bon du 2e : chromatique forcé, refusé en légendaire", async () => {
-    await seedWithVouchers(2);
-    const legendary = interaction({ zone: "pastoral-route", rarity: "legendary", bon: true });
-    await captureCibleCommand(legendary);
-    expect(legendary.editReply.mock.calls[0][0]).toContain("Aucun de tes bons ne couvre cette rareté");
-    expect((await readPlayers(GUILD)).p1.captureVouchers).toHaveLength(1);
-
-    await captureCibleCommand(interaction({ zone: "pastoral-route", rarity: "mythic", bon: true }));
-    const p = (await readPlayers(GUILD)).p1;
-    expect(p.captureList?.["151"]).toMatchObject({ total: 1, shiny: 1 });
-    expect(p.captureVouchers).toEqual([]);
-  });
-
-  it("bon du 3e : jamais chromatique, même si le tirage naturel l'aurait été", async () => {
-    naturalShiny.mockReturnValue(true);
-    await seedWithVouchers(3);
-    await captureCibleCommand(interaction({ zone: "pastoral-route", rarity: "common", bon: true }));
-    const p = (await readPlayers(GUILD)).p1;
-    expect(p.captureList?.["1"]).toMatchObject({ total: 1, shiny: 0 });
-    expect(p.captureVouchers).toEqual([]);
-  });
-
-  it("capture annulée (zone inconnue) : le bon reste dans le profil", async () => {
-    await seedWithVouchers(2);
-    await captureCibleCommand(interaction({ zone: "nulle-part", rarity: "mythic", bon: true }));
-    expect((await readPlayers(GUILD)).p1.captureVouchers).toHaveLength(1);
-  });
-
-  it("deux utilisations simultanées du même bon : une seule capture", async () => {
-    await seedWithVouchers(3);
-    await Promise.all([
-      captureCibleCommand(interaction({ zone: "pastoral-route", rarity: "common", bon: true })),
-      captureCibleCommand(interaction({ zone: "pastoral-route", rarity: "common", bon: true })),
-    ]);
-    const p = (await readPlayers(GUILD)).p1;
-    expect(p.captureList?.["1"]?.total).toBe(1);
-    expect(p.captureVouchers).toEqual([]);
-  });
-});
-
 describe("définitions de commandes", () => {
-  it("expose /noel-force-cloture et l'option bon de /capture-cible", () => {
+  it("expose /noel-force-cloture ; /capture-cible n'a pas d'option bon", () => {
     const names = commands.map((c: any) => c.name);
     expect(names).toContain("noel-force-cloture");
     const cible = commands.find((c: any) => c.name === "capture-cible") as any;
-    expect(cible.options.map((o: any) => o.name)).toContain("bon");
+    expect(cible.options.map((o: any) => o.name)).not.toContain("bon");
   });
 });

@@ -1,7 +1,7 @@
 import { GuessLeaderboardEntry, getGuessParticipants, getGuessPodium } from "../guess/guessGame";
+import { formatChocolateCoins } from "../guess/chocolateCoins";
 import { Player } from "../../types/Player";
 import { addPlayerTitle } from "./alignZarbi";
-import { CaptureVoucher, LEGENDARY_RARITIES, MYTHIC_OR_LOWER_RARITIES, addCaptureVoucher } from "./captureVouchers";
 import { CHRISTMAS_EVENT_END } from "./christmasEventConfig";
 
 // Clôture de l'évènement de Noël (D2, D11, D13) : logique pure, sans I/O.
@@ -55,40 +55,25 @@ export function planClosure(leaderboard: Record<string, GuessLeaderboardEntry>):
   return { podium, participants };
 }
 
-/** Bon de capture du rang (D11). */
-export function buildPodiumVoucher(rank: PodiumRank, now: Date): CaptureVoucher {
-  const grantedAt = now.toISOString();
-  const id = `noel2026-guess-podium-${rank}`;
-  switch (rank) {
-    case 1:
-      return { id, label: "Bon de Noël du 1er de /guess", allowedRarities: [...LEGENDARY_RARITIES], shiny: true, grantedAt };
-    case 2:
-      return { id, label: "Bon de Noël du 2e de /guess", allowedRarities: [...MYTHIC_OR_LOWER_RARITIES], shiny: true, grantedAt };
-    case 3:
-      return { id, label: "Bon de Noël du 3e de /guess", allowedRarities: [...MYTHIC_OR_LOWER_RARITIES], shiny: false, grantedAt };
-  }
-}
-
 /**
- * Remet la récompense de clôture à un joueur (mutation du profil). Ne fait
- * rien si le marqueur est déjà présent : renvoie faux dans ce cas.
+ * Remet la récompense automatique de clôture à un joueur (mutation du
+ * profil) : 5 000 données, et le titre pour le 1er. Les captures du podium
+ * sont remises à la main par l'admin (/capture-cible-admin). Ne fait rien si
+ * le marqueur est déjà présent : renvoie faux dans ce cas.
  */
-export function applyClosureReward(player: Player, rank: PodiumRank | null, now: Date): boolean {
+export function applyClosureReward(player: Player, rank: PodiumRank | null): boolean {
   const granted = Array.isArray(player.grantedRewards) ? player.grantedRewards : [];
   if (granted.includes(NOEL_CLOSURE_REWARD_KEY)) return false;
 
   player.researchData = (player.researchData ?? 0) + GUESS_PARTICIPANT_REWARD;
-  if (rank !== null) {
-    addCaptureVoucher(player, buildPodiumVoucher(rank, now));
-    if (rank === 1) addPlayerTitle(player, GUESS_MASTER_TITLE);
-  }
+  if (rank === 1) addPlayerTitle(player, GUESS_MASTER_TITLE);
   player.grantedRewards = [...granted, NOEL_CLOSURE_REWARD_KEY];
   return true;
 }
 
 const MEDALS: Record<PodiumRank, string> = { 1: "🥇", 2: "🥈", 3: "🥉" };
 const PRIZES: Record<PodiumRank, string> = {
-  1: `une capture ciblée **légendaire chromatique** et le titre **${GUESS_MASTER_TITLE}**`,
+  1: `une capture ciblée **non chromatique**, rareté légendaire ou moins au choix, et le titre **${GUESS_MASTER_TITLE}**`,
   2: "une capture ciblée **chromatique**, rareté mythique ou moins au choix",
   3: "une capture ciblée **non chromatique**, rareté mythique ou moins au choix",
 };
@@ -98,15 +83,15 @@ export function buildClosureAnnouncement(plan: ClosurePlan): string | null {
   if (plan.participants.length === 0) return null;
   const lines = ["🎄 **Fin de l'évènement de Noël : résultats de /guess**", ""];
   if (plan.podium.length === 0) {
-    lines.push("Personne n'a marqué de point cette année : pas de podium.");
+    lines.push("Personne n'a gagné de pièce en chocolat cette année : pas de podium.");
   } else {
     for (const p of plan.podium) {
-      const pts = `${p.points} point${p.points > 1 ? "s" : ""}`;
+      const pts = formatChocolateCoins(p.points);
       lines.push(`${MEDALS[p.rank]} <@${p.userId}> (${pts}) : ${PRIZES[p.rank]}.`);
     }
     lines.push(
       "",
-      "Les captures du podium sont des bons rangés dans le profil : utilisez `/capture-cible` avec `bon: True`, dans la zone et la rareté de votre choix.",
+      "Les captures du podium seront remises par l'administrateur.",
     );
   }
   const n = plan.participants.length;

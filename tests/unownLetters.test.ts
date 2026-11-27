@@ -344,6 +344,23 @@ describe("/inventaire", () => {
     await inventaireCommand(i);
     const embed = i.editReply.mock.calls[0][0].embeds[0].toJSON();
     expect(embed.fields[0].value).toBe("**A** · **C** · **Q** (3/26)");
+    // Pendant l'évènement, les pièces en chocolat (/guess) s'affichent aussi, même à 0.
+    expect(embed.fields[1]).toMatchObject({ name: "🪙 Pièces en chocolat", value: "0 pièce en chocolat" });
+  });
+
+  it("affiche les pièces en chocolat gagnées à /guess", async () => {
+    await seedPlayers({ [USER]: base() });
+    const guessFile = path.join(guildDirOf(GUILD), "noel_guess.json");
+    const entry = { name: "Joueur", points: 3, reachedAt: null, eventGuessCount: 3, firstEventGuessAt: null };
+    fs.writeFileSync(guessFile, JSON.stringify({ leaderboard: { [USER]: entry } }));
+    try {
+      const i = makeInteraction();
+      await inventaireCommand(i);
+      const embed = i.editReply.mock.calls[0][0].embeds[0].toJSON();
+      expect(embed.fields.find((f: any) => f.name === "🪙 Pièces en chocolat")?.value).toBe("3 pièces en chocolat");
+    } finally {
+      fs.rmSync(guessFile, { force: true });
+    }
   });
 
   it("avant décembre, avec la seule lettre A : inventaire vide", async () => {

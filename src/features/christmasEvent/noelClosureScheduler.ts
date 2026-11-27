@@ -84,7 +84,7 @@ export function rewardNoelClosure(guildId: string, now: Date): Promise<ClosureRe
             missingPlayers.push(userId);
             continue;
           }
-          applyClosureReward(player, rankOf.get(userId) ?? null, now);
+          applyClosureReward(player, rankOf.get(userId) ?? null);
         }
       });
     }

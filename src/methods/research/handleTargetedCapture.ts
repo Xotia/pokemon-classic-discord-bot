@@ -5,7 +5,7 @@ import { getPokemonPool } from "../pokemon/getRandomPokemonFromRarity";
 import { rarityList } from "../../config/rarity";
 import { checkIfUserCanCatch } from "../cooldown/checkIfUserCanCatch";
 import { readPlayers } from "../../utils/jsonPlayers";
-import { grantCapturedPokemon, VoucherUnavailableError } from "./grantCapturedPokemon";
+import { grantCapturedPokemon } from "./grantCapturedPokemon";
 import { isThePokemonGonnaBeShiny } from "../pokemon/isThePokemonGonnaBeShiny";
 import { getTargetedCaptureCost, TargetableRarity, TargetedCaptureMode } from "../../config/researchCost";
 import { InsufficientResearchDataError } from "./InsufficientResearchDataError";
@@ -13,7 +13,6 @@ import { getLoggerForGuild } from "../../utils/logger";
 import { Player } from "../../types/Player";
 import { Pokemon } from "../../types/Pokemon";
 import { findEventZone } from "../../features/events/eventZones";
-import { CaptureVoucher } from "../../features/christmasEvent/captureVouchers";
 
 export interface TargetedCaptureTarget {
   userId: string;
@@ -36,13 +35,6 @@ export interface TargetedCaptureOptions {
    * d'une capture cadeau (gratuite).
    */
   mode: TargetedCaptureMode;
-  /**
-   * Bon de capture (podium /guess de Noël) : capture cadeau, chromatique
-   * imposé par le bon, rareté limitée à celles du bon. Le bon est consommé
-   * dans la même écriture que la capture ; une capture annulée le laisse.
-   * Exige `chargeCost: false`.
-   */
-  voucher?: CaptureVoucher;
 }
 
 /** Ids des Pokémon déjà capturés (clé présente dans captureList avec total > 0). */
@@ -63,12 +55,7 @@ export async function handleTargetedCapture(
   target: TargetedCaptureTarget,
   options: TargetedCaptureOptions,
 ): Promise<Pokemon | null> {
-  const { chargeCost, mode, voucher } = options;
-  if (voucher && chargeCost) throw new Error("Un bon de capture est une capture cadeau (chargeCost: false).");
-  if (voucher && !voucher.allowedRarities.includes(rarity)) {
-    await interaction.editReply("❌ Ce bon ne couvre pas cette rareté.");
-    return null;
-  }
+  const { chargeCost, mode } = options;
   // Une zone d'évènement n'appartient à aucune génération et n'est pas dans les
   // zones débloquées : elle est résolue à part, uniquement pendant l'évènement.
   const eventZone = findEventZone(zone);
@@ -151,7 +138,7 @@ export async function handleTargetedCapture(
     if (!canCatch) return null;
   }
 
-  const isShiny = voucher ? voucher.shiny : isThePokemonGonnaBeShiny(guildId, targetZone);
+  const isShiny = isThePokemonGonnaBeShiny(guildId, targetZone);
 
   let granted;
   try {
@@ -164,13 +151,8 @@ export async function handleTargetedCapture(
       isShiny,
       zone: targetZone,
       cost: chargeCost ? cost : null,
-      ...(voucher ? { consumeVoucherId: voucher.id } : {}),
     });
   } catch (error) {
-    if (error instanceof VoucherUnavailableError) {
-      await interaction.editReply("❌ Ce bon de capture a déjà été utilisé.");
-      return null;
-    }
     if (error instanceof InsufficientResearchDataError) {
       await interaction.editReply(
         `Données de recherche insuffisantes pour cette capture ciblée : coût ${error.cost}, solde actuel ${error.balance}.`,
@@ -199,7 +181,7 @@ export async function handleTargetedCapture(
           { name: "Données de recherche restantes", value: `${remainingBalance}`, inline: true },
         );
     } else {
-      embed.setTitle(`🎁 ${voucher ? voucher.label : "Capture offerte"} — ${currentTitle}`);
+      embed.setTitle(`🎁 Capture offerte — ${currentTitle}`);
     }
   }
 
@@ -209,7 +191,7 @@ export async function handleTargetedCapture(
   );
 
   getLoggerForGuild(guildId).info(
-    `🎯 Capture ciblée : ${pokemonCatched.name} (Rareté = ${rarity}) (Zone = ${targetZone})${isShiny ? " (Shiny)" : ""}${!isInPokedex ? " (Nouveau dans le Pokédex)" : ""} | Coût = ${cost}${voucher ? ` | Bon = ${voucher.id}` : ""} | XP gagnée = ${gainedXp} | Niveau = ${newLevel}`,
+    `🎯 Capture ciblée : ${pokemonCatched.name} (Rareté = ${rarity}) (Zone = ${targetZone})${isShiny ? " (Shiny)" : ""}${!isInPokedex ? " (Nouveau dans le Pokédex)" : ""} | Coût = ${cost} | XP gagnée = ${gainedXp} | Niveau = ${newLevel}`,
   );
 
   return pokemonCatched;

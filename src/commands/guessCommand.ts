@@ -16,6 +16,7 @@ import {
   SizeHint,
 } from "../features/guess/guessGame";
 import { loadGuessState, updateGuessState } from "../features/guess/guessState.service";
+import { CHOCOLATE_COIN_EMOJI, formatChocolateCoins } from "../features/guess/chocolateCoins";
 
 const COLOR = 0x1e8449;
 const SOLVED_COLOR = 0xc0392b;
@@ -173,7 +174,9 @@ export function buildOutcomeReply(
     case "correct": {
       const lines = [
         `C'était **${outcome.target.name}**, trouvé au bout de ${outcome.day.attempts.length} essai(s) du serveur.`,
-        ...(outcome.pointAwarded ? [`+1 point au classement de Noël (score : **${outcome.newScore}**).`] : []),
+        ...(outcome.pointAwarded
+          ? [`${CHOCOLATE_COIN_EMOJI} +1 pièce en chocolat ! Total : **${formatChocolateCoins(outcome.newScore)}**.`]
+          : []),
         "Le jeu est fini pour aujourd'hui : nouveau mystère à 7h (heure de Paris).",
       ];
       const reveal = previousReveal(outcome.previous);
@@ -213,17 +216,17 @@ async function showStatus(interaction: ChatInputCommandInteraction, guildId: str
   }
 
   const ranking = rankGuessLeaderboard(state.leaderboard);
-  const top = ranking.slice(0, TOP_SIZE).map((e) => `**${e.rank}.** ${e.name} : ${e.points} pt${e.points > 1 ? "s" : ""}`);
+  const top = ranking.slice(0, TOP_SIZE).map((e) => `**${e.rank}.** ${e.name} : ${formatChocolateCoins(e.points)}`);
   const mine = ranking.find((e) => e.userId === interaction.user.id);
-  if (mine && mine.rank > TOP_SIZE) top.push(`…`, `**${mine.rank}.** ${mine.name} : ${mine.points} pts`);
+  if (mine && mine.rank > TOP_SIZE) top.push(`…`, `**${mine.rank}.** ${mine.name} : ${formatChocolateCoins(mine.points)}`);
 
   const embed = new EmbedBuilder()
     .setColor(COLOR)
     .setTitle(`${festive ? "🎄 " : ""}Pokémon mystère du jour`)
     .setDescription(lines.join("\n"))
-    .addFields({ name: "🏆 Classement de Noël", value: top.length > 0 ? top.join("\n") : "Personne n'a encore marqué." });
+    .addFields({ name: "🏆 Classement de Noël", value: top.length > 0 ? top.join("\n") : "Personne n'a encore de pièce en chocolat." });
   if (festive) {
-    embed.setFooter({ text: "1 point au premier qui trouve. Égalité : le premier arrivé au score passe devant." });
+    embed.setFooter({ text: "1 pièce en chocolat au premier qui trouve. Égalité : le premier arrivé au total passe devant." });
   }
   await interaction.reply({ embeds: [embed] });
 }
