@@ -291,4 +291,16 @@ export const commands = [
     )
     .toJSON(),
   // --- fin /align-zarbi ---
+  // Évènement de Noël, étape 5 : journal du chercheur. Description neutre, sans spoiler.
+  new SlashCommandBuilder()
+    .setName("journal")
+    .setDescription("Feuillette le vieux journal retrouvé par les dresseurs du serveur.")
+    .addIntegerOption((option) =>
+      option
+        .setName("page")
+        .setDescription("Numéro de la page à ouvrir (par défaut : la dernière trouvée)")
+        .setRequired(false)
+        .setMinValue(1),
+    )
+    .toJSON(),
 ];

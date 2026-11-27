@@ -15,6 +15,7 @@ import {
   replyWithUnownLetter,
 } from "../features/christmasEvent/unownCapture";
 import { UNOWN_ZONE_ID } from "../features/christmasEvent/unownLetters";
+import { handleJournalAfterCapture } from "../features/christmasEvent/noelJournalDiscovery";
 
 export async function captureCommand(interaction: any) {
   await interaction.deferReply();
@@ -38,7 +39,9 @@ export async function captureCommand(interaction: any) {
     }
     const canCatch = await checkIfUserCanCatch(interaction, guildId, UNOWN_ZONE_ID);
     if (!canCatch) return;
-    await replyWithUnownLetter(interaction, guildId, true, now);
+    const sealedResult = await replyWithUnownLetter(interaction, guildId, true, now);
+    // Page 12 du journal : les Ruines scellées ne s'ouvrent qu'à cette capture quotidienne (D33).
+    if (sealedResult.status === "granted") await handleJournalAfterCapture(interaction, guildId, UNOWN_ZONE_ID, { now });
     return;
   }
 
@@ -54,7 +57,8 @@ export async function captureCommand(interaction: any) {
 
   // Ruines débloquées (D25) : la première capture du jour donne la lettre de Zarbi.
   if (zone === UNOWN_ZONE_ID && (await getUnownDailyStatus(guildId, interaction.user.id, now)) === "available") {
-    await replyWithUnownLetter(interaction, guildId, false, now);
+    const result = await replyWithUnownLetter(interaction, guildId, false, now);
+    if (result.status === "granted") await handleJournalAfterCapture(interaction, guildId, UNOWN_ZONE_ID, { now });
     return;
   }
 
@@ -82,4 +86,7 @@ export async function captureCommand(interaction: any) {
     zone,
     dailyBoostDay,
   );
+
+  // Journal du chercheur (D32) : tirage seulement dans la zone de la prochaine page du serveur.
+  await handleJournalAfterCapture(interaction, guildId, zone, { now });
 }
