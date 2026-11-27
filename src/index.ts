@@ -20,6 +20,7 @@ import { getPity } from "./commands/getPityCommand";
 import { getRarityCommand } from "./commands/getRarityCommand";
 import { getPokemonInfoCommand } from "./commands/getPokemonInfoCommand";
 import { autocompleteGuessPokemon, guessCommand } from "./commands/guessCommand";
+import { alignZarbiCommand } from "./commands/alignZarbiCommand";
 
 import { startRaidScheduler } from './features/raid/raidScheduler';
 import { startMeteoriteEventScheduler } from './features/meteoriteEvent/meteoriteEventScheduler';
@@ -444,6 +445,10 @@ async function handleInteraction(interaction: Interaction) {
 
   if (interaction.commandName === "guess") {
     return await guessCommand(interaction);
+  }
+
+  if (interaction.commandName === "align-zarbi") {
+    return await alignZarbiCommand(interaction);
   }
 
   // Filet : une commande déclarée dans commandDefinitions.ts mais absente de la

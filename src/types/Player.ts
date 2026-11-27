@@ -32,6 +32,12 @@ export interface Player {
   unownLetters?: string[];
   // Jour (Paris, AAAA-MM-JJ) de la dernière capture de Zarbi dans les Ruines.
   lastUnownCaptureDay?: string;
+  // Titres honorifiques affichés dans /pokedex (ex. « Déchiffreur des Zarbi »).
+  titles?: string[];
+  // Horodatage (ms) de la dernière tentative /align-zarbi comparée au mot.
+  lastAlignZarbiAt?: number;
+  // Date ISO à laquelle le joueur a formé le mot des Zarbi (une seule fois).
+  unownWordFoundAt?: string;
 }
 
 export type PlayersRecord = Record<string, Player>;
