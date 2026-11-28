@@ -44,7 +44,8 @@ export interface ResolvedNoelFile {
   isExample: boolean;
 }
 
-function defaultAllowFallback(): boolean {
+/** Repli sur l'exemple permis par défaut : `NOEL_EXAMPLE_FALLBACK=1` ou Vitest. */
+export function defaultAllowFallback(): boolean {
   return process.env.NOEL_EXAMPLE_FALLBACK === "1" || process.env.VITEST === "true";
 }
 

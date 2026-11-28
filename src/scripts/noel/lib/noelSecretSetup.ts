@@ -1,5 +1,6 @@
 import {
   checkWordAgainstOrder,
+  findPlaceholderSecretProblems,
   hashMysteryWord,
   isMysteryWord,
   normalizeMysteryWord,
@@ -90,11 +91,16 @@ export function verifyNoelSecretWord(
   source: unknown,
   word: string,
   lastDay = LAST_WORD_LETTER_DAY,
+  placeholderCheck?: { exampleHash?: string },
 ): { matches: boolean; problems: string[] } {
   const validation = validateNoelSecret(source);
   if (!validation.secret) return { matches: false, problems: validation.problems };
   const matches = isMysteryWord(word, validation.secret);
   const problems = matches ? [] : ["le mot saisi ne correspond pas au hash du fichier"];
+  // Vrai fichier : il ne doit plus être le gabarit de l'exemple (hash, ordre, lore).
+  if (placeholderCheck) {
+    problems.push(...findPlaceholderSecretProblems(validation.secret, placeholderCheck.exampleHash));
+  }
   problems.push(...wordProblems(word, validation.secret.letterOrder, lastDay));
   return { matches, problems };
 }

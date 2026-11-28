@@ -7,7 +7,7 @@ import {
   NOEL_SECRET_FILE,
 } from "../../features/christmasEvent/noelDataFiles";
 import { loadNoelJournal } from "../../features/christmasEvent/noelJournal";
-import { loadNoelSecret } from "../../features/christmasEvent/noelSecret";
+import { loadNoelSecret, readExampleMysteryHash } from "../../features/christmasEvent/noelSecret";
 import {
   EMPTY_INPUT,
   HiddenInputState,
@@ -91,7 +91,9 @@ async function verify(): Promise<number> {
     return 1;
   }
   const word = await readLine("Mot mystère (saisie masquée) : ", true);
-  const { matches, problems } = verifyNoelSecretWord(readJson(NOEL_SECRET_FILE), word);
+  const { matches, problems } = verifyNoelSecretWord(readJson(NOEL_SECRET_FILE), word, undefined, {
+    exampleHash: readExampleMysteryHash(),
+  });
   if (!matches || problems.length > 0) {
     printList("❌ Problèmes :", problems);
     return 1;
@@ -152,7 +154,9 @@ async function create(): Promise<number> {
   }
 
   writeFileSync(NOEL_SECRET_FILE, `${JSON.stringify(result.content, null, 2)}\n`, "utf-8");
-  const reloaded = loadNoelSecret({ file: NOEL_SECRET_FILE });
+  // Le lore et l'ordre viennent peut-être encore de l'exemple (avertissement plus bas) :
+  // on ne fait ici que relire le fichier, sans le refuser comme gabarit.
+  const reloaded = loadNoelSecret({ file: NOEL_SECRET_FILE, allowExampleFallback: true });
   console.log(
     `✔ ${NOEL_SECRET_FILE} écrit et validé : ${reloaded.letterOrder.length} lettres, ${reloaded.loreMessages.length} message(s) de lore.`,
   );

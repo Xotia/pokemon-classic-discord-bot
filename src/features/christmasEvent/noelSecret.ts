@@ -1,9 +1,11 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { readFileSync } from "node:fs";
 import {
   NOEL_SECRET_EXAMPLE_FILE,
   NOEL_SECRET_FILE,
   NoelDataError,
   NoelLoadOptions,
+  defaultAllowFallback,
   isValidIsoDate,
   parisMidnightToUtc,
   readJsonFile,
@@ -172,19 +174,65 @@ export function validateNoelSecret(data: unknown): { problems: string[]; secret?
   };
 }
 
+/** Hash du mot factice du fichier d'exemple (lu dans le fichier, pour ne jamais diverger). */
+export function readExampleMysteryHash(exampleFile: string = NOEL_SECRET_EXAMPLE_FILE): string | undefined {
+  try {
+    const hash = (JSON.parse(readFileSync(exampleFile, "utf-8")) as Record<string, unknown>).motMystereSha256;
+    return typeof hash === "string" ? hash : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Un vrai secret ne doit pas être le gabarit : hash du mot factice de
+ * l'exemple, ordre des lettres alphabétique, ou lore incomplet (pas 25
+ * messages). Renvoie les problèmes (vide si le secret est exploitable).
+ */
+export function findPlaceholderSecretProblems(
+  secret: Pick<NoelSecret, "mysteryWordSha256" | "letterOrder" | "loreMessages">,
+  exampleHash?: string,
+): string[] {
+  const problems: string[] = [];
+  if (exampleHash !== undefined && secret.mysteryWordSha256 === exampleHash) {
+    problems.push("motMystereSha256 est celui du mot factice de l'exemple : lance `npm run noel:secret`");
+  }
+  if (secret.letterOrder.join("") === UNOWN_ORDERED_LETTERS.join("")) {
+    problems.push("ordreLettres est l'ordre alphabétique de l'exemple : mélange les 25 lettres (B à Z)");
+  }
+  if (secret.loreMessages.length !== UNOWN_ORDERED_LETTERS.length) {
+    problems.push(
+      `loreQuotidien contient ${secret.loreMessages.length} message(s) au lieu de ${UNOWN_ORDERED_LETTERS.length}`,
+    );
+  }
+  return problems;
+}
+
 let cachedSecret: NoelSecret | undefined;
 
-/** Lit et valide `data/noel-secret.json` (repli sur l'exemple hors évènement). */
+/**
+ * Lit et valide `data/noel-secret.json` (repli sur l'exemple hors évènement).
+ * Un vrai fichier encore au stade du gabarit est refusé comme un fichier
+ * invalide (même erreur : les appelants dégradent comme pour un fichier
+ * absent), sauf si le repli sur l'exemple est permis (dev, tests) : il est
+ * alors renvoyé avec `isExample: true`, donc écarté par les gardes de prod.
+ */
 export function loadNoelSecret(options: NoelLoadOptions = {}): NoelSecret {
-  const resolved = resolveNoelFile(
-    "noel-secret.json",
-    options.file ?? NOEL_SECRET_FILE,
-    options.exampleFile ?? NOEL_SECRET_EXAMPLE_FILE,
-    options,
-  );
+  const exampleFile = options.exampleFile ?? NOEL_SECRET_EXAMPLE_FILE;
+  const resolved = resolveNoelFile("noel-secret.json", options.file ?? NOEL_SECRET_FILE, exampleFile, options);
   const { problems, secret } = validateNoelSecret(readJsonFile("noel-secret.json", resolved.path));
   if (!secret) throw new NoelDataError(`Fichier ${resolved.path} invalide :`, problems);
-  return { ...secret, isExample: resolved.isExample, sourceFile: resolved.path };
+  let isExample = resolved.isExample;
+  if (!isExample) {
+    const placeholder = findPlaceholderSecretProblems(secret, readExampleMysteryHash(exampleFile));
+    if (placeholder.length > 0) {
+      if (!(options.allowExampleFallback ?? defaultAllowFallback())) {
+        throw new NoelDataError(`Fichier ${resolved.path} encore au stade du gabarit :`, placeholder);
+      }
+      isExample = true;
+    }
+  }
+  return { ...secret, isExample, sourceFile: resolved.path };
 }
 
 /** Version en cache de `loadNoelSecret` (premier appel = chargement). */

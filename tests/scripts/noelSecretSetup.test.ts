@@ -130,6 +130,35 @@ describe("verifyNoelSecretWord", () => {
     expect(result.matches).toBe(false);
     expect(result.problems[0]).toContain("motMystereSha256");
   });
+
+  describe("contrôle du gabarit (vrai fichier)", () => {
+    const exampleHash = EXAMPLE.motMystereSha256 as string;
+    const real = { motMystereSha256: hashMysteryWord("ZEBU"), ordreLettres: orderStartingWith("ZEBU"), loreQuotidien: lore };
+    const check = (data: unknown, word: string) => verifyNoelSecretWord(data, word, undefined, { exampleHash });
+
+    it("accepte un secret complet", () => {
+      expect(check(real, "zebu")).toEqual({ matches: true, problems: [] });
+    });
+
+    it("refuse le hash du mot factice de l'exemple", () => {
+      const result = check({ ...real, motMystereSha256: exampleHash }, "bidon");
+      expect(result.problems.some((p) => p.includes("mot factice"))).toBe(true);
+    });
+
+    it("refuse l'ordre alphabétique", () => {
+      const result = check({ ...real, ordreLettres: "BCDEFGHIJKLMNOPQRSTUVWXYZ".split("") }, "zebu");
+      expect(result.problems.some((p) => p.includes("ordre alphabétique"))).toBe(true);
+    });
+
+    it("refuse un lore de moins de 25 messages", () => {
+      const result = check({ ...real, loreQuotidien: lore.slice(0, 3) }, "zebu");
+      expect(result.problems).toContain("loreQuotidien contient 3 message(s) au lieu de 25");
+    });
+
+    it("sans option, le contrôle n'est pas appliqué (compatibilité)", () => {
+      expect(verifyNoelSecretWord({ ...real, loreQuotidien: lore.slice(0, 3) }, "zebu").problems).toEqual([]);
+    });
+  });
 });
 
 describe("applyKeystrokes", () => {

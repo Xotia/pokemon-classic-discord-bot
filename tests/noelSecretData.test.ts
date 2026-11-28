@@ -124,13 +124,59 @@ describe("validation de noel-secret.json", () => {
   });
 });
 
+// Un secret "réel" : mot factice autre que BIDON, ordre mélangé, 25 messages de lore.
+const realSecret = () => ({
+  motMystereSha256: hashMysteryWord("zebu"),
+  ordreLettres: [...LETTERS].reverse(),
+  loreQuotidien: Array.from({ length: 25 }, (_, i) => ({
+    date: `2026-12-${String(i + 1).padStart(2, "0")}`,
+    texte: `Message ${i + 1}, lettre **Q**.`,
+  })),
+});
+
 describe("chargement des fichiers secrets", () => {
   it("lit le vrai fichier quand il existe", () => {
     const file = path.join(tmp, "secret.json");
-    writeFileSync(file, JSON.stringify(validSecret()));
+    writeFileSync(file, JSON.stringify(realSecret()));
     const secret = loadNoelSecret({ file, eventActive: true });
     expect(secret.isExample).toBe(false);
     expect(secret.sourceFile).toBe(file);
+  });
+
+  describe("vrai fichier encore au stade du gabarit", () => {
+    const strict = { eventActive: true, allowExampleFallback: false } as const;
+    const writeReal = (name: string, data: unknown) => {
+      const file = path.join(tmp, name);
+      writeFileSync(file, JSON.stringify(data));
+      return file;
+    };
+
+    it("accepte un secret complet sans repli", () => {
+      const file = writeReal("ok.json", realSecret());
+      expect(loadNoelSecret({ file, ...strict }).isExample).toBe(false);
+    });
+
+    it("refuse le hash du mot factice de l'exemple", () => {
+      const file = writeReal("hash.json", { ...realSecret(), motMystereSha256: hashMysteryWord("BIDON") });
+      expect(() => loadNoelSecret({ file, ...strict })).toThrow(/gabarit[\s\S]*mot factice/);
+    });
+
+    it("refuse l'ordre alphabétique", () => {
+      const file = writeReal("order.json", { ...realSecret(), ordreLettres: [...LETTERS] });
+      expect(() => loadNoelSecret({ file, ...strict })).toThrow(/ordre alphabétique/);
+    });
+
+    it("refuse un lore de moins de 25 messages", () => {
+      const file = writeReal("lore.json", { ...realSecret(), loreQuotidien: realSecret().loreQuotidien.slice(0, 24) });
+      expect(() => loadNoelSecret({ file, ...strict })).toThrow(/24 message\(s\) au lieu de 25/);
+      expect(() => loadNoelSecret({ file, ...strict })).toThrow(NoelDataError);
+    });
+
+    it("avec le repli permis (dev, tests), le gabarit est servi comme exemple", () => {
+      const file = writeReal("fallback.json", validSecret());
+      const secret = loadNoelSecret({ file, eventActive: true, allowExampleFallback: true });
+      expect(secret.isExample).toBe(true);
+    });
   });
 
   it("se replie sur l'exemple hors évènement", () => {
