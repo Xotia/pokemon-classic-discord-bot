@@ -3,6 +3,7 @@ export type BuildDescriptionParams = {
   pokemon: any;
   isShiny: boolean;
   isNewPokemon: boolean;
+  isFirstCaptureThisSeason?: boolean;
   trainerName: string;
   zone?: string;
 };
@@ -27,6 +28,8 @@ export type BuildCapturedPokemonEmbedParams = {
   leveledUp?: boolean;
   newLevel?: number;
   isAlreadyInPokedex?: boolean;
+  /** Etat AVANT capture : entree de pokedex existante mais pas encore capturee cette saison. */
+  isFirstCaptureThisSeason?: boolean;
   zone?: string;
   dailyBoost?: boolean;
   pumpkinFound?: boolean;

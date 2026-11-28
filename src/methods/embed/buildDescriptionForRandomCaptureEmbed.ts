@@ -21,6 +21,7 @@ export function buildDescriptionForPokemonCaptureEmbed({
   pokemon,
   isShiny,
   isNewPokemon,
+  isFirstCaptureThisSeason = false,
   trainerName,
   zone,
 }: BuildDescriptionParams): string {
@@ -31,6 +32,9 @@ export function buildDescriptionForPokemonCaptureEmbed({
     `🆔 N°${pokemon.id}${typesLabel ? ` • ${typesLabel}` : ""}`,
     zone ? `📍 Zone : **${getZoneLabel(guildId, zone)}**` : "",
     isNewPokemon ? `🆕 C'est la première fois que ${trainerName} capture un ${pokemon.name}.` : "",
+    !isNewPokemon && isFirstCaptureThisSeason
+      ? `🎯 Première capture de ${pokemon.name} cette saison pour ${trainerName} !`
+      : "",
   ]
     .filter(Boolean)
     .join("\n");
