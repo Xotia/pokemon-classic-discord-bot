@@ -108,3 +108,18 @@ data/noel-secret.json
 data/noel-journal.json
 # Doc admin de Noël : explique les mécanismes secrets, jamais versionnée.
 docs-noel-admin.md
+
+# Docs - plans de programme et idées (PROGRAM-NOEL.md liste le parcours du
+# journal : spoiler). PROGRAM-HALLOWEEN.md, déjà versionné, reste suivi.
+PROGRAM-*.md
+IDEES.md
+
+# Data - copies de données de prod et état runtime de l'évènement d'Halloween
+data/prod/
+data/halloween_world_boss.json
+
+# Logs rapatriés de la prod (identifiants de serveurs)
+prod-logs/
+
+# Worktrees Claude Code (copies complètes du dépôt)
+.claude/worktrees/
