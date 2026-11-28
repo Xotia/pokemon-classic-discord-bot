@@ -1,8 +1,10 @@
 import { WorldBossStats } from '../../types/worldBoss/WorldBossStats';
 
-/** Plafond Discord : 25 champs par embed, 1024 caractères par valeur. */
+// Déplacés dans methods/embed (partagés avec le raid) ; réexportés pour ne pas casser les imports.
+export { DISCORD_MAX_FIELD_VALUE, joinLinesWithinLimit } from '../../methods/embed/joinLinesWithinLimit';
+
+/** Plafond Discord : 25 champs par embed. */
 export const DISCORD_MAX_FIELDS = 25;
-export const DISCORD_MAX_FIELD_VALUE = 1024;
 
 export const WORLD_BOSS_STAT_LABELS: Record<keyof WorldBossStats, string> = {
   hp: 'PV',
@@ -46,38 +48,6 @@ export function formatMissingStats(missingStats: string[]): string {
   if (labels.length === 0) return '';
   if (labels.length === 1) return labels[0];
   return `${labels.slice(0, -1).join(', ')} et ${labels[labels.length - 1]}`;
-}
-
-/**
- * Assemble des lignes sous le plafond Discord en disant combien ont été
- * écartées. Tronquer en silence ferait disparaître des joueurs de l'équipe
- * affichée sans que personne ne le remarque.
- */
-export function joinLinesWithinLimit(
-  lines: string[],
-  limit: number = DISCORD_MAX_FIELD_VALUE,
-): string {
-  if (lines.length === 0) return '—';
-
-  const kept: string[] = [];
-  let length = 0;
-
-  for (let index = 0; index < lines.length; index++) {
-    const remaining = lines.length - index;
-    const overflowNotice = `… et ${remaining} autre(s)`;
-    const candidateLength = length + lines[index].length + (kept.length > 0 ? 1 : 0);
-
-    // On garde de quoi écrire la mention de débordement si la suite ne rentre pas.
-    if (candidateLength > limit - (remaining > 1 ? overflowNotice.length + 1 : 0)) {
-      kept.push(`… et ${remaining} autre(s)`);
-      return kept.join('\n');
-    }
-
-    kept.push(lines[index]);
-    length = candidateLength;
-  }
-
-  return kept.join('\n');
 }
 
 export function formatParisTime(isoDate: string): string {

@@ -103,8 +103,31 @@ describe('buildWorldBossTeamEmbed', () => {
     expect(embed.fields?.find((f) => f.name === 'Inscrits')?.value).toBe('2');
     expect(embed.fields?.find((f) => f.name === 'Serveurs représentés')?.value).toBe('1');
     const guildField = embed.fields?.find((f) => f.name === 'Alpha (2)');
-    expect(guildField?.value).toContain('Joueur u1 — Onix');
-    expect(guildField?.value).toContain('Joueur u2 — Onix');
+    expect(guildField?.value).toContain("Onix (type d'attaque : 🌍 Sol) — **Joueur u1**");
+    expect(guildField?.value).toContain("Onix (type d'attaque : 🌍 Sol) — **Joueur u2**");
+  });
+
+  it('affiche l’attaquant, les icônes connues et le pseudo figé en gras', () => {
+    const embed = buildWorldBossTeamEmbed(makeState({ defenders: [makeDefender('u1', 'g1', 'Alpha')] }), {
+      getIcon: (id) => (id === 95 ? '<:pk_95:42>' : ''),
+    }).toJSON();
+
+    // Giratina n'a pas de numéro de Pokédex dans le catalogue : pas d'icône pour le boss.
+    expect(embed.description).toContain("⚔️ Attaquant : **Giratina** (type d'attaque : 👻 Spectre)");
+    expect(embed.fields?.find((f) => f.name === 'Alpha (1)')?.value).toBe(
+      "<:pk_95:42> Onix (type d'attaque : 🌍 Sol) — **Joueur u1**",
+    );
+  });
+
+  it('prépend la phrase de confirmation et reprend le titre demandé', () => {
+    const embed = buildWorldBossTeamEmbed(makeState({ defenders: [makeDefender('u1', 'g1', 'Alpha')] }), {
+      title: 'Inscription au world boss confirmée',
+      intro: '**Joueur u1** franchit le portail',
+    }).toJSON();
+
+    expect(embed.title).toBe('Inscription au world boss confirmée');
+    expect(embed.description!.startsWith('**Joueur u1** franchit le portail\n')).toBe(true);
+    expect(embed.fields?.find((f) => f.name === 'Alpha (1)')).toBeDefined();
   });
 
   it('groupe par serveur quand l’équipe vient de plusieurs serveurs', () => {
