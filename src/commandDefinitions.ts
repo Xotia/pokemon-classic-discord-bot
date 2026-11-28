@@ -99,7 +99,7 @@ export const commands = [
     .toJSON(),
   new SlashCommandBuilder()
     .setName("guess")
-    .setDescription("Devine le Pokémon mystère du jour (évènement de Noël). Sans Pokémon : état du jour et classement.")
+    .setDescription("Devine le Pokémon mystère du jour. Sans Pokémon : état du jour et classement.")
     .addStringOption((option) =>
       option
         .setName("pokemon")
@@ -306,7 +306,7 @@ export const commands = [
   // --- Noël 2026, étape 8 : clôture forcée (admin, dev) ---
   new SlashCommandBuilder()
     .setName("noel-force-cloture")
-    .setDescription("[Admin] Clôture l'évènement de Noël : podium /guess et récompenses (une seule fois).")
+    .setDescription("[Admin] Clôture de l'évènement en cours (une seule fois).")
     .toJSON(),
   // --- fin clôture de Noël ---
 ];

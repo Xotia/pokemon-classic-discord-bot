@@ -7,6 +7,12 @@ export const CHRISTMAS_EVENT_END = new Date("2026-12-25T22:59:59Z");
 export const CHRISTMAS_XP_MULTIPLIER = 2;
 export const CHRISTMAS_SHINY_RATE_FACTOR = 2;
 
+/** L'évènement a-t-il commencé (actif ou terminé) ? Avant : rien n'en est révélé. */
+export function hasChristmasEventStarted(now = new Date()): boolean {
+  if (process.env.CHRISTMAS_EVENT_DEBUG === "1") return true;
+  return now >= CHRISTMAS_EVENT_START;
+}
+
 export function isChristmasEventActive(now = new Date()): boolean {
   if (process.env.CHRISTMAS_EVENT_DEBUG === "1") return true;
   return now >= CHRISTMAS_EVENT_START && now <= CHRISTMAS_EVENT_END;

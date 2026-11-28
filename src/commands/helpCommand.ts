@@ -1,9 +1,24 @@
 import { EmbedBuilder } from "discord.js";
+import { hasChristmasEventStarted } from "../features/christmasEvent/christmasEventConfig";
 
 export async function helpCommand(interaction: any) {
-
     await interaction.deferReply();
-    const helpEmbed = new EmbedBuilder()
+    return interaction.editReply({ embeds: [buildHelpEmbed()] });
+}
+
+/**
+ * Avant le 1er décembre, rien de l'évènement de Noël n'est révélé : /guess est
+ * masqué et /inventaire ne cite ni lettres de Zarbi ni pièces en chocolat.
+ */
+export function buildHelpEmbed(now: Date = new Date()): EmbedBuilder {
+    const noelStarted = hasChristmasEventStarted(now);
+    const guessField = noelStarted
+        ? [{ name: '/guess', value: 'Évènement de Noël : devine le Pokémon mystère du jour (gen 1 à 3), commun au serveur. Essais publics, un toutes les 20 minutes. Le premier qui trouve gagne 1 pièce en chocolat (voir `/inventaire`). Sans Pokémon : essais du jour et classement.' }]
+        : [];
+    const inventoryText = noelStarted
+        ? 'Affiche les objets que tu possèdes (citrouilles, lettres de Zarbi, pièces en chocolat...).'
+        : 'Affiche les objets que tu possèdes (citrouilles...).';
+    return new EmbedBuilder()
         .setColor(0x0099FF)
         .setTitle('Aide - Commandes Disponibles')
         .setDescription('Voici les commandes que vous pouvez utiliser avec le bot Creatures Hoarder (Bot Pokémon) :')
@@ -16,8 +31,8 @@ export async function helpCommand(interaction: any) {
             { name: '/zone-progression', value: 'Affiche ta progression sur toutes les zones, ou sur une zone donnée.' },
             { name: '/leaderboard', value: 'Affiche le classement des joueurs' },
             { name: '/concours', value: 'Affiche ton score, ton rang et le top 10 du concours de capture d\'Halloween (Manoir hanté).' },
-            { name: '/guess', value: 'Évènement de Noël : devine le Pokémon mystère du jour (gen 1 à 3), commun au serveur. Essais publics, un toutes les 20 minutes. Le premier qui trouve gagne 1 pièce en chocolat (voir `/inventaire`). Sans Pokémon : essais du jour et classement.' },
-            { name: '/inventaire', value: 'Affiche les objets que tu possèdes (citrouilles, lettres de Zarbi, pièces en chocolat...).' },
+            ...guessField,
+            { name: '/inventaire', value: inventoryText },
             { name: '/journal', value: 'Feuillette le vieux journal retrouvé par les dresseurs du serveur.' },
             { name: '/cheat', value: 'Commande de triche à utiliser à vos risques et périls.' },
             { name: '/get-shiny-rate', value: 'Affiche le taux d\'apparition des pokemon shinys.' },
@@ -32,5 +47,4 @@ export async function helpCommand(interaction: any) {
             { name: '/world-boss-force-end', value: 'Referme le portail en cours et résout le combat (admin).' },
         )
         .setFooter({ text: 'Amusez-vous bien avec Creatures Hoarder (Bot Pokémon) !' });
-    return interaction.editReply({ embeds: [helpEmbed] });
 }
