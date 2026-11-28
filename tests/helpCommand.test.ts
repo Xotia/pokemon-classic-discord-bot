@@ -50,4 +50,10 @@ describe("descriptions des commandes slash (visibles dans Discord avant le 1er d
       expect(def!.description, name).not.toMatch(/Noël|Zarbi|chocolat|podium/i);
     }
   });
+
+  it("/guess reste énigmatique : ni « devine », ni « mystère », ni classement", () => {
+    const def = commands.find((c) => c.name === "guess") as any;
+    const texts = [def.description, ...def.options.map((o: any) => o.description)].join(" ");
+    expect(texts).not.toMatch(/devine|mystère|classement|essai|du jour/i);
+  });
 });

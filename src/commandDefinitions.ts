@@ -99,11 +99,12 @@ export const commands = [
     .toJSON(),
   new SlashCommandBuilder()
     .setName("guess")
-    .setDescription("Devine le Pokémon mystère du jour. Sans Pokémon : état du jour et classement.")
+    // Description énigmatique : visible de tous avant l'ouverture (1er décembre).
+    .setDescription("Une ombre attend qu'on la nomme…")
     .addStringOption((option) =>
       option
         .setName("pokemon")
-        .setDescription("Ton essai (laisse vide pour voir les essais du jour et le classement)")
+        .setDescription("Un nom…")
         .setRequired(false)
         .setAutocomplete(true),
     )
