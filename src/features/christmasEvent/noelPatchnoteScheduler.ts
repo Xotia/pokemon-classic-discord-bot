@@ -21,7 +21,7 @@ import { isChristmasEventActive } from "./christmasEventConfig";
 // les parties déjà publiées. Avec CHRISTMAS_EVENT_DEBUG=1, l'évènement est
 // actif tout de suite : le patchnote part dès le démarrage (répétition).
 
-const PATCHNOTE_COLOR = 0xc0392b;
+const PATCHNOTE_COLOR = 0x5dade2; // bleu glacier
 
 export const NOEL_PATCHNOTE_PATH = path.join(DATA_DIR, "..", "PATCHNOTE-NOEL.md");
 
