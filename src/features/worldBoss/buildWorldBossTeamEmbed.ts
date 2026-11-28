@@ -1,6 +1,7 @@
 import type { EmbedBuilder, EmbedField } from 'discord.js';
 import { buildEmbed } from '../../methods/embed/buildEmbed';
-import { getTypeLabel } from '../../config/typeLabels';
+import { formatAttackerLine, formatDefenderLine } from '../squad/formatSquadLine';
+import { getPokemonIcon, type PokemonIconResolver } from '../emoji/pokemonIconRegistry';
 import {
   DISCORD_MAX_FIELDS,
   formatParisTime,
@@ -42,20 +43,38 @@ export function groupDefendersByGuild(defenders: WorldBossDefender[]): GuildGrou
   );
 }
 
-function formatDefenderLine(defender: WorldBossDefender): string {
-  // `displayName` est celui figé à l'inscription : guild.members.fetch() ne
-  // traverse pas les serveurs, un fetch ici échouerait pour la majorité de
-  // l'équipe.
-  return `${defender.displayName} — ${defender.pokemonName} (${getTypeLabel(defender.attackType)})`;
-}
+export type WorldBossTeamEmbedOptions = {
+  title?: string;
+  /** Texte placé avant le récapitulatif (ex. la phrase de confirmation d'inscription). */
+  intro?: string;
+  getIcon?: PokemonIconResolver;
+};
 
 /**
  * Équipe mondiale groupée par serveur. Au-delà du plafond de 25 champs, les
  * derniers serveurs sont regroupés dans un champ de synthèse plutôt que
  * disparaître silencieusement.
  */
-export function buildWorldBossTeamEmbed(state: WorldBossState): EmbedBuilder {
+export function buildWorldBossTeamEmbed(
+  state: WorldBossState,
+  options: WorldBossTeamEmbedOptions = {},
+): EmbedBuilder {
   const boss = state.boss;
+  const getIcon = options.getIcon ?? getPokemonIcon;
+
+  // `displayName` est celui figé à l'inscription : guild.members.fetch() ne
+  // traverse pas les serveurs, un fetch ici échouerait pour la majorité de
+  // l'équipe.
+  const formatLine = (defender: WorldBossDefender): string =>
+    formatDefenderLine(
+      {
+        pokemonId: defender.pokemonId,
+        pokemonName: defender.pokemonName,
+        attackType: defender.attackType,
+        playerName: defender.displayName,
+      },
+      getIcon,
+    );
 
   if (!boss) {
     const nextInfo = "Le prochain portail s'ouvre dimanche à 12h00 (Paris).";
@@ -95,7 +114,7 @@ export function buildWorldBossTeamEmbed(state: WorldBossState): EmbedBuilder {
     for (const group of shown) {
       fields.push({
         name: `${group.guildName} (${group.defenders.length})`,
-        value: joinLinesWithinLimit(group.defenders.map(formatDefenderLine)),
+        value: joinLinesWithinLimit(group.defenders.map(formatLine)),
         inline: false,
       });
     }
@@ -116,14 +135,16 @@ export function buildWorldBossTeamEmbed(state: WorldBossState): EmbedBuilder {
     }
   }
 
+  // Le boss n'a pas de numéro de Pokédex (formes Gigamax, etc.) : pas d'icône.
   const description = [
+    ...(options.intro ? [options.intro, ''] : []),
     `Un **${formatWorldBossPortalName(boss.difficulty)}** est ouvert. De l'autre côté : **${boss.name}**.`,
-    `Type d'attaque : **${getTypeLabel(boss.attackType)}**`,
+    formatAttackerLine({ pokemonName: boss.name, attackType: boss.attackType }, getIcon),
     `Fin des inscriptions : **${closeTime}**`,
   ].join('\n');
 
   return buildEmbed(
-    '👊 Équipe mondiale engagée',
+    options.title ?? '👊 Équipe mondiale engagée',
     boss.sprite,
     getWorldBossPortalTier(boss.difficulty).color,
     description,

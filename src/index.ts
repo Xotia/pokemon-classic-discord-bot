@@ -19,12 +19,19 @@ import { inventaireCommand } from "./commands/inventaireCommand";
 import { getPity } from "./commands/getPityCommand";
 import { getRarityCommand } from "./commands/getRarityCommand";
 import { getPokemonInfoCommand } from "./commands/getPokemonInfoCommand";
+import { autocompleteGuessPokemon, guessCommand } from "./commands/guessCommand";
+import { alignZarbiCommand } from "./commands/alignZarbiCommand";
+import { journalCommand } from "./commands/journalCommand";
+import { noelForceClotureCommand } from "./commands/noelForceClotureCommand";
 
+import { loadPokemonIcons } from "./features/emoji/pokemonIconRegistry";
 import { startRaidScheduler } from './features/raid/raidScheduler';
 import { startMeteoriteEventScheduler } from './features/meteoriteEvent/meteoriteEventScheduler';
 import { startHalloweenEventScheduler } from './features/halloweenEvent/halloweenEventScheduler';
 import { startHalloweenWorldBossScheduler } from "./features/halloweenEvent/halloweenWorldBossScheduler";
 import { startWorldBossScheduler } from './features/worldBoss/worldBossScheduler';
+import { startNoelPatchnoteScheduler } from "./features/christmasEvent/noelPatchnoteScheduler";
+import { startNoelClosureScheduler } from "./features/christmasEvent/noelClosureScheduler";
 import { listActiveEventZones } from './features/events/eventZones';
 
 import { raidCommand } from "./commands/raidCommand";
@@ -40,6 +47,10 @@ import { TYPE_LABELS } from "./config/typeLabels";
 import { getRaidInfo } from "./commands/getRaidInfo";
 import { playersDb } from "./config/paths";
 import { loadGuildRegistry, getGuildConfig, ensureGuildDataFiles } from "./config/guilds";
+import {
+  getSealedUnownZoneSuggestion,
+  migrateUnownLettersForGuild,
+} from "./features/christmasEvent/unownCapture";
 import { getLoggerForGuild } from "./utils/logger";
 import { getShinyRate } from "./config/guildSettings";
 
@@ -58,6 +69,8 @@ startMeteoriteEventScheduler(client);
 startHalloweenEventScheduler(client);
 startHalloweenWorldBossScheduler(client);
 startWorldBossScheduler(client);
+startNoelPatchnoteScheduler(client);
+startNoelClosureScheduler(client);
 
 client.on(Events.Error, (error) => {
   logger.error({ err: error }, "❌ Erreur client Discord non gérée");
@@ -75,8 +88,14 @@ process.on("uncaughtException", (error) => {
 client.once(Events.ClientReady, (c: typeof client) => {
   logger.info(`Bot connecté ! Connecté en tant que ${c.user?.tag}`);
 
+  // Icônes de Pokémon (emojis d'application) : un échec n'empêche pas le démarrage.
+  void loadPokemonIcons(c);
+
   for (const guild of loadGuildRegistry()) {
     ensureGuildDataFiles(guild.guildId);
+    migrateUnownLettersForGuild(guild.guildId).catch((err) =>
+      getLoggerForGuild(guild.guildId).error({ err }, "❌ Migration des lettres de Zarbi"),
+    );
     getLoggerForGuild(guild.guildId).info(`[GUILDS] Données prêtes pour ${guild.name} (${guild.guildId}).`);
   }
 });
@@ -210,6 +229,20 @@ async function handleInteraction(interaction: Interaction) {
       return;
     }
 
+    if (interaction.commandName === "guess") {
+      try {
+        const focusedOption = interaction.options.getFocused(true);
+        await interaction.respond(
+          focusedOption.name === "pokemon"
+            ? autocompleteGuessPokemon(interaction.guildId, focusedOption.value)
+            : [],
+        );
+      } catch {
+        await interaction.respond([]);
+      }
+      return;
+    }
+
     if (interaction.commandName === "get-pokemon-info") {
       const focusedOption = interaction.options.getFocused(true);
 
@@ -270,6 +303,12 @@ async function handleInteraction(interaction: Interaction) {
           for (const eventZone of listActiveEventZones()) {
             pool.push({ id: eventZone.zoneId, label: eventZone.label });
           }
+        }
+
+        // Ruines scellées (Noël, D25) : proposées pour la capture quotidienne de Zarbi.
+        if (interaction.commandName === "capture" && (!generation || generation === "gen2")) {
+          const sealedRuins = getSealedUnownZoneSuggestion(interaction.guildId);
+          if (sealedRuins) pool.push(sealedRuins);
         }
 
         const suggestions = pool
@@ -413,6 +452,24 @@ async function handleInteraction(interaction: Interaction) {
   if (interaction.commandName === "get-pokemon-info") {
     return await getPokemonInfoCommand(interaction);
   }
+
+  if (interaction.commandName === "guess") {
+    return await guessCommand(interaction);
+  }
+
+  if (interaction.commandName === "align-zarbi") {
+    return await alignZarbiCommand(interaction);
+  }
+
+  if (interaction.commandName === "journal") {
+    return await journalCommand(interaction);
+  }
+
+  // --- Noël 2026, étape 8 : clôture forcée ---
+  if (interaction.commandName === "noel-force-cloture") {
+    return await noelForceClotureCommand(interaction);
+  }
+  // --- fin clôture de Noël ---
 
   // Filet : une commande déclarée dans commandDefinitions.ts mais absente de la
   // chaîne ci-dessus tombait jusqu'ici et la fonction retournait sans jamais

@@ -98,6 +98,17 @@ export const commands = [
     .setDescription("Affiche le taux d'apparition des Pokémon shinys.")
     .toJSON(),
   new SlashCommandBuilder()
+    .setName("guess")
+    .setDescription("Devine le Pokémon mystère du jour (évènement de Noël). Sans Pokémon : état du jour et classement.")
+    .addStringOption((option) =>
+      option
+        .setName("pokemon")
+        .setDescription("Ton essai (laisse vide pour voir les essais du jour et le classement)")
+        .setRequired(false)
+        .setAutocomplete(true),
+    )
+    .toJSON(),
+  new SlashCommandBuilder()
     .setName("help")
     .setDescription("Affiche la liste des commandes disponibles.")
     .toJSON(),
@@ -271,4 +282,31 @@ export const commands = [
         .setAutocomplete(true),
     )
     .toJSON(),
+  // --- Noël 2026 : /align-zarbi (D19 à D24, D37 : description cryptique) ---
+  new SlashCommandBuilder()
+    .setName("align-zarbi")
+    .setDescription("…")
+    .addStringOption((option) =>
+      option.setName("___").setDescription("…").setRequired(true).setMaxLength(32),
+    )
+    .toJSON(),
+  // --- fin /align-zarbi ---
+  // Évènement de Noël, étape 5 : journal du chercheur. Description neutre, sans spoiler.
+  new SlashCommandBuilder()
+    .setName("journal")
+    .setDescription("Feuillette le vieux journal retrouvé par les dresseurs du serveur.")
+    .addIntegerOption((option) =>
+      option
+        .setName("page")
+        .setDescription("Numéro de la page à ouvrir (par défaut : la dernière trouvée)")
+        .setRequired(false)
+        .setMinValue(1),
+    )
+    .toJSON(),
+  // --- Noël 2026, étape 8 : clôture forcée (admin, dev) ---
+  new SlashCommandBuilder()
+    .setName("noel-force-cloture")
+    .setDescription("[Admin] Clôture l'évènement de Noël : podium /guess et récompenses (une seule fois).")
+    .toJSON(),
+  // --- fin clôture de Noël ---
 ];

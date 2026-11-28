@@ -1,3 +1,45 @@
+# Mise à jour 3.11.0 — Des raids à votre mesure
+
+---
+
+## Des raids à la mesure de votre serveur
+
+La difficulté des raids a été revue. Elle tient désormais compte du **nombre de dresseurs actifs** et de l'**historique des victoires et des défaites** en raid.
+
+Les raids d'évènement gardent leur difficulté fixe.
+
+---
+
+## Préparation de l'évènement de Noël
+
+Les coulisses s'activent pour décembre. Rendez-vous le **1er décembre**…
+
+---
+
+## Le simulateur affronte les world boss
+
+Le simulateur de raid propose maintenant un mode **World boss**. Choisissez le Gigamax, la **couleur du portail** annoncée, et votre équipe : le simulateur rejoue le combat comme le centre le fera.
+
+---
+
+## Vos équipes ont enfin des visages
+
+Les équipes de raid et de world boss affichent maintenant une **petite icône pour chaque Pokémon**, et un emoji pour son **type d'attaque**.
+
+- `/raid-squad` et `/world-boss-squad` montrent le boss qui attaque, puis chaque défenseur avec son dresseur.
+- En vous inscrivant avec `/raid` ou `/world-boss`, vous voyez directement l'équipe au complet.
+
+---
+
+## Corrections et coulisses
+
+- Vous recapturez un Pokémon pour la première fois de la saison ? L'annonce de capture le signale désormais avec un **🎯**, le même qui apparaît dans votre Pokédex.
+- `/pokedex` affiche désormais les titres gagnés pendant les évènements.
+
+---
+
+---
+
 # Mise à jour 3.10.0 — La nuit du Manoir
 
 ---

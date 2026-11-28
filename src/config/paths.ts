@@ -45,6 +45,10 @@ export function raidStateDb(guildId: string): string {
   return path.join(guildDir(guildId), 'raid.json');
 }
 
+export function raidDifficultyDb(guildId: string): string {
+  return path.join(guildDir(guildId), 'raid_difficulty.json');
+}
+
 export function othermonsDb(guildId: string): string {
   return path.join(guildDir(guildId), 'othermons.json');
 }

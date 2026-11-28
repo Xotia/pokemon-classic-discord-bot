@@ -1,6 +1,6 @@
 {
   "name": "pokemon-classic-discord-bot",
-  "version": "3.10.0",
+  "version": "3.11.0",
   "description": "",
   "main": "index.ts",
   "scripts": {
@@ -12,11 +12,15 @@
     "deploy": "npx ts-node src/deploy-commands.ts",
     "deploy:dev": "npx ts-node src/deploy-commands-dev.ts",
     "deploy:dev:clear": "npx ts-node src/deploy-commands-dev.ts --clear",
+    "upload:pokemon-icons": "npx ts-node src/scripts/uploadPokemonIconEmojis.ts",
+    "upload:pokemon-icons:dry": "npx ts-node src/scripts/uploadPokemonIconEmojis.ts --dry-run",
+    "upload:pokemon-icons:replace": "npx ts-node src/scripts/uploadPokemonIconEmojis.ts --replace",
     "simulate:capture": "npx ts-node src/scripts/zones/simulateCapture.ts",
     "test:rarity": "npx ts-node src/scripts/rarity/testRarity.ts",
     "compare:rarity": "npx ts-node src/scripts/rarity/compareRarityWithManual.ts",
     "force-start-raid": "npx ts-node src/scripts/raid-tools/forceStartRaid.ts",
     "force-end-raid": "npx ts-node src/scripts/raid-tools/forceEndRaid.ts",
+    "analyze:raid-difficulty": "npx ts-node src/scripts/raid-tools/analyzeRaidDifficulty.ts",
     "simulate:raid-zones": "npx ts-node src/scripts/raid-tools/simulateRaidZones.ts",
     "generate-gen3": "npx ts-node src/scripts/gen-json/createGen3Json.ts",
     "generate-event-pokemon": "npx ts-node src/scripts/gen-json/createEventPokemonJson.ts",
@@ -34,7 +38,10 @@
     "get-last-update": "ts-node src/scripts/get-last-update.ts",
     "sync-env": "ts-node src/scripts/sync-env.ts",
     "raid-sim:build": "npx ts-node src/scripts/raid-tools/buildRaidSimulator.ts",
-    "raid-sim": "npm run raid-sim:build && node tools/raid-simulator/server.js"
+    "raid-sim": "npm run raid-sim:build && node tools/raid-simulator/server.js",
+    "generate-guess-data": "npx ts-node src/scripts/gen-json/generateGuessData.ts",
+    "noel:secret": "npx ts-node src/scripts/noel/createNoelSecret.ts",
+    "dev:horloge": "npx ts-node -r ./src/scripts/dev/fakeClock.ts src/index.ts"
   },
   "keywords": [],
   "author": "",
@@ -42,6 +49,8 @@
   "type": "commonjs",
   "devDependencies": {
     "@types/node": "^25.0.3",
+    "@types/pngjs": "^6.0.5",
+    "pngjs": "^7.0.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",

@@ -4,20 +4,15 @@ import { getPokemonByRarity } from "../rarity/getPokemonByRarity";
 import { getPokemonPool } from "../pokemon/getRandomPokemonFromRarity";
 import { rarityList } from "../../config/rarity";
 import { checkIfUserCanCatch } from "../cooldown/checkIfUserCanCatch";
-import { readPlayers, updatePlayer } from "../../utils/jsonPlayers";
-import { registerCapturedPokemon } from "../player/registerCapturedPokemon";
-import { addAllStats } from "../stats/addAllStats";
+import { readPlayers } from "../../utils/jsonPlayers";
+import { grantCapturedPokemon } from "./grantCapturedPokemon";
 import { isThePokemonGonnaBeShiny } from "../pokemon/isThePokemonGonnaBeShiny";
-import { getCapturedPokemonHp } from "../pokemon/getCapturedPokemonHp";
-import { buildCapturedPokemonEmbed } from "../embed/buildCapturedPokemonEmbed";
-import { addXp } from "../xp/xp";
-import { computeCaptureXp } from "../xp/computeCaptureXp";
 import { getTargetedCaptureCost, TargetableRarity, TargetedCaptureMode } from "../../config/researchCost";
 import { InsufficientResearchDataError } from "./InsufficientResearchDataError";
 import { getLoggerForGuild } from "../../utils/logger";
 import { Player } from "../../types/Player";
 import { Pokemon } from "../../types/Pokemon";
-import { findEventZone, getEventXpMultiplier } from "../../features/events/eventZones";
+import { findEventZone } from "../../features/events/eventZones";
 
 export interface TargetedCaptureTarget {
   userId: string;
@@ -144,35 +139,18 @@ export async function handleTargetedCapture(
   }
 
   const isShiny = isThePokemonGonnaBeShiny(guildId, targetZone);
-  const gainedXp = computeCaptureXp(
-    getCapturedPokemonHp(guildId, pokemonCatched.id),
-    rarity,
-    isShiny,
-    getEventXpMultiplier(targetZone),
-  );
 
-  let remainingBalance = currentBalance;
-  let newLevel = playerSnapshot.level ?? 1;
-
+  let granted;
   try {
-    await updatePlayer(guildId, userId, (fresh) => {
-      const xpGain = addXp(fresh.xp ?? 0, gainedXp);
-      fresh.xp = xpGain.xp;
-      fresh.level = xpGain.level;
-
-      // Capture cadeau : les données de recherche ne bougent pas du tout.
-      if (chargeCost) {
-        const freshBalance = fresh.researchData ?? 0;
-        if (freshBalance < cost) {
-          throw new InsufficientResearchDataError(cost, freshBalance);
-        }
-        fresh.researchData = freshBalance - cost + gainedXp;
-      }
-
-      registerCapturedPokemon(fresh, pokemonCatched.id, isShiny);
-
-      remainingBalance = fresh.researchData;
-      newLevel = xpGain.level;
+    granted = await grantCapturedPokemon({
+      guildId,
+      userId,
+      fallbackName: target.name,
+      pokemon: pokemonCatched,
+      rarity,
+      isShiny,
+      zone: targetZone,
+      cost: chargeCost ? cost : null,
     });
   } catch (error) {
     if (error instanceof InsufficientResearchDataError) {
@@ -191,37 +169,7 @@ export async function handleTargetedCapture(
     return null;
   }
 
-  const previousLevel = playerSnapshot.level ?? 1;
-  const leveledUp = newLevel > previousLevel;
-  const trainerName = playerSnapshot.name ?? target.name;
-
-  // Snapshot local utilisé uniquement pour la construction de l'embed :
-  // sa captureList reflète volontairement l'état AVANT enregistrement de la
-  // capture (registerCapturedPokemon n'a été appelé que sur `fresh`, jamais
-  // sur cet objet), afin que buildCapturedPokemonEmbed détecte correctement
-  // s'il s'agit d'un nouveau Pokémon pour le pokédex.
-  const playerForEmbed: Player = {
-    ...playerSnapshot,
-    xp: (() => {
-      const xpGain = addXp(playerSnapshot.xp ?? 0, gainedXp);
-      return xpGain.xp;
-    })(),
-    level: newLevel,
-    researchData: remainingBalance,
-  };
-
-  const { embed, isInPokedex } = buildCapturedPokemonEmbed({
-    guildId,
-    player: playerForEmbed,
-    playerId: userId,
-    pokemon: pokemonCatched,
-    isShiny,
-    trainerName,
-    gainedXp,
-    leveledUp,
-    newLevel,
-    zone: targetZone,
-  });
+  const { embed, isInPokedex, gainedXp, newLevel, remainingBalance } = granted;
 
   if (embed instanceof EmbedBuilder) {
     const currentTitle = embed.data.title ?? "";
@@ -236,8 +184,6 @@ export async function handleTargetedCapture(
       embed.setTitle(`🎁 Capture offerte — ${currentTitle}`);
     }
   }
-
-  await addAllStats(guildId, pokemonCatched, isShiny, playerForEmbed);
 
   // Capture cadeau : l'embed ne nomme pas le joueur, la mention le fait.
   await interaction.editReply(

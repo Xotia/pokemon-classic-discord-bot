@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simulateur de raid — Centre de recherche</title>
-  <meta name="description" content="Testez une composition d'équipe contre un boss de raid avant la clôture des inscriptions. Simulateur officiel du centre de recherche." />
+  <meta name="description" content="Testez une composition d'équipe contre un boss de raid ou un world boss avant la clôture des inscriptions. Simulateur officiel du centre de recherche." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Simulateur de raid du centre de recherche" />
-  <meta property="og:description" content="Testez une composition d'équipe contre un boss de raid avant la clôture des inscriptions." />
+  <meta property="og:description" content="Testez une composition d'équipe contre un boss de raid ou un world boss avant la clôture des inscriptions." />
   <meta name="theme-color" content="#0a0e14" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
@@ -31,7 +31,7 @@
       </div>
     </div>
     <p class="subtitle">
-      Projetez l'issue d'un raid avant la clôture des inscriptions&nbsp;: renseignez la créature
+      Projetez l'issue d'un raid ou d'un world boss avant la clôture des inscriptions&nbsp;: renseignez la créature
       et l'équipe engagée, le simulateur applique le <strong>moteur de combat réel</strong> et
       annonce le résultat que donnera le combat.
     </p>
@@ -44,22 +44,42 @@
         <h2 id="boss-title">La créature</h2>
       </div>
 
+      <fieldset class="field mode-field">
+        <legend>Type de combat</legend>
+        <div class="mode-toggle">
+          <label><input type="radio" name="sim-mode" value="raid" checked /> Raid</label>
+          <label><input type="radio" name="sim-mode" value="worldBoss" /> World boss</label>
+        </div>
+      </fieldset>
+
       <div class="field">
-        <label for="boss-search">Pokémon du raid</label>
+        <label for="boss-search" id="boss-search-label">Pokémon du raid</label>
         <input type="text" id="boss-search" list="pokemon-datalist" placeholder="Nom du Pokémon…" autocomplete="off" />
         <p class="field-help">Tapez les premières lettres, puis choisissez dans la liste.</p>
       </div>
 
-      <div class="field">
+      <div class="field" id="raid-difficulty-field">
         <label for="boss-difficulty">Niveau de menace</label>
         <input type="number" id="boss-difficulty" min="1" max="15" step="1" value="3" inputmode="numeric" />
         <p class="field-help">Le chiffre annoncé par le centre. Il multiplie toutes les stats de la créature.</p>
       </div>
 
+      <div class="field" id="portal-field" hidden>
+        <label for="boss-portal">Couleur du portail</label>
+        <select id="boss-portal"></select>
+        <p class="field-help">Celle de l'annonce du world boss. Plus le portail est sombre, plus la créature est forte.</p>
+      </div>
+
+      <div class="field" id="portal-white-field" hidden>
+        <label for="portal-white-difficulty">Menace d'un portail blanc</label>
+        <input type="number" id="portal-white-difficulty" min="9" max="99" step="1" value="9" inputmode="numeric" />
+        <p class="field-help">Un portail blanc vaut au moins 9. Testez plus haut pour vous couvrir.</p>
+      </div>
+
       <div class="field">
         <label for="boss-attack-type">Type d'attaque de la créature</label>
         <select id="boss-attack-type" disabled></select>
-        <p class="field-help">Celui affiché sur l'annonce du raid. C'est lui qui use vos défenses.</p>
+        <p class="field-help" id="boss-attack-help">Celui affiché sur l'annonce du raid. C'est lui qui use vos défenses.</p>
       </div>
 
       <div id="boss-card" class="pokemon-card empty">Aucune créature analysée.</div>
@@ -119,6 +139,7 @@
   </footer>
 
   <datalist id="pokemon-datalist"></datalist>
+  <datalist id="worldboss-datalist"></datalist>
 
   <template id="defender-row-template">
     <div class="defender-row">

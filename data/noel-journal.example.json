@@ -1,0 +1,26 @@
+{
+  "_aide": [
+    "Pages du journal du Dr Roucas. Fichier NON versionné (dépôt public) : modifie les textes librement.",
+    "[[mot]] = mot censuré, affiché avec autant de ▒ que de lettres. Même rendu pour tous les joueurs.",
+    "renvoi = dernière phrase, affichée en gras ; elle mène à la zone de la page suivante.",
+    "disponibleLe = date (heure de Paris) à partir de laquelle la page peut être trouvée, si la page précédente l a été."
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "zone": "beginner-trail",
+      "zoneLabel": "Randonnée d'initiation",
+      "disponibleLe": "2026-12-01",
+      "texte": "Texte factice de la page 1, avec un [[mot]] censuré.",
+      "renvoi": "Phrase factice qui mène à la zone suivante."
+    },
+    {
+      "page": 2,
+      "zone": "calm-river",
+      "zoneLabel": "Rivière apaisante",
+      "disponibleLe": "2026-12-03",
+      "texte": "Texte factice de la page 2, avec un [[mot]] censuré.",
+      "renvoi": "Phrase factice qui mène à la zone suivante."
+    }
+  ]
+}

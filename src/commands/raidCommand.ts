@@ -2,9 +2,10 @@ import { ChatInputCommandInteraction } from "discord.js";
 import { getPokemonByName } from "../methods/pokemon/getPokemonByName";
 import { prepareRaidDefenderFromPlayerPokemon } from "../features/raid/prepareRaidDefenderFromPlayerPokemon";
 import { registerRaidDefender } from "../features/raid/RegisterRaidDefender";
-import { buildEmbed } from "../methods/embed/buildEmbed";
+import { buildRaidTeamEmbed, RAID_TEAM_JOINED_HEADING } from "../features/raid/buildRaidTeamEmbed";
+import { formatPokemonInline } from "../features/squad/formatSquadLine";
+import { resolveDisplayName } from "../features/squad/resolveDisplayName";
 import { createProfileIfNeeded } from "../methods/player/createProfileIfNeeded";
-import { getTypeLabel } from "../config/typeLabels";
 
 export async function raidCommand(interaction: ChatInputCommandInteraction) {
   try {
@@ -18,7 +19,6 @@ export async function raidCommand(interaction: ChatInputCommandInteraction) {
     return;
   }
   createProfileIfNeeded(interaction, guildId);
-  const userName = interaction.user.username || interaction.user.tag;
 
   const pokemonName = interaction.options.getString("pokemon_name", true);
   const attackTypeOption = interaction.options.getString("type") ?? undefined;
@@ -38,15 +38,23 @@ export async function raidCommand(interaction: ChatInputCommandInteraction) {
       attackTypeOption,
     );
 
-    await registerRaidDefender(guildId, prepared);
+    const state = await registerRaidDefender(guildId, prepared);
 
-    const confirmationEmbed = buildEmbed(
-      "Inscription au raid confirmée",
-      "",
-      0x2ecc71,
-      `Inscription à la défense du raid de **${pokemon.name}** (type d'attaque : **${getTypeLabel(prepared.attackType)}**).`,
-      `Joueur : ${userName}`,
-    );
+    // Récapitulatif identique à /raid-squad, précédé de la phrase de confirmation.
+    const guild = interaction.guild ?? (await interaction.client.guilds.fetch(guildId));
+    const playerName = resolveDisplayName(interaction);
+    const joined = formatPokemonInline({
+      pokemonId: pokemon.id,
+      pokemonName: pokemon.name,
+      attackType: prepared.attackType,
+    });
+    const confirmationEmbed = await buildRaidTeamEmbed(state, guild, {
+      title: "Inscription au raid confirmée",
+      color: 0x2ecc71,
+      intro: `**${playerName}** rejoint l'équipe de défense du raid avec ${joined}`,
+      teamHeading: RAID_TEAM_JOINED_HEADING,
+      playerNames: { [interaction.user.id]: playerName },
+    });
 
     await interaction.editReply({
       content: "",

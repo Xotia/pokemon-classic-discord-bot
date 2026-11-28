@@ -27,6 +27,19 @@ export interface Player {
   items?: Record<string, number>;
   // Suivi par évènement, clé = id d'évènement (ex. "halloween2026").
   events?: Record<string, ContestProgress>;
+  // Lettres de Zarbi possédées (Noël 2026), hors Pokédex. A d'office ;
+  // optionnel pour les profils pas encore migrés (lire via getOwnedUnownLetters).
+  unownLetters?: string[];
+  // Jour (Paris, AAAA-MM-JJ) de la dernière capture de Zarbi dans les Ruines.
+  lastUnownCaptureDay?: string;
+  // Titres honorifiques affichés dans /pokedex (ex. « Déchiffreur des Zarbi »).
+  titles?: string[];
+  // Horodatage (ms) de la dernière tentative /align-zarbi comparée au mot.
+  lastAlignZarbiAt?: number;
+  // Date ISO à laquelle le joueur a formé le mot des Zarbi (une seule fois).
+  unownWordFoundAt?: string;
+  // Récompenses uniques déjà remises (ex. "noel2026-guess-closure"), pour ne jamais les remettre deux fois.
+  grantedRewards?: string[];
 }
 
 export type PlayersRecord = Record<string, Player>;

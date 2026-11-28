@@ -3,6 +3,78 @@
 Tous les changements notables du **Pokémon Classic Discord Bot** sont documentés ici.  
 Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [3.11.0] - 2026-11-30
+
+## Ajouts
+
+### Difficulté adaptative des raids, par serveur
+- La difficulté des raids normaux n'est plus tirée entre 2 et 5 : elle est calculée pour chaque serveur, `D = clamp(1, 8, N_attendu × P × T × aléa)`, arrondie à l'entier (`src/features/raid/adaptiveDifficulty.ts`). `N_attendu` : moyenne lissée des inscrits, plafonnée par les joueurs actifs (capture dans les 7 derniers jours). `P` : puissance par joueur apprise des raids passés. `T` : pression, qui monte après une victoire et baisse après une défaite. Aléa entre 0,85 et 1,15. Pas de facteur pour un raid « nouvelle zone ».
+- Réglages regroupés dans `src/config/raidDifficultySettings.ts`. Plancher ×1 (et non ×2) : sur l'historique de prod, un petit serveur joué à 1 ou 2 joueurs perdait 83 % de ses raids à ×2 et en aurait gagné 78 % à ×1. Lissage de N à 0,5, pour suivre en 2 à 3 raids un serveur qui se remet à jouer.
+- État et historique des 20 derniers raids par serveur : `data/guilds/<id>/raid_difficulty.json`, mis à jour à la résolution de chaque raid normal. Un échec de mise à jour est journalisé (`raid_difficulty_update_failed`) sans bloquer le cycle du raid.
+- `RaidState` gagne `difficultyMode` (`"adaptive"` ou `"fixed"`, absent = fixe) et `zoneType`. Les raids d'évènement gardent une difficulté fixe et ne font pas évoluer l'état.
+- Script `npm run analyze:raid-difficulty` : analyse de l'historique des raids d'un serveur. Arguments sans tirets (`logs=<dossier> guild=<id> apply`), car sous PowerShell le `--` de `npm run … -- --logs-dir` est retiré et npm garde l'option pour lui. La forme `--logs-dir` reste acceptée, avec repli sur `npm_config_logs_dir`. L'état rejoué garde une pression d'au moins 0,85 : les défaites de l'ancien tirage aléatoire ne doivent pas retarder la remontée d'un petit serveur.
+
+### Simulateur de raid : mode world boss
+- `npm run raid-sim:build` publie aussi `world-bosses.json` : les 33 world boss de `data/world-boss-list.json` (id, nom, sprite, types, type d'attaque, stats, efficacités défensives ; ni lore ni portail) et les paliers de portail (`WORLD_BOSS_PORTAL_TIERS`).
+- L'interface gagne un choix « Raid / World boss ». En world boss : liste des Gigamax, type d'attaque imposé, menace saisie par la couleur du portail (vert = 1 … noir = 8 ; blanc = 9 ou plus, à préciser). En raid, la menace va de 1 à 15, ce qui couvre la nouvelle échelle ×1 à ×8.
+- Test de parité : pour chaque world boss publié et plusieurs menaces, le simulateur donne le même combat que le moteur du bot.
+
+### Annonce de capture : première capture de la saison
+- Quand un Pokémon déjà présent au Pokédex depuis une saison précédente est capturé pour la première fois de la saison, l'annonce ajoute « 🎯 Première capture de X cette saison pour Y ! » après la ligne 🆕 (`buildDescriptionForRandomCaptureEmbed`). Un Pokémon jamais capturé garde seulement la ligne 🆕.
+- Le cas est calculé sur l'état d'avant capture (`capturedInCurrentSeason` encore à `false`), pour `/capture`, `/capture-cible` et `/cheat` ; `/cheat` le calcule avant d'enregistrer la capture, puis le passe à `buildCapturedPokemonEmbed` (`isFirstCaptureThisSeason`).
+
+### Icônes de Pokémon dans les équipes de raid et de world boss
+- Les récapitulatifs d'équipe affichent une icône par Pokémon et un emoji par type d'attaque : une ligne `⚔️ Attaquant` pour le boss, puis une ligne par défenseur dans l'ordre d'inscription, joueur en gras (`src/features/squad/formatSquadLine.ts`). Le raid passe d'un champ par joueur à une ligne par Pokémon ; le world boss garde son regroupement par serveur et sa gestion du plafond de 25 champs.
+- `/raid` et `/world-boss` confirment l'inscription avec le même récapitulatif que `/raid-squad` et `/world-boss-squad` (`buildRaidTeamEmbed`, `buildWorldBossTeamEmbed`, nouvelles options d'intro et de titre). La confirmation world boss prend la couleur du palier du portail.
+- Icônes : emojis d'application du bot nommés `pk_<numéro de Pokédex>`, chargés au démarrage (`src/features/emoji/pokemonIconRegistry.ts`). Un emoji absent (forme custom, envoi pas fait) donne une ligne sans icône. Le boss du world boss n'a pas d'icône : son identifiant ne porte pas de numéro de Pokédex.
+- Types : emojis Unicode (`src/config/typeEmojis.ts`).
+- Script `npm run upload:pokemon-icons` (`:dry` pour vérifier sans envoyer, `:replace` pour remplacer) : icônes de boîte Gen 8 de PokéSprite par nom anglais, repli sur les icônes Gen 7 de PokeAPI par numéro, rognées et agrandies au plus proche voisin avant envoi (`src/scripts/cropPokemonIcon.ts`, dépendance de dev `pngjs`).
+- `joinLinesWithinLimit` déplacé dans `src/methods/embed/` et `resolveDisplayName` dans `src/features/squad/`, pour être partagés entre raid et world boss.
+
+### Préparation de l'évènement de Noël (actif du 1er au 25 décembre 2026, heure de Paris)
+- Code livré dans la 3.11.0 mais inactif avant le 1er décembre. Le patchnote des joueurs n'en dit rien : les nouveautés sont dans `PATCHNOTE-NOEL.md`, publié automatiquement par le bot le 1er décembre à 00h00 (voir plus bas).
+- `src/features/christmasEvent/christmasEventConfig.ts` : dates de l'évènement en UTC (`2026-11-30T23:00:00Z` → `2026-12-25T22:59:59Z`). `CHRISTMAS_EVENT_DEBUG=1` force l'activation en dev ; en plus, une « journée » de Zarbi y dure 10 s (une lettre de plus et une capture de Zarbi toutes les 10 s depuis le démarrage du bot), une page du journal tombe à chaque capture dans sa zone, et les cooldowns de `/align-zarbi` (1 h) et de `/guess` (20 min) passent à 10 s. Les messages de cooldown affichent les secondes sous une minute.
+- Bonus global ×2 sur l'XP et la chance de chromatique, dans toutes les zones, cumulé (multiplié) avec un éventuel bonus de zone : `getGlobalEventXpMultiplier` et `getGlobalEventShinyRateFactor` dans `eventZones.ts`. Les données de recherche suivant l'XP, elles doublent aussi. Raids et World Boss en profitent (`applyRaidRewards` et `applyWorldBossRewards` prennent un `now` optionnel).
+- Fichiers de données secrets, non versionnés (dépôt public) : `data/noel-secret.json` et `data/noel-journal.json`. Seuls `data/noel-secret.example.json` et `data/noel-journal.example.json`, aux valeurs factices, sont versionnés. Chargement validé ; fichier absent pendant l'évènement = erreur claire, sauf repli explicite sur l'exemple (`NOEL_EXAMPLE_FALLBACK=1`).
+- Script `npm run noel:secret` : prépare `data/noel-secret.json` sur la machine de l'admin, sans jamais afficher ni écrire de valeur en clair, et valide le fichier produit. `npm run noel:secret verifier` (saisie masquée du mot) contrôle aussi le journal : chaque lettre du mot doit être en gras (`fo**r**êt`) exactement une fois dans le `texte` des pages, jamais dans `renvoi` ni dans un `[[mot masqué]]` ; les messages ne nomment aucune lettre. Le mode vérification est reconnu sous les formes `verifier`, `--verifier` (même gardé par npm sous PowerShell) et `-- --verifier`.
+- Script `npm run dev:horloge` : lance le bot en dev avec une horloge décalée (`NOEL_FAKE_NOW`), pour répéter l'évènement avant décembre. Outil de développement uniquement.
+
+### Lettres de Zarbi
+- Profil : `unownLetters` (A offerte à tous, profils existants migrés au démarrage) et `lastUnownCaptureDay`.
+- Une lettre se débloque par jour du 1er au 25 décembre. Une fois par jour, une capture dans les Ruines archéologiques donne une lettre débloquée que le joueur n'a pas encore. Ruines verrouillées : accès scellé, une capture par jour, lettre uniquement. Ruines débloquées : la première capture du jour donne la lettre, les suivantes suivent le tirage normal. La capture de lettre consomme le cooldown et rapporte l'XP d'un commun. Continue après décembre.
+- Lettres affichées dans `/inventaire`, rubrique « Carnet des lettres de Zarbi » (liste et total sur 26).
+
+### `/guess`
+- Un Pokémon par jour et par serveur, tiré parmi les générations 1 à 3, commun à tous les joueurs ; nouveau tirage chaque matin à 7h (Paris), première partie le 1er décembre à 7h. Entre minuit et 7h, le mystère de la veille reste en jeu (le 26 décembre avant 7h, sans points). Indices : types, génération, habitat, couleur, stade d'évolution, taille et poids (plus grand ou plus petit). Essais publics, cooldown de 20 minutes par joueur.
+- Après l'évènement, les messages de `/guess` ne parlent plus de Noël ni de points (pas de 🎄, pas de ligne de score).
+- Les points s'appellent « pièces en chocolat » 🪙 pour les joueurs (`src/features/guess/chocolateCoins.ts`) : messages de `/guess`, classement, annonce de clôture et `/help`. Ils restent stockés dans `leaderboard[userId].points`. `/inventaire` affiche une rubrique « 🪙 Pièces en chocolat » pendant l'évènement (même à 0), puis seulement si le joueur en a.
+- Le premier qui trouve gagne 1 pièce en chocolat et clôt la partie du jour. Classement de l'évènement (égalité départagée par l'instant où le score a été atteint), affiché par `/guess` sans option. Après le 25 décembre, le jeu continue sans points.
+- Données dans `data/pokemon-guess.json` (versionné), générées par `npm run generate-guess-data` depuis PokéAPI : le bot n'appelle pas PokéAPI en production.
+- État par serveur : `data/guilds/<id>/noel_guess.json`.
+
+### Journal du chercheur
+- `/journal [page]` : pages retrouvées par le serveur. Textes dans `data/noel-journal.json`, relu à chaque appel (un fichier invalide garde l'ancien contenu). État par serveur : `data/guilds/<id>/noel_journal.json`.
+- Patchnote de l'évènement (`PATCHNOTE-NOEL.md`, à la racine, hors entrées de `PATCHNOTE.md`) publié par le bot le 1er décembre à 00h00 (Paris) dans le salon `devChannelId` (repli sur `mainChannelId`), comme `npm run send-patchnote`, découpé sous la limite Discord. Une fois par serveur, reprise à la partie manquante après un échec (`src/features/christmasEvent/noelPatchnoteScheduler.ts`, état : `data/guilds/<id>/noel_patchnote.json`). Avec `CHRISTMAS_EVENT_DEBUG=1`, publié dès le démarrage.
+
+### Clôture du 26 décembre
+- Le 26 décembre à 8h (Paris), un scheduler fige le classement de `/guess`, annonce le podium et remet en une écriture les récompenses automatiques : titre « Maître du Guess 2026 » au 1er, 5 000 données de recherche à chaque participant. Les captures du podium (1er : non chromatique, légendaire ou moins ; 2e : chromatique, mythique ou moins ; 3e : non chromatique, mythique ou moins) sont remises à la main par l'admin avec `/capture-cible-admin` ; l'annonce le dit. Idempotent (`data/guilds/<id>/noel_closure.json` et marqueur dans le profil), annonce retentée si elle échoue.
+- Titres de profil (`Player.titles`), affichés dans `/pokedex`.
+
+### Nouvelles commandes et options
+- `/guess [pokemon]`, `/journal [page]`, `/align-zarbi ___` (description et nom d'option volontairement sibyllins, absente de `/help`).
+- Journal admin des essais de `/align-zarbi` : `data/guilds/<id>/noel_align_zarbi_essais.log`, une ligne par essai (date et heure de Paris, joueur, mot proposé, résultat). Le bon mot n'y est jamais écrit : il est remplacé par « (mot mystère) », même quand l'essai est refusé (cooldown, lettres manquantes, déjà trouvé).
+- `/noel-force-cloture` (réservée à `ADMIN_ID`) : même chemin que le scheduler, refusée avant la fin de l'évènement sauf avec `CHRISTMAS_EVENT_DEBUG=1`.
+
+## Modifications
+- Le cœur de la capture cadeau est extrait de `handleTargetedCapture` dans `grantCapturedPokemon` (comportement inchangé).
+- `/help` mentionne `/journal`.
+- Difficulté des raids affichée `×N` au lieu de `N/5` dans les embeds d'annonce, d'équipe et de résultat (`formatRaidDifficulty`).
+- Numéro de version : 3.10.0 → 3.11.0.
+- **Après déploiement** : `npm run upload:pokemon-icons` une fois (idempotent), puis redémarrer le bot pour charger les icônes.
+- **Commandes à redéployer** (`npm run deploy`) : `/guess`, `/journal`, `/align-zarbi` et `/noel-force-cloture`.
+
+---
+
 # [3.10.0] - 2026-10-29
 
 ## Ajouts

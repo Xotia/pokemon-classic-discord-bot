@@ -49,13 +49,22 @@ const STAT_POSSESSIVE = {
 const { ALL_STAT_KEYS, STAT_MATCHUPS, multiplyStats, computeBattle } = window.RaidSimCore;
 
 const POKEDEX_URL = "pokedex.json";
+const WORLD_BOSSES_URL = "world-bosses.json";
 
 const state = {
+  /** "raid" ou "worldBoss" : change la liste des créatures et la saisie de la menace. */
+  mode: "raid",
   pokedex: new Map(),
+  /** World boss par nom (en minuscules) : le datalist propose le nom seul. */
+  worldBosses: new Map(),
+  /** Paliers de portail, du plus calme au plus dangereux (publiés par le build). */
+  portalTiers: [],
   boss: {
     pokemon: null,
     difficulty: 3,
     attackType: null,
+    portalTierId: null,
+    whiteDifficulty: 9,
   },
   defenders: [],
   detailVisible: false,
@@ -86,6 +95,75 @@ async function loadPokedex() {
   for (const pokemon of entries) {
     state.pokedex.set(pokemon.id, pokemon);
   }
+}
+
+/**
+ * World boss et paliers de portail. Un échec ne bloque pas le simulateur de
+ * raid : seul le mode world boss devient indisponible.
+ */
+async function loadWorldBosses() {
+  const response = await fetch(WORLD_BOSSES_URL, { cache: "no-cache" });
+  if (!response.ok) {
+    throw new Error(`World boss indisponibles (HTTP ${response.status})`);
+  }
+  const data = await response.json();
+  for (const boss of data.bosses) {
+    state.worldBosses.set(boss.name.toLowerCase(), boss);
+  }
+  state.portalTiers = [...data.portalTiers].sort((a, b) => a.minDifficulty - b.minDifficulty);
+}
+
+function populateWorldBossDatalist() {
+  const datalist = document.getElementById("worldboss-datalist");
+  const fragment = document.createDocumentFragment();
+  const sorted = [...state.worldBosses.values()].sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  for (const boss of sorted) {
+    const option = document.createElement("option");
+    option.value = boss.name;
+    fragment.appendChild(option);
+  }
+  datalist.appendChild(fragment);
+}
+
+function populatePortalSelect() {
+  const select = document.getElementById("boss-portal");
+  select.innerHTML = "";
+  for (const tier of state.portalTiers) {
+    const option = document.createElement("option");
+    option.value = tier.id;
+    option.textContent = `${tier.emoji} Portail ${tier.label}`;
+    select.appendChild(option);
+  }
+  state.boss.portalTierId = state.portalTiers[0] ? state.portalTiers[0].id : null;
+}
+
+function currentPortalTier() {
+  return state.portalTiers.find((tier) => tier.id === state.boss.portalTierId) || null;
+}
+
+/** Le dernier palier (blanc) est ouvert vers le haut : sa menace se saisit à part. */
+function isOpenEndedTier(tier) {
+  return Boolean(tier) && tier === state.portalTiers[state.portalTiers.length - 1];
+}
+
+/** Multiplicateur appliqué aux stats de la créature, selon le mode. */
+function currentDifficulty() {
+  if (state.mode === "raid") {
+    return state.boss.difficulty;
+  }
+  const tier = currentPortalTier();
+  if (!tier) {
+    return 1;
+  }
+  return isOpenEndedTier(tier) ? Math.max(tier.minDifficulty, state.boss.whiteDifficulty) : tier.minDifficulty;
+}
+
+function describeDifficulty() {
+  if (state.mode === "raid") {
+    return "niveau de menace";
+  }
+  const tier = currentPortalTier();
+  return tier ? `portail ${tier.label}` : "portail";
 }
 
 function populateDatalist() {
@@ -164,16 +242,84 @@ function populateTypeSelect(select, types, selectedType) {
 // --- Cablage de la creature ---
 
 const bossSearchInput = document.getElementById("boss-search");
+const bossSearchLabel = document.getElementById("boss-search-label");
 const bossDifficultyInput = document.getElementById("boss-difficulty");
 const bossAttackTypeSelect = document.getElementById("boss-attack-type");
+const bossAttackHelp = document.getElementById("boss-attack-help");
 const bossCard = document.getElementById("boss-card");
+const raidDifficultyField = document.getElementById("raid-difficulty-field");
+const portalField = document.getElementById("portal-field");
+const portalSelect = document.getElementById("boss-portal");
+const portalWhiteField = document.getElementById("portal-white-field");
+const portalWhiteInput = document.getElementById("portal-white-difficulty");
+const modeInputs = document.querySelectorAll('input[name="sim-mode"]');
+
+/** Un world boss se choisit par son nom exact, proposé par le datalist. */
+function resolveBossFromSearchValue(value) {
+  if (state.mode === "raid") {
+    return resolvePokemonFromSearchValue(value);
+  }
+  return state.worldBosses.get(value.trim().toLowerCase()) || null;
+}
+
+function selectBoss(pokemon) {
+  state.boss.pokemon = pokemon;
+  renderPokemonCard(bossCard, pokemon);
+  if (state.mode === "worldBoss") {
+    // Le type d'attaque d'un world boss est imposé par le centre : rien à choisir.
+    state.boss.attackType = pokemon ? pokemon.attackType : null;
+    populateTypeSelect(bossAttackTypeSelect, pokemon ? [pokemon.attackType] : [], state.boss.attackType);
+    bossAttackTypeSelect.disabled = true;
+  } else {
+    state.boss.attackType = pokemon ? pokemon.types[0] : null;
+    populateTypeSelect(bossAttackTypeSelect, pokemon ? pokemon.types : [], state.boss.attackType);
+  }
+}
 
 bossSearchInput.addEventListener("input", () => {
-  const pokemon = resolvePokemonFromSearchValue(bossSearchInput.value);
-  state.boss.pokemon = pokemon;
-  state.boss.attackType = pokemon ? pokemon.types[0] : null;
-  renderPokemonCard(bossCard, pokemon);
-  populateTypeSelect(bossAttackTypeSelect, pokemon ? pokemon.types : [], state.boss.attackType);
+  selectBoss(resolveBossFromSearchValue(bossSearchInput.value));
+  render();
+});
+
+function updatePortalWhiteField() {
+  portalWhiteField.hidden = state.mode !== "worldBoss" || !isOpenEndedTier(currentPortalTier());
+}
+
+function applyMode(mode) {
+  state.mode = mode;
+  const worldBoss = mode === "worldBoss";
+
+  bossSearchLabel.textContent = worldBoss ? "World boss" : "Pokémon du raid";
+  bossSearchInput.setAttribute("list", worldBoss ? "worldboss-datalist" : "pokemon-datalist");
+  bossSearchInput.placeholder = worldBoss ? "Nom du world boss…" : "Nom du Pokémon…";
+  bossAttackHelp.textContent = worldBoss
+    ? "Imposé pour chaque world boss. C'est lui qui use vos défenses."
+    : "Celui affiché sur l'annonce du raid. C'est lui qui use vos défenses.";
+  raidDifficultyField.hidden = worldBoss;
+  portalField.hidden = !worldBoss;
+  updatePortalWhiteField();
+
+  // Les deux listes ne se recoupent pas : la créature saisie ne vaut plus rien.
+  bossSearchInput.value = "";
+  selectBoss(null);
+  render();
+}
+
+for (const input of modeInputs) {
+  input.addEventListener("change", () => {
+    if (input.checked) applyMode(input.value);
+  });
+}
+
+portalSelect.addEventListener("change", () => {
+  state.boss.portalTierId = portalSelect.value;
+  updatePortalWhiteField();
+  render();
+});
+
+portalWhiteInput.addEventListener("input", () => {
+  const value = Number(portalWhiteInput.value);
+  state.boss.whiteDifficulty = Number.isFinite(value) && value > 0 ? value : 9;
   render();
 });
 
@@ -242,7 +388,7 @@ function buildSimulationInput() {
     return null;
   }
 
-  const finalStats = multiplyStats(boss.stats, state.boss.difficulty);
+  const finalStats = multiplyStats(boss.stats, currentDifficulty());
   const defenders = state.defenders
     .filter((defender) => defender.pokemon)
     .map((defender) => ({
@@ -338,7 +484,7 @@ function renderDetailBreakdown(result, boss, difficulty) {
     return `
       <tr>
         <td>${STAT_LABELS[key]}</td>
-        <td>${formatNumber(base)} × ${formatNumber(difficulty)} <span class="meta-line-inline">(niveau de menace)</span></td>
+        <td>${formatNumber(base)} × ${formatNumber(difficulty)} <span class="meta-line-inline">(${escapeHtml(describeDifficulty())})</span></td>
         <td>${formatNumber(base * difficulty)}</td>
       </tr>
     `;
@@ -401,7 +547,8 @@ function renderDetailBreakdown(result, boss, difficulty) {
 
 function renderVerdictExplanation(result) {
   if (result.success) {
-    return `<p class="verdict-explain">L'équipe dépasse la créature sur les cinq axes décisifs. <strong>Dans cette configuration, le raid est remporté.</strong></p>`;
+    const outcome = state.mode === "worldBoss" ? "le world boss est vaincu" : "le raid est remporté";
+    return `<p class="verdict-explain">L'équipe dépasse la créature sur les cinq axes décisifs. <strong>Dans cette configuration, ${outcome}.</strong></p>`;
   }
 
   const missingLabels = result.missingStats.map((key) => STAT_LABELS[key]);
@@ -452,7 +599,14 @@ function render() {
 
   const result = computeBattle(input.boss, input.defenders);
   const verdictClass = result.success ? "success" : "fail";
-  const verdictLabel = result.success ? "RAID REMPORTÉ" : "RAID PERDU";
+  const verdictLabel =
+    state.mode === "worldBoss"
+      ? result.success
+        ? "WORLD BOSS VAINCU"
+        : "WORLD BOSS NON VAINCU"
+      : result.success
+        ? "RAID REMPORTÉ"
+        : "RAID PERDU";
 
   resultsContent.innerHTML = `
     <div class="results-header">
@@ -465,7 +619,7 @@ function render() {
     ${renderInfinityNote(result)}
     <p class="meta-line">Défenseurs pris en compte : ${result.participantsCount}</p>
     ${renderStatsTable(result, input.boss.finalStats)}
-    ${state.detailVisible ? renderDetailBreakdown(result, state.boss, state.boss.difficulty) : ""}
+    ${state.detailVisible ? renderDetailBreakdown(result, state.boss, currentDifficulty()) : ""}
   `;
 
   document.getElementById("toggle-detail").addEventListener("click", () => {
@@ -483,6 +637,18 @@ async function init() {
     return;
   }
   populateDatalist();
+
+  try {
+    await loadWorldBosses();
+    populateWorldBossDatalist();
+    populatePortalSelect();
+  } catch (error) {
+    // Le mode world boss devient indisponible ; le raid reste utilisable.
+    const worldBossInput = document.querySelector('input[name="sim-mode"][value="worldBoss"]');
+    worldBossInput.disabled = true;
+    worldBossInput.parentElement.title = `Indisponible : ${error.message}`;
+  }
+
   addDefenderRow();
   render();
 }
