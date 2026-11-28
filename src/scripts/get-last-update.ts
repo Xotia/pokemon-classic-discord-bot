@@ -118,6 +118,54 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/** Processus enfants directs de `pid` (vide si aucun). */
+function childPids(pid: string): string[] {
+  return bash(`pgrep -P ${pid} || true`)
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Le bot tourne-t-il dans le screen ? Le screen lance un shell ; `npm start`
+ * en est un enfant. Shell sans enfant = bot arrêté (après un Ctrl+C, un crash
+ * ou une mise à jour précédente qui a échoué).
+ */
+function isBotRunning(): boolean {
+  if (!sessionId) return false;
+  const screenPid = sessionId.slice(0, sessionId.indexOf("."));
+  return childPids(screenPid).some((shellPid) => childPids(shellPid).length > 0);
+}
+
+const STOP_TIMEOUT_MS = 15_000;
+
+/** Ctrl+C dans le screen, puis attente de l'arrêt effectif du bot. */
+async function stopBot(): Promise<void> {
+  screenCtrlC();
+  const deadline = Date.now() + STOP_TIMEOUT_MS;
+  while (Date.now() < deadline) {
+    await sleep(500);
+    if (!isBotRunning()) return;
+  }
+  throw new Error(
+    `le bot tourne encore ${STOP_TIMEOUT_MS / 1_000}s après le Ctrl+C. Vérifiez avec : screen -r ${SCREEN_SESSION}`,
+  );
+}
+
+const LOCKFILE = "package-lock.json";
+/** Copie du lockfile écrite par npm dans node_modules à chaque installation. */
+const INSTALLED_LOCKFILE = "node_modules/.package-lock.json";
+
+/**
+ * Dépendances à (ré)installer : jamais installées, ou package-lock.json plus
+ * récent que la dernière installation (git pull qui l'a modifié, y compris
+ * lors d'une mise à jour précédente interrompue avant l'installation).
+ */
+function dependenciesOutdated(): boolean {
+  if (!fs.existsSync(INSTALLED_LOCKFILE)) return true;
+  return fs.statSync(LOCKFILE).mtimeMs > fs.statSync(INSTALLED_LOCKFILE).mtimeMs;
+}
+
 async function main(): Promise<void> {
   // 0. Pré-vol : variables d'environnement manquantes.
   // AVANT l'arrêt du bot, pour qu'un abandon ici laisse la prod en marche.
@@ -127,19 +175,30 @@ async function main(): Promise<void> {
     return;
   }
 
-  // 1. Message de maintenance
-  console.log("📢 Envoi du message de maintenance...");
-  run("npx ts-node src/scripts/announcements/send-quick-maintenance.ts");
-
-  // 2. Arrêt du bot (Ctrl+C dans le screen réutilisé)
+  // 1-2. Message de maintenance puis arrêt (Ctrl+C dans le screen réutilisé).
+  // Bot déjà arrêté (ex. mise à jour précédente qui a échoué) : ni message, ni arrêt.
   ensureScreenSession();
-  console.log("\n🛑 Arrêt du bot...");
-  screenCtrlC();
-  await sleep(2_000);
+  if (isBotRunning()) {
+    console.log("\n📢 Envoi du message de maintenance...");
+    run("npx ts-node src/scripts/announcements/send-quick-maintenance.ts");
+
+    console.log("\n🛑 Arrêt du bot...");
+    await stopBot();
+  } else {
+    console.log("\n⏸️  Le bot est déjà arrêté : pas de message de maintenance ni d'arrêt.");
+  }
 
   // 3. git pull
   console.log("\n⬇️  Récupération des mises à jour...");
   run("git pull");
+
+  // 3 bis. Dépendances, si package-lock.json a changé depuis la dernière installation
+  if (dependenciesOutdated()) {
+    console.log("\n📦 Nouvelles dépendances : installation...");
+    run("npm ci");
+  } else {
+    console.log("\n📦 Dépendances à jour.");
+  }
 
   // 4. Build + déploiement des commandes
   console.log("\n🔨 Build...");
@@ -150,6 +209,7 @@ async function main(): Promise<void> {
   // 5. Démarrage du bot dans le screen
   // Re-vérification : si la session a été lancée en session-commande par le passé,
   // le Ctrl+C de l'étape 2 l'a tuée — on la recrée plutôt que d'échouer.
+  // (isBotRunning voit alors une session absente comme un bot arrêté.)
   ensureScreenSession();
   console.log("\n🚀 Démarrage du bot...");
   screenRun("npm start");
