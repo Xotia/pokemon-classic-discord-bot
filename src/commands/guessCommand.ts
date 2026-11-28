@@ -23,7 +23,7 @@ const SOLVED_COLOR = 0xc0392b;
 const TOP_SIZE = 10;
 const MAX_LISTED_ATTEMPTS = 25;
 
-export const GUESS_NOT_STARTED_MESSAGE = "🎄 Le Pokémon mystère de Noël arrive le 1er décembre à 7h (heure de Paris) !";
+export const GUESS_NOT_STARTED_MESSAGE = "👀 Surprise... 👀 Rendez-vous le 1er décembre à 7h ! 🎄";
 
 const HABITAT_LABELS: Record<string, string> = {
   cave: "Grotte",
