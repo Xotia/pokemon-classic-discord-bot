@@ -7,6 +7,7 @@ import {
   applyKeystrokes,
   buildNoelSecretContent,
   checkJournalBoldLetters,
+  REAL_SECRET_HELP,
   verifyNoelSecretWord,
 } from "../../src/scripts/noel/lib/noelSecretSetup";
 import { computeClockOffset, installFakeClock } from "../../src/scripts/dev/fakeClock";
@@ -57,13 +58,14 @@ describe("buildNoelSecretContent", () => {
     expect(JSON.stringify(ok.content).toUpperCase()).not.toContain("CLOWN");
   });
 
-  it("retire de l'aide la mention du mot factice et la commande de hash en ligne", () => {
+  it("remplace l'aide de l'exemple par celle du vrai fichier", () => {
     const result = buildNoelSecretContent(EXAMPLE, "bec", { sourceIsExample: true });
 
     expect(result.problems).toEqual([]);
     const aide = result.content?._aide as string[];
-    expect(aide.length).toBeGreaterThan(0);
-    expect(aide.some((l) => /BIDON|node -e/.test(l))).toBe(false);
+    expect(aide).toEqual(REAL_SECRET_HELP);
+    expect(aide.some((l) => /BIDON|node -e|EXEMPLE|FACTICE|loreQuotidien/i.test(l))).toBe(false);
+    expect(Object.keys(result.content ?? {})[0]).toBe("_aide");
   });
 
   it("prévient quand l'ordre vient encore de l'exemple", () => {

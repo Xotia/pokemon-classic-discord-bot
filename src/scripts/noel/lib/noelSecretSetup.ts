@@ -24,11 +24,15 @@ export interface SecretSetupResult {
   warnings: string[];
 }
 
-// Lignes d'aide de l'exemple qui n'ont plus de sens dans le vrai fichier :
-// la mention du mot factice, le lore quotidien (supprimé, remplacé par le
-// journal) et la commande qui ferait passer le vrai mot par
-// l'historique du shell.
-const OBSOLETE_HELP = [/BIDON/, /node -e/, /loreQuotidien/];
+// Aide écrite dans le vrai fichier, à la place de celle de l'exemple (mot
+// factice, « EXEMPLE FACTICE », lore quotidien supprimé, commande de hash qui
+// ferait passer le vrai mot par l'historique du shell).
+export const REAL_SECRET_HELP = [
+  "VRAI FICHIER, NON versionné (dépôt public) : ne jamais le commit ni le partager.",
+  "motMystereSha256 = SHA-256 du mot normalisé (majuscules, sans accents ni espaces), écrit par `npm run noel:secret`. Ne pas le modifier à la main.",
+  "ordreLettres = les 25 lettres B à Z, chacune une fois ; la 1re sort le 1er décembre, la 25e le 25. A est donnée d'office. Lettres du mot au plus tard en 18e position.",
+  "Après toute modification : `npm run noel:secret verifier`, puis redémarrer le bot.",
+];
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return value != null && typeof value === "object" && !Array.isArray(value);
@@ -60,13 +64,12 @@ export function buildNoelSecretContent(
   }
 
   const problems = wordProblems(word, source.ordreLettres, lastDay);
-  const content: Record<string, unknown> = { ...source, motMystereSha256: hashMysteryWord(word) };
-  delete content.loreQuotidien; // clé obsolète (lore quotidien supprimé)
-  if (Array.isArray(content._aide)) {
-    content._aide = content._aide.filter(
-      (line) => typeof line !== "string" || !OBSOLETE_HELP.some((re) => re.test(line)),
-    );
-  }
+  const { _aide: _sourceHelp, loreQuotidien: _obsoleteLore, ...rest } = source; // lore quotidien supprimé
+  const content: Record<string, unknown> = {
+    _aide: [...REAL_SECRET_HELP],
+    ...rest,
+    motMystereSha256: hashMysteryWord(word),
+  };
 
   const validation = validateNoelSecret(content);
   problems.push(...validation.problems);
