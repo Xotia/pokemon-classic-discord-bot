@@ -1,4 +1,4 @@
-import { Client, EmbedBuilder, MessageFlags } from "discord.js";
+import { Client, EmbedBuilder } from "discord.js";
 import { getGuildConfig } from "../../config/guilds";
 import { updatePlayer } from "../../utils/jsonPlayers";
 import { getLoggerForGuild } from "../../utils/logger";
@@ -77,15 +77,8 @@ export function buildJournalDiscoveryEmbed(discovery: JournalDiscovery): EmbedBu
     .setTitle("📜 Une page du journal a été trouvée !")
     .setDescription(
       `**${discovery.find.name}** a trouvé la page ${discovery.page.page} du vieux journal ` +
-        `(${discovery.page.page}/${discovery.totalPages}).\n\nTout le serveur peut la lire avec \`/journal\`.`,
+        `(${discovery.page.page}/${discovery.totalPages}).\n\nPour lire les pages du vieux journal : \`/journal\``,
     );
-}
-
-export function buildJournalDiscoveryFollowUp(discovery: JournalDiscovery): string {
-  return (
-    `📜 En fouillant les lieux, tu trouves une page déchirée : la page ${discovery.page.page} du vieux journal ! ` +
-    `+${discovery.reward.toLocaleString("fr-FR")} données de recherche. Lis-la avec \`/journal\`.`
-  );
 }
 
 /** Salon de lore du serveur, repli sur le salon principal (comme les scripts d'annonce). */
@@ -115,12 +108,6 @@ export async function handleJournalAfterCapture(
     return undefined;
   }
   if (!discovery) return undefined;
-
-  try {
-    await interaction.followUp({ content: buildJournalDiscoveryFollowUp(discovery), flags: MessageFlags.Ephemeral });
-  } catch (error) {
-    logger.error({ err: error, event: "noel_journal_followup_failed" }, "❌ Message de page trouvée");
-  }
 
   const channelId = getLoreChannelId(guildId);
   try {

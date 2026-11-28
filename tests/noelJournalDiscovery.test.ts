@@ -138,11 +138,11 @@ describe("tryFindJournalPage", () => {
 });
 
 describe("annonce de la découverte", () => {
-  it("annonce dans le salon de lore, sans texte ni zone, et prévient le découvreur", async () => {
+  it("annonce dans le salon de lore, sans texte ni zone, sans message au découvreur", async () => {
     const interaction = fakeInteraction();
     const found = await handleJournalAfterCapture(interaction, guildId, "zone-a", { now: NOW, random: WIN, journal });
     expect(found?.page.page).toBe(1);
-    expect(interaction.followUp).toHaveBeenCalledOnce();
+    expect(interaction.followUp).not.toHaveBeenCalled();
     expect(sendRaidAnnouncement).toHaveBeenCalledOnce();
     const [, channelId, embed] = sendRaidAnnouncement.mock.calls[0];
     expect(channelId).toBe("lore-channel");
@@ -151,6 +151,8 @@ describe("annonce de la découverte", () => {
     expect(description).toContain("page 1");
     expect(description).not.toContain("zone-a");
     expect(description).not.toContain("gardien");
+    expect(description).toContain("Pour lire les pages du vieux journal : `/journal`");
+    expect(description).not.toContain("Tout le serveur");
   });
 
   it("sans salon de lore : repli sur le salon principal", async () => {
