@@ -23,6 +23,8 @@ const SOLVED_COLOR = 0xc0392b;
 const TOP_SIZE = 10;
 const MAX_LISTED_ATTEMPTS = 25;
 
+export const GUESS_NOT_STARTED_MESSAGE = "🎄 Le Pokémon mystère de Noël arrive le 1er décembre à 7h (heure de Paris) !";
+
 const HABITAT_LABELS: Record<string, string> = {
   cave: "Grotte",
   forest: "Forêt",
@@ -142,7 +144,7 @@ export function buildOutcomeReply(
   switch (outcome.kind) {
     case "not-started":
       return {
-        content: "🎄 Le Pokémon mystère de Noël arrive le 1er décembre à 7h (heure de Paris) !",
+        content: GUESS_NOT_STARTED_MESSAGE,
         flags: MessageFlags.Ephemeral,
       } as const;
     case "already-solved":
@@ -193,6 +195,12 @@ export function buildOutcomeReply(
 }
 
 async function showStatus(interaction: ChatInputCommandInteraction, guildId: string, now: Date) {
+  // Avant l'ouverture, même réponse que pour un essai : rien du jeu ne se montre.
+  if (getGuessPhase(now) === "before") {
+    await interaction.reply({ content: GUESS_NOT_STARTED_MESSAGE, flags: MessageFlags.Ephemeral });
+    return;
+  }
+
   const state = await loadGuessState(guildId);
   const today = guessDayKey(now);
   const festive = getGuessPhase(now) !== "after";
