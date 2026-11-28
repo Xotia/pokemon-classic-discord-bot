@@ -20,12 +20,18 @@ export function buildCapturedPokemonEmbed({
   leveledUp = false,
   newLevel,
   isAlreadyInPokedex,
+  isFirstCaptureThisSeason,
   zone,
   dailyBoost = false,
   pumpkinFound = false,
 }: BuildCapturedPokemonEmbedParams) {
   const spriteUrl = getEventSprite(pokemon, isShiny) ?? getPokemonSpriteUrl(isShiny, pokemon);
   const isInPokedex = isAlreadyInPokedex ?? isPokemonInPokedex(guildId, player, pokemon.id, playerId);
+
+  // Etat avant capture : le joueur doit deja avoir une entree, sans capture cette saison.
+  const entry = player?.captureList?.[pokemon.id];
+  const firstThisSeason =
+    isFirstCaptureThisSeason ?? (isInPokedex && !!entry && entry.capturedInCurrentSeason !== true);
 
   const color = defineRarityColor(pokemon.rarity, isShiny);
   const title = buildTitleForRandomCaptureEmbed(isShiny, pokemon, color);
@@ -35,6 +41,7 @@ export function buildCapturedPokemonEmbed({
     pokemon,
     isShiny,
     isNewPokemon: !isInPokedex,
+    isFirstCaptureThisSeason: firstThisSeason,
     trainerName,
     zone,
   });

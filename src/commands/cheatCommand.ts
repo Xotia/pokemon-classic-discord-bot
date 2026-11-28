@@ -61,6 +61,12 @@ export async function cheatCommand(interaction: any) {
     playerId,
   );
 
+  const entryBeforeCapture = player.captureList?.[pokemon.id];
+  const isFirstCaptureThisSeasonBeforeCapture =
+    isInPokedexBeforeCapture &&
+    !!entryBeforeCapture &&
+    entryBeforeCapture.capturedInCurrentSeason !== true;
+
   registerCapturedPokemon(player, pokemon.id, isShiny);
 
   await addAllStats(guildId, pokemon, isShiny, player);
@@ -79,6 +85,7 @@ export async function cheatCommand(interaction: any) {
     isShiny,
     trainerName: player.name,
     isAlreadyInPokedex: isInPokedexBeforeCapture,
+    isFirstCaptureThisSeason: isFirstCaptureThisSeasonBeforeCapture,
   });
 
   getLoggerForGuild(guildId).info(
