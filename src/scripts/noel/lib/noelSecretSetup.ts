@@ -25,9 +25,10 @@ export interface SecretSetupResult {
 }
 
 // Lignes d'aide de l'exemple qui n'ont plus de sens dans le vrai fichier :
-// la mention du mot factice, et la commande qui ferait passer le vrai mot par
+// la mention du mot factice, le lore quotidien (supprimé, remplacé par le
+// journal) et la commande qui ferait passer le vrai mot par
 // l'historique du shell.
-const OBSOLETE_HELP = [/BIDON/, /node -e/];
+const OBSOLETE_HELP = [/BIDON/, /node -e/, /loreQuotidien/];
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return value != null && typeof value === "object" && !Array.isArray(value);
@@ -46,7 +47,7 @@ function wordProblems(word: string, order: unknown, lastDay: number): string[] {
 /**
  * Construit le contenu de `data/noel-secret.json` à partir de `source` (le
  * vrai fichier s'il existe déjà, sinon l'exemple) : seul le hash est
- * remplacé, l'ordre des lettres et le lore sont repris tels quels.
+ * remplacé, l'ordre des lettres est repris tel quel.
  */
 export function buildNoelSecretContent(
   source: unknown,
@@ -60,6 +61,7 @@ export function buildNoelSecretContent(
 
   const problems = wordProblems(word, source.ordreLettres, lastDay);
   const content: Record<string, unknown> = { ...source, motMystereSha256: hashMysteryWord(word) };
+  delete content.loreQuotidien; // clé obsolète (lore quotidien supprimé)
   if (Array.isArray(content._aide)) {
     content._aide = content._aide.filter(
       (line) => typeof line !== "string" || !OBSOLETE_HELP.some((re) => re.test(line)),
@@ -73,12 +75,8 @@ export function buildNoelSecretContent(
   const warnings: string[] = [];
   if (options.sourceIsExample) {
     warnings.push(
-      "ordreLettres et loreQuotidien viennent du fichier d'exemple (valeurs factices) : remplace-les dans data/noel-secret.json, puis relance `npm run noel:secret verifier`.",
+      "ordreLettres vient du fichier d'exemple (valeurs factices) : remplace-le dans data/noel-secret.json, puis relance `npm run noel:secret verifier`.",
     );
-  }
-  const loreCount = validation.secret?.loreMessages.length ?? 0;
-  if (loreCount < 25) {
-    warnings.push(`loreQuotidien : ${loreCount} message(s) seulement pour les 25 jours de l'évènement.`);
   }
   return { content, problems: [], warnings };
 }
@@ -97,7 +95,7 @@ export function verifyNoelSecretWord(
   if (!validation.secret) return { matches: false, problems: validation.problems };
   const matches = isMysteryWord(word, validation.secret);
   const problems = matches ? [] : ["le mot saisi ne correspond pas au hash du fichier"];
-  // Vrai fichier : il ne doit plus être le gabarit de l'exemple (hash, ordre, lore).
+  // Vrai fichier : il ne doit plus être le gabarit de l'exemple (hash, ordre).
   if (placeholderCheck) {
     problems.push(...findPlaceholderSecretProblems(validation.secret, placeholderCheck.exampleHash));
   }

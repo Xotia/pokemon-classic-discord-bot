@@ -6,8 +6,6 @@ import {
   NoelDataError,
   NoelLoadOptions,
   defaultAllowFallback,
-  isValidIsoDate,
-  parisMidnightToUtc,
   readJsonFile,
   resolveNoelFile,
 } from "./noelDataFiles";
@@ -20,24 +18,11 @@ import { UNOWN_GIFTED_LETTER, UNOWN_ORDERED_LETTERS } from "./unownLetters";
 // Constantes définies dans unownLetters.ts (module sans I/O), réexportées ici.
 export { UNOWN_GIFTED_LETTER, UNOWN_ORDERED_LETTERS };
 
-export interface NoelLoreMessage {
-  /** Jour du message, `AAAA-MM-JJ`, heure de Paris. */
-  date: string;
-  /** Minuit (Paris) de ce jour, en UTC. */
-  startsAt: Date;
-  /** Texte Discord, avec exactement une lettre en gras (`**X**`). */
-  text: string;
-  /** La lettre mise en gras dans `text`. */
-  boldLetter: string;
-}
-
 export interface NoelSecret {
   /** SHA-256 hexadécimal (minuscules) du mot normalisé (voir `normalizeMysteryWord`). */
   mysteryWordSha256: string;
   /** Ordre de sortie des 25 lettres B à Z : index 0 = 1er décembre. */
   letterOrder: string[];
-  /** Messages de lore quotidiens, triés par date. */
-  loreMessages: NoelLoreMessage[];
   /** Vrai si le contenu vient du fichier d'exemple (valeurs factices). */
   isExample: boolean;
   /** Fichier effectivement lu. */
@@ -86,8 +71,6 @@ export function checkWordAgainstOrder(word: string, letterOrder: string[], lastD
   return problems;
 }
 
-const BOLD_LETTER = /\*\*(\p{L})\*\*/gu;
-
 export function validateNoelSecret(data: unknown): { problems: string[]; secret?: Omit<NoelSecret, "isExample" | "sourceFile"> } {
   const problems: string[] = [];
   if (!data || typeof data !== "object" || Array.isArray(data)) {
@@ -123,54 +106,10 @@ export function validateNoelSecret(data: unknown): { problems: string[]; secret?
     }
   }
 
-  const lore = raw.loreQuotidien;
-  const loreMessages: NoelLoreMessage[] = [];
-  if (!Array.isArray(lore)) {
-    problems.push("loreQuotidien doit être un tableau de { date, texte }");
-  } else {
-    const dates = new Set<string>();
-    lore.forEach((entry, index) => {
-      const where = `loreQuotidien[${index}]`;
-      if (!entry || typeof entry !== "object") {
-        problems.push(`${where} doit être un objet { date, texte }`);
-        return;
-      }
-      const { date, texte } = entry as Record<string, unknown>;
-      let ok = true;
-      if (!isValidIsoDate(date)) {
-        problems.push(`${where}.date = ${JSON.stringify(date)} : attendu AAAA-MM-JJ`);
-        ok = false;
-      } else if (dates.has(date)) {
-        problems.push(`${where}.date : ${date} figure déjà`);
-        ok = false;
-      } else {
-        dates.add(date);
-      }
-      if (typeof texte !== "string" || texte.trim().length === 0) {
-        problems.push(`${where}.texte doit être un texte non vide`);
-        return;
-      }
-      const bold = [...texte.matchAll(BOLD_LETTER)];
-      if (bold.length !== 1) {
-        problems.push(`${where}.texte : attendu exactement une lettre en gras (**X**), trouvé ${bold.length}`);
-        ok = false;
-      }
-      if (ok) {
-        loreMessages.push({
-          date: date as string,
-          startsAt: parisMidnightToUtc(date as string),
-          text: texte,
-          boldLetter: bold[0][1],
-        });
-      }
-    });
-  }
-
   if (problems.length > 0) return { problems };
-  loreMessages.sort((a, b) => a.date.localeCompare(b.date));
   return {
     problems,
-    secret: { mysteryWordSha256: hash as string, letterOrder: order as string[], loreMessages },
+    secret: { mysteryWordSha256: hash as string, letterOrder: order as string[] },
   };
 }
 
@@ -186,11 +125,11 @@ export function readExampleMysteryHash(exampleFile: string = NOEL_SECRET_EXAMPLE
 
 /**
  * Un vrai secret ne doit pas être le gabarit : hash du mot factice de
- * l'exemple, ordre des lettres alphabétique, ou lore incomplet (pas 25
- * messages). Renvoie les problèmes (vide si le secret est exploitable).
+ * l'exemple ou ordre des lettres alphabétique. Renvoie les problèmes (vide si
+ * le secret est exploitable).
  */
 export function findPlaceholderSecretProblems(
-  secret: Pick<NoelSecret, "mysteryWordSha256" | "letterOrder" | "loreMessages">,
+  secret: Pick<NoelSecret, "mysteryWordSha256" | "letterOrder">,
   exampleHash?: string,
 ): string[] {
   const problems: string[] = [];
@@ -199,11 +138,6 @@ export function findPlaceholderSecretProblems(
   }
   if (secret.letterOrder.join("") === UNOWN_ORDERED_LETTERS.join("")) {
     problems.push("ordreLettres est l'ordre alphabétique de l'exemple : mélange les 25 lettres (B à Z)");
-  }
-  if (secret.loreMessages.length !== UNOWN_ORDERED_LETTERS.length) {
-    problems.push(
-      `loreQuotidien contient ${secret.loreMessages.length} message(s) au lieu de ${UNOWN_ORDERED_LETTERS.length}`,
-    );
   }
   return problems;
 }
@@ -235,30 +169,34 @@ export function loadNoelSecret(options: NoelLoadOptions = {}): NoelSecret {
   return { ...secret, isExample, sourceFile: resolved.path };
 }
 
-/** Version en cache de `loadNoelSecret` (premier appel = chargement). */
+/** Délai minimal entre deux tentatives de relecture du vrai fichier quand le cache est l'exemple. */
+const EXAMPLE_RETRY_MS = 60_000;
+let lastExampleRetryAt = 0;
+
+/**
+ * Version en cache de `loadNoelSecret` (premier appel = chargement). Si le
+ * cache vient de l'exemple (fichier secret absent ou encore au gabarit au
+ * démarrage), le vrai fichier est retenté au plus une fois par minute : un
+ * fichier posé après le démarrage est pris en compte sans redémarrer. Fichier
+ * encore invalide : le cache est conservé.
+ */
 export function getNoelSecret(options: NoelLoadOptions = {}): NoelSecret {
-  cachedSecret ??= loadNoelSecret(options);
-  return cachedSecret;
-}
-
-/** Relit le fichier ; en cas d'erreur, l'ancien contenu reste en cache. */
-export function reloadNoelSecret(options: NoelLoadOptions = {}): NoelSecret {
-  cachedSecret = loadNoelSecret(options);
-  return cachedSecret;
-}
-
-/** Message de lore du jour (heure de Paris) de `now`, s'il existe. */
-export function getLoreMessageFor(secret: NoelSecret, now: Date = new Date()): NoelLoreMessage | undefined {
-  let current: NoelLoreMessage | undefined;
-  for (const message of secret.loreMessages) {
-    if (message.startsAt.getTime() <= now.getTime()) current = message;
+  if (!cachedSecret) {
+    cachedSecret = loadNoelSecret(options);
+    lastExampleRetryAt = Date.now();
+  } else if (cachedSecret.isExample && Date.now() - lastExampleRetryAt >= EXAMPLE_RETRY_MS) {
+    lastExampleRetryAt = Date.now();
+    try {
+      const fresh = loadNoelSecret(options);
+      if (!fresh.isExample) cachedSecret = fresh;
+    } catch {
+      // Fichier encore absent ou invalide : on garde l'exemple en cache.
+    }
   }
-  if (!current) return undefined;
-  const nextDay = new Date(current.startsAt.getTime() + 36 * 3600 * 1000);
-  const dayEnd = parisMidnightToUtc(nextDay.toISOString().slice(0, 10));
-  return now.getTime() < dayEnd.getTime() ? current : undefined;
+  return cachedSecret;
 }
 
 export function resetNoelSecretCacheForTests(): void {
   cachedSecret = undefined;
+  lastExampleRetryAt = 0;
 }

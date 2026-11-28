@@ -30,7 +30,6 @@ vi.mock("../src/features/christmasEvent/noelSecret", async (importActual) => {
     getNoelSecret: vi.fn(() => ({
       mysteryWordSha256: actual.hashMysteryWord("ZEBU"),
       letterOrder: [],
-      loreMessages: [],
       isExample: false,
       sourceFile: "test",
     })),
@@ -247,7 +246,6 @@ describe("getAlignZarbiSecret", () => {
     vi.mocked(getNoelSecret).mockReturnValueOnce({
       mysteryWordSha256: "x",
       letterOrder: [],
-      loreMessages: [],
       isExample: true,
       sourceFile: "example",
     });

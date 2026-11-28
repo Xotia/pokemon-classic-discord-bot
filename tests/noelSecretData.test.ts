@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import {
   NOEL_JOURNAL_EXAMPLE_FILE,
   NOEL_SECRET_EXAMPLE_FILE,
@@ -10,11 +10,12 @@ import {
 } from "../src/features/christmasEvent/noelDataFiles";
 import {
   checkWordAgainstOrder,
-  getLoreMessageFor,
+  getNoelSecret,
   hashMysteryWord,
   isMysteryWord,
   loadNoelSecret,
   normalizeMysteryWord,
+  resetNoelSecretCacheForTests,
   validateNoelSecret,
 } from "../src/features/christmasEvent/noelSecret";
 import {
@@ -33,10 +34,6 @@ const LETTERS = "BCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const validSecret = () => ({
   motMystereSha256: hashMysteryWord("bidon"),
   ordreLettres: [...LETTERS],
-  loreQuotidien: [
-    { date: "2026-12-02", texte: "Deux **C**." },
-    { date: "2026-12-01", texte: "Un **B**." },
-  ],
 });
 
 describe("hash du mot mystère", () => {
@@ -65,11 +62,17 @@ describe("hash du mot mystère", () => {
 });
 
 describe("validation de noel-secret.json", () => {
-  it("accepte un fichier valide et trie le lore par date", () => {
+  it("accepte un fichier valide", () => {
     const { problems, secret } = validateNoelSecret(validSecret());
     expect(problems).toEqual([]);
-    expect(secret?.loreMessages.map((m) => m.boldLetter)).toEqual(["B", "C"]);
-    expect(secret?.loreMessages[0].startsAt.toISOString()).toBe("2026-11-30T23:00:00.000Z");
+    expect(secret?.letterOrder).toEqual(LETTERS);
+  });
+
+  it("ignore la clé obsolète loreQuotidien (anciens fichiers)", () => {
+    const legacy = { ...validSecret(), loreQuotidien: [] };
+    const { problems, secret } = validateNoelSecret(legacy);
+    expect(problems).toEqual([]);
+    expect(secret).not.toHaveProperty("loreMessages");
   });
 
   it("rejette un hash mal formé", () => {
@@ -88,25 +91,6 @@ describe("validation de noel-secret.json", () => {
     expect(validateNoelSecret(short).problems.join()).toMatch(/24 entrées/);
   });
 
-  it("exige exactement une lettre en gras et des dates valides et uniques", () => {
-    const noBold = { ...validSecret(), loreQuotidien: [{ date: "2026-12-01", texte: "Rien." }] };
-    expect(validateNoelSecret(noBold).problems.join()).toMatch(/trouvé 0/);
-    const twoBold = { ...validSecret(), loreQuotidien: [{ date: "2026-12-01", texte: "**B** et **C**" }] };
-    expect(validateNoelSecret(twoBold).problems.join()).toMatch(/trouvé 2/);
-    const word = { ...validSecret(), loreQuotidien: [{ date: "2026-12-01", texte: "un **mot** en gras" }] };
-    expect(validateNoelSecret(word).problems.join()).toMatch(/trouvé 0/);
-    const badDate = { ...validSecret(), loreQuotidien: [{ date: "2026-02-30", texte: "**B**" }] };
-    expect(validateNoelSecret(badDate).problems.join()).toMatch(/AAAA-MM-JJ/);
-    const dup = {
-      ...validSecret(),
-      loreQuotidien: [
-        { date: "2026-12-01", texte: "**B**" },
-        { date: "2026-12-01", texte: "**C**" },
-      ],
-    };
-    expect(validateNoelSecret(dup).problems.join()).toMatch(/figure déjà/);
-  });
-
   it("contrôle D17 : lettres répétées ou sorties après le 18", () => {
     expect(checkWordAgainstOrder("BIDON", LETTERS)).toEqual([]);
     expect(checkWordAgainstOrder("ABC", LETTERS)).toEqual([]);
@@ -114,24 +98,12 @@ describe("validation de noel-secret.json", () => {
     expect(checkWordAgainstOrder("Z", LETTERS).join()).toMatch(/25 décembre/);
   });
 
-  it("donne le message de lore du jour, heure de Paris", () => {
-    const secret = loadNoelSecret({ file: missing });
-    expect(getLoreMessageFor(secret, new Date("2026-11-30T22:59:59Z"))).toBeUndefined();
-    expect(getLoreMessageFor(secret, new Date("2026-11-30T23:00:00Z"))?.boldLetter).toBe("B");
-    expect(getLoreMessageFor(secret, new Date("2026-12-01T22:59:59Z"))?.boldLetter).toBe("B");
-    expect(getLoreMessageFor(secret, new Date("2026-12-01T23:00:00Z"))?.boldLetter).toBe("C");
-    expect(getLoreMessageFor(secret, new Date("2026-12-02T23:00:00Z"))).toBeUndefined();
-  });
 });
 
-// Un secret "réel" : mot factice autre que BIDON, ordre mélangé, 25 messages de lore.
+// Un secret "réel" : mot factice autre que BIDON, ordre mélangé.
 const realSecret = () => ({
   motMystereSha256: hashMysteryWord("zebu"),
   ordreLettres: [...LETTERS].reverse(),
-  loreQuotidien: Array.from({ length: 25 }, (_, i) => ({
-    date: `2026-12-${String(i + 1).padStart(2, "0")}`,
-    texte: `Message ${i + 1}, lettre **Q**.`,
-  })),
 });
 
 describe("chargement des fichiers secrets", () => {
@@ -151,6 +123,13 @@ describe("chargement des fichiers secrets", () => {
       return file;
     };
 
+    it("accepte un vrai fichier contenant encore loreQuotidien: [] (ancien format)", () => {
+      const file = writeReal("legacy.json", { ...realSecret(), loreQuotidien: [] });
+      const secret = loadNoelSecret({ file, ...strict });
+      expect(secret.isExample).toBe(false);
+      expect(secret.letterOrder).toEqual(realSecret().ordreLettres);
+    });
+
     it("accepte un secret complet sans repli", () => {
       const file = writeReal("ok.json", realSecret());
       expect(loadNoelSecret({ file, ...strict }).isExample).toBe(false);
@@ -164,12 +143,6 @@ describe("chargement des fichiers secrets", () => {
     it("refuse l'ordre alphabétique", () => {
       const file = writeReal("order.json", { ...realSecret(), ordreLettres: [...LETTERS] });
       expect(() => loadNoelSecret({ file, ...strict })).toThrow(/ordre alphabétique/);
-    });
-
-    it("refuse un lore de moins de 25 messages", () => {
-      const file = writeReal("lore.json", { ...realSecret(), loreQuotidien: realSecret().loreQuotidien.slice(0, 24) });
-      expect(() => loadNoelSecret({ file, ...strict })).toThrow(/24 message\(s\) au lieu de 25/);
-      expect(() => loadNoelSecret({ file, ...strict })).toThrow(NoelDataError);
     });
 
     it("avec le repli permis (dev, tests), le gabarit est servi comme exemple", () => {
@@ -285,5 +258,31 @@ describe("journal du chercheur", () => {
     expect(() => reloadNoelJournal({ file })).toThrow(NoelDataError);
     expect(getNoelJournal({ file }).pages[0].text).toBe("v2");
     resetNoelJournalCacheForTests();
+  });
+});
+
+describe("getNoelSecret : cache de l'exemple", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    resetNoelSecretCacheForTests();
+  });
+
+  it("reprend le vrai fichier posé après le démarrage, au plus une fois par minute", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-29T10:00:00Z"));
+    resetNoelSecretCacheForTests();
+    const file = path.join(tmp, "late.json");
+    const options = { file, eventActive: false } as const;
+
+    expect(getNoelSecret(options).isExample).toBe(true);
+
+    writeFileSync(file, JSON.stringify({ motMystereSha256: hashMysteryWord("zebu"), ordreLettres: [...LETTERS].reverse() }));
+    vi.setSystemTime(new Date("2026-11-29T10:00:30Z"));
+    expect(getNoelSecret(options).isExample).toBe(true); // throttle
+
+    vi.setSystemTime(new Date("2026-11-29T10:01:01Z"));
+    const real = getNoelSecret(options);
+    expect(real.isExample).toBe(false);
+    expect(real.sourceFile).toBe(file);
   });
 });

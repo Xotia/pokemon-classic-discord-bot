@@ -26,7 +26,7 @@ import {
 //
 // Le mot est lu au clavier sans écho, jamais affiché, jamais écrit : seul son
 // hash SHA-256 l'est. Si data/noel-secret.json existe déjà, son ordre des
-// lettres et son lore sont conservés ; sinon ils sont copiés de l'exemple.
+// lettres est conservé ; sinon il est copié de l'exemple.
 
 function readLine(prompt: string, hidden: boolean): Promise<string> {
   const stdin = process.stdin;
@@ -130,7 +130,7 @@ function verifyJournalBoldLetters(word: string): number {
 async function create(): Promise<number> {
   const sourceIsExample = !existsSync(NOEL_SECRET_FILE);
   const sourceFile = sourceIsExample ? NOEL_SECRET_EXAMPLE_FILE : NOEL_SECRET_FILE;
-  console.log(`Source : ${path.basename(sourceFile)} (ordre des lettres et lore repris tels quels).`);
+  console.log(`Source : ${path.basename(sourceFile)} (ordre des lettres repris tel quel).`);
 
   const word = await readLine("Mot mystère (saisie masquée) : ", true);
   const confirmation = await readLine("Encore une fois, pour confirmer : ", true);
@@ -154,11 +154,11 @@ async function create(): Promise<number> {
   }
 
   writeFileSync(NOEL_SECRET_FILE, `${JSON.stringify(result.content, null, 2)}\n`, "utf-8");
-  // Le lore et l'ordre viennent peut-être encore de l'exemple (avertissement plus bas) :
+  // L'ordre vient peut-être encore de l'exemple (avertissement plus bas) :
   // on ne fait ici que relire le fichier, sans le refuser comme gabarit.
   const reloaded = loadNoelSecret({ file: NOEL_SECRET_FILE, allowExampleFallback: true });
   console.log(
-    `✔ ${NOEL_SECRET_FILE} écrit et validé : ${reloaded.letterOrder.length} lettres, ${reloaded.loreMessages.length} message(s) de lore.`,
+    `✔ ${NOEL_SECRET_FILE} écrit et validé : ${reloaded.letterOrder.length} lettres.`,
   );
   printList("⚠️  À faire :", result.warnings);
   checkIgnoredByGit(NOEL_SECRET_FILE);

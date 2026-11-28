@@ -52,10 +52,9 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Données dans `data/pokemon-guess.json` (versionné), générées par `npm run generate-guess-data` depuis PokéAPI : le bot n'appelle pas PokéAPI en production.
 - État par serveur : `data/guilds/<id>/noel_guess.json`.
 
-### Journal du chercheur et lore quotidien
+### Journal du chercheur
 - `/journal [page]` : pages retrouvées par le serveur. Textes dans `data/noel-journal.json`, relu à chaque appel (un fichier invalide garde l'ancien contenu). État par serveur : `data/guilds/<id>/noel_journal.json`.
 - Patchnote de l'évènement (`PATCHNOTE-NOEL.md`, à la racine, hors entrées de `PATCHNOTE.md`) publié par le bot le 1er décembre à 00h00 (Paris) dans le salon `devChannelId` (repli sur `mainChannelId`), comme `npm run send-patchnote`, découpé sous la limite Discord. Une fois par serveur, reprise à la partie manquante après un échec (`src/features/christmasEvent/noelPatchnoteScheduler.ts`, état : `data/guilds/<id>/noel_patchnote.json`). Avec `CHRISTMAS_EVENT_DEBUG=1`, publié dès le démarrage.
-- Message de lore quotidien publié dans le salon `loreChannelId` (repli sur `mainChannelId`), textes dans `data/noel-secret.json`. État : `data/guilds/<id>/noel_lore.json`.
 
 ### Clôture du 26 décembre
 - Le 26 décembre à 8h (Paris), un scheduler fige le classement de `/guess`, annonce le podium et remet en une écriture les récompenses automatiques : titre « Maître du Guess 2026 » au 1er, 5 000 données de recherche à chaque participant. Les captures du podium (1er : non chromatique, légendaire ou moins ; 2e : chromatique, mythique ou moins ; 3e : non chromatique, mythique ou moins) sont remises à la main par l'admin avec `/capture-cible-admin` ; l'annonce le dit. Idempotent (`data/guilds/<id>/noel_closure.json` et marqueur dans le profil), annonce retentée si elle échoue.

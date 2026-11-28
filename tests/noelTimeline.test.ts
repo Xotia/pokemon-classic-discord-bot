@@ -40,7 +40,6 @@ import { Player } from "../src/types/Player";
 import { isChristmasEventActive } from "../src/features/christmasEvent/christmasEventConfig";
 import { getGlobalEventXpMultiplier } from "../src/features/events/eventZones";
 import { runNoelPatchnoteTick } from "../src/features/christmasEvent/noelPatchnoteScheduler";
-import { runNoelLoreTick } from "../src/features/christmasEvent/noelLoreScheduler";
 import { NoelSecret, hashMysteryWord, validateNoelSecret } from "../src/features/christmasEvent/noelSecret";
 import {
   UNOWN_ORDERED_LETTERS,
@@ -65,10 +64,6 @@ const paris = (iso: string) => new Date(`${iso}+01:00`);
 const base = validateNoelSecret({
   motMystereSha256: hashMysteryWord("ZEBU"),
   ordreLettres: UNOWN_ORDERED_LETTERS,
-  loreQuotidien: [
-    { date: "2026-12-01", texte: "Premier jour, la lettre **B**." },
-    { date: "2026-12-02", texte: "Deuxième jour, la lettre **C**." },
-  ],
 }).secret!;
 const secret: NoelSecret = { ...base, isExample: false, sourceFile: "test" };
 
@@ -124,11 +119,10 @@ describe("calendrier de Noël, heure par heure", () => {
     expect(getGuessPhase(now)).toBe("before");
 
     await runNoelPatchnoteTick(READY, guild, now);
-    await runNoelLoreTick(READY, guild, now, () => secret);
     expect(sent).toEqual([]);
   });
 
-  it("1er déc 00h00 : patchnote de Noël et lore publiés, 1re lettre, bonus ×2, /guess encore fermé", async () => {
+  it("1er déc 00h00 : patchnote de Noël publié, 1re lettre, bonus ×2, /guess encore fermé", async () => {
     const now = paris("2026-12-01T00:00:05");
     expect(isChristmasEventActive(now)).toBe(true);
     expect(getGlobalEventXpMultiplier(now)).toBe(2);
@@ -136,15 +130,12 @@ describe("calendrier de Noël, heure par heure", () => {
     expect(getGuessPhase(now)).toBe("before");
 
     await runNoelPatchnoteTick(READY, guild, now);
-    await runNoelLoreTick(READY, guild, now, () => secret);
-    expect(sent.map((m) => m.channelId)).toEqual(["dev", "lore"]);
+    expect(sent.map((m) => m.channelId)).toEqual(["dev"]);
     expect(sent[0].title).toBe("🎄 Évènement de Noël — Les nuits de décembre");
-    expect(sent[1].description).toBe("Premier jour, la lettre **B**.");
 
     // Une minute plus tard : rien n'est republié.
     await runNoelPatchnoteTick(READY, guild, paris("2026-12-01T00:01:00"));
-    await runNoelLoreTick(READY, guild, paris("2026-12-01T00:01:00"), () => secret);
-    expect(sent).toHaveLength(2);
+    expect(sent).toHaveLength(1);
   });
 
   it("1er déc 6h58 → 7h00 : /guess refusé, puis ouvert", () => {

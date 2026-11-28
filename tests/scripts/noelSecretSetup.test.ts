@@ -23,22 +23,23 @@ function orderStartingWith(word: string): string[] {
   return [...first, ...rest];
 }
 
-const lore = Array.from({ length: 25 }, (_, i) => ({
-  date: `2026-12-${String(i + 1).padStart(2, "0")}`,
-  texte: `Message factice ${i + 1}, lettre **Q**.`,
-}));
-
 describe("buildNoelSecretContent", () => {
-  it("remplace seulement le hash et garde l'ordre et le lore de la source", () => {
-    const source = { motMystereSha256: "0".repeat(64), ordreLettres: orderStartingWith("ZEBU"), loreQuotidien: lore };
+  it("remplace seulement le hash et garde l'ordre de la source", () => {
+    const source = { motMystereSha256: "0".repeat(64), ordreLettres: orderStartingWith("ZEBU") };
     const result = buildNoelSecretContent(source, "zébu", { sourceIsExample: false });
 
     expect(result.problems).toEqual([]);
     expect(result.warnings).toEqual([]);
     expect(result.content?.motMystereSha256).toBe(hashMysteryWord("ZEBU"));
     expect(result.content?.ordreLettres).toEqual(source.ordreLettres);
-    expect(result.content?.loreQuotidien).toEqual(lore);
     expect(validateNoelSecret(result.content).problems).toEqual([]);
+  });
+
+  it("retire la clé obsolète loreQuotidien d'un ancien fichier", () => {
+    const legacy = { motMystereSha256: "0".repeat(64), ordreLettres: orderStartingWith("ZEBU"), loreQuotidien: [] };
+    const result = buildNoelSecretContent(legacy, "zebu", { sourceIsExample: false });
+    expect(result.problems).toEqual([]);
+    expect(result.content).not.toHaveProperty("loreQuotidien");
   });
 
   it("n'écrit jamais le mot en clair dans le contenu", () => {
@@ -65,11 +66,10 @@ describe("buildNoelSecretContent", () => {
     expect(aide.some((l) => /BIDON|node -e/.test(l))).toBe(false);
   });
 
-  it("prévient quand l'ordre et le lore viennent encore de l'exemple", () => {
+  it("prévient quand l'ordre vient encore de l'exemple", () => {
     const result = buildNoelSecretContent(EXAMPLE, "bec", { sourceIsExample: true });
 
     expect(result.warnings.some((w) => w.includes("fichier d'exemple"))).toBe(true);
-    expect(result.warnings.some((w) => w.includes("2 message(s)"))).toBe(true);
   });
 
   it("refuse une lettre sortie après le 18 décembre", () => {
@@ -133,7 +133,7 @@ describe("verifyNoelSecretWord", () => {
 
   describe("contrôle du gabarit (vrai fichier)", () => {
     const exampleHash = EXAMPLE.motMystereSha256 as string;
-    const real = { motMystereSha256: hashMysteryWord("ZEBU"), ordreLettres: orderStartingWith("ZEBU"), loreQuotidien: lore };
+    const real = { motMystereSha256: hashMysteryWord("ZEBU"), ordreLettres: orderStartingWith("ZEBU") };
     const check = (data: unknown, word: string) => verifyNoelSecretWord(data, word, undefined, { exampleHash });
 
     it("accepte un secret complet", () => {
@@ -150,13 +150,9 @@ describe("verifyNoelSecretWord", () => {
       expect(result.problems.some((p) => p.includes("ordre alphabétique"))).toBe(true);
     });
 
-    it("refuse un lore de moins de 25 messages", () => {
-      const result = check({ ...real, loreQuotidien: lore.slice(0, 3) }, "zebu");
-      expect(result.problems).toContain("loreQuotidien contient 3 message(s) au lieu de 25");
-    });
-
     it("sans option, le contrôle n'est pas appliqué (compatibilité)", () => {
-      expect(verifyNoelSecretWord({ ...real, loreQuotidien: lore.slice(0, 3) }, "zebu").problems).toEqual([]);
+      const placeholder = { motMystereSha256: exampleHash, ordreLettres: orderStartingWith("BIDON") };
+      expect(verifyNoelSecretWord(placeholder, "bidon").problems).toEqual([]);
     });
   });
 });
