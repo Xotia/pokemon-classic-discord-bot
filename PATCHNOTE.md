@@ -29,6 +29,7 @@ Le simulateur de raid propose maintenant un mode **World boss**. Choisissez le G
 
 ## Corrections et coulisses
 
+- Vous recapturez un Pokémon pour la première fois de la saison ? L'annonce de capture le signale désormais avec un **🎯**, le même qui apparaît dans votre Pokédex.
 - `/pokedex` affiche désormais les titres gagnés pendant les évènements.
 
 ---
