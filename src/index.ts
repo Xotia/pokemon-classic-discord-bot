@@ -24,6 +24,7 @@ import { alignZarbiCommand } from "./commands/alignZarbiCommand";
 import { journalCommand } from "./commands/journalCommand";
 import { noelForceClotureCommand } from "./commands/noelForceClotureCommand";
 
+import { loadPokemonIcons } from "./features/emoji/pokemonIconRegistry";
 import { startRaidScheduler } from './features/raid/raidScheduler';
 import { startMeteoriteEventScheduler } from './features/meteoriteEvent/meteoriteEventScheduler';
 import { startHalloweenEventScheduler } from './features/halloweenEvent/halloweenEventScheduler';
@@ -88,6 +89,9 @@ process.on("uncaughtException", (error) => {
 // Event ready
 client.once(Events.ClientReady, (c: typeof client) => {
   logger.info(`Bot connecté ! Connecté en tant que ${c.user?.tag}`);
+
+  // Icônes de Pokémon (emojis d'application) : un échec n'empêche pas le démarrage.
+  void loadPokemonIcons(c);
 
   for (const guild of loadGuildRegistry()) {
     ensureGuildDataFiles(guild.guildId);

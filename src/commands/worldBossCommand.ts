@@ -2,24 +2,10 @@ import { ChatInputCommandInteraction } from "discord.js";
 import { getPokemonByName } from "../methods/pokemon/getPokemonByName";
 import { prepareWorldBossDefender } from "../features/worldBoss/prepareWorldBossDefender";
 import { registerWorldBossDefender } from "../features/worldBoss/registerWorldBossDefender";
-import { buildEmbed } from "../methods/embed/buildEmbed";
+import { buildWorldBossTeamEmbed } from "../features/worldBoss/buildWorldBossTeamEmbed";
+import { formatPokemonInline } from "../features/squad/formatSquadLine";
+import { resolveDisplayName } from "../features/squad/resolveDisplayName";
 import { createProfileIfNeeded } from "../methods/player/createProfileIfNeeded";
-import { getTypeLabel } from "../config/typeLabels";
-
-/**
- * Pseudo à figer dans l'équipe mondiale. Il est lu ici, à l'inscription, parce
- * qu'un membre d'un autre serveur ne sera plus résoluble au moment d'afficher
- * l'équipe ou le résultat.
- */
-function resolveDisplayName(interaction: ChatInputCommandInteraction): string {
-  const member = interaction.member;
-
-  if (member && "displayName" in member && typeof member.displayName === "string") {
-    return member.displayName;
-  }
-
-  return interaction.user.globalName ?? interaction.user.username;
-}
 
 export async function worldBossCommand(interaction: ChatInputCommandInteraction) {
   try {
@@ -58,17 +44,17 @@ export async function worldBossCommand(interaction: ChatInputCommandInteraction)
 
     const state = await registerWorldBossDefender(prepared);
 
-    const confirmationEmbed = buildEmbed(
-      "Inscription au world boss confirmée",
-      "",
-      0x9b59b6,
-      [
-        `Tu franchis le portail avec **${pokemon.name}** (type d'attaque : **${getTypeLabel(prepared.attackType)}**) pour affronter **${state.boss?.name}**.`,
-        "",
-        `Équipe mondiale : **${state.defenders.length}** défenseur(s), tous serveurs confondus.`,
-      ].join("\n"),
-      `Joueur : ${prepared.displayName} — ${prepared.guildName}`,
-    );
+    // Récapitulatif de l'équipe mondiale (identique à /world-boss-squad), précédé
+    // de la phrase de confirmation. Les pseudos sont ceux figés à l'inscription.
+    const joined = formatPokemonInline({
+      pokemonId: prepared.pokemonId,
+      pokemonName: pokemon.name,
+      attackType: prepared.attackType,
+    });
+    const confirmationEmbed = buildWorldBossTeamEmbed(state, {
+      title: "Inscription au world boss confirmée",
+      intro: `**${prepared.displayName}** franchit le portail avec ${joined} pour affronter **${state.boss?.name}**.`,
+    });
 
     await interaction.editReply({ content: "", embeds: [confirmationEmbed] });
   } catch (error) {

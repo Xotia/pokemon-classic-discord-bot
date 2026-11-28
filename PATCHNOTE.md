@@ -27,6 +27,15 @@ Le simulateur de raid propose maintenant un mode **World boss**. Choisissez le G
 
 ---
 
+## Vos équipes ont enfin des visages
+
+Les équipes de raid et de world boss affichent maintenant une **petite icône pour chaque Pokémon**, et un emoji pour son **type d'attaque**.
+
+- `/raid-squad` et `/world-boss-squad` montrent le boss qui attaque, puis chaque défenseur avec son dresseur.
+- En vous inscrivant avec `/raid` ou `/world-boss`, vous voyez directement l'équipe au complet.
+
+---
+
 ## Corrections et coulisses
 
 - Vous recapturez un Pokémon pour la première fois de la saison ? L'annonce de capture le signale désormais avec un **🎯**, le même qui apparaît dans votre Pokédex.

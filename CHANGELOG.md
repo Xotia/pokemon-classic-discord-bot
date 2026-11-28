@@ -23,6 +23,14 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Quand un Pokémon déjà présent au Pokédex depuis une saison précédente est capturé pour la première fois de la saison, l'annonce ajoute « 🎯 Première capture de X cette saison pour Y ! » après la ligne 🆕 (`buildDescriptionForRandomCaptureEmbed`). Un Pokémon jamais capturé garde seulement la ligne 🆕.
 - Le cas est calculé sur l'état d'avant capture (`capturedInCurrentSeason` encore à `false`), pour `/capture`, `/capture-cible` et `/cheat` ; `/cheat` le calcule avant d'enregistrer la capture, puis le passe à `buildCapturedPokemonEmbed` (`isFirstCaptureThisSeason`).
 
+### Icônes de Pokémon dans les équipes de raid et de world boss
+- Les récapitulatifs d'équipe affichent une icône par Pokémon et un emoji par type d'attaque : une ligne `⚔️ Attaquant` pour le boss, puis une ligne par défenseur dans l'ordre d'inscription, joueur en gras (`src/features/squad/formatSquadLine.ts`). Le raid passe d'un champ par joueur à une ligne par Pokémon ; le world boss garde son regroupement par serveur et sa gestion du plafond de 25 champs.
+- `/raid` et `/world-boss` confirment l'inscription avec le même récapitulatif que `/raid-squad` et `/world-boss-squad` (`buildRaidTeamEmbed`, `buildWorldBossTeamEmbed`, nouvelles options d'intro et de titre). La confirmation world boss prend la couleur du palier du portail.
+- Icônes : emojis d'application du bot nommés `pk_<numéro de Pokédex>`, chargés au démarrage (`src/features/emoji/pokemonIconRegistry.ts`). Un emoji absent (forme custom, envoi pas fait) donne une ligne sans icône. Le boss du world boss n'a pas d'icône : son identifiant ne porte pas de numéro de Pokédex.
+- Types : emojis Unicode (`src/config/typeEmojis.ts`).
+- Script `npm run upload:pokemon-icons` (`:dry` pour vérifier sans envoyer, `:replace` pour remplacer) : icônes de boîte Gen 8 de PokéSprite par nom anglais, repli sur les icônes Gen 7 de PokeAPI par numéro, rognées et agrandies au plus proche voisin avant envoi (`src/scripts/cropPokemonIcon.ts`, dépendance de dev `pngjs`).
+- `joinLinesWithinLimit` déplacé dans `src/methods/embed/` et `resolveDisplayName` dans `src/features/squad/`, pour être partagés entre raid et world boss.
+
 ### Préparation de l'évènement de Noël (actif du 1er au 25 décembre 2026, heure de Paris)
 - Code livré dans la 3.11.0 mais inactif avant le 1er décembre. Le patchnote des joueurs n'en dit rien : les nouveautés sont dans `PATCHNOTE-NOEL.md`, publié automatiquement par le bot le 1er décembre à 00h00 (voir plus bas).
 - `src/features/christmasEvent/christmasEventConfig.ts` : dates de l'évènement en UTC (`2026-11-30T23:00:00Z` → `2026-12-25T22:59:59Z`). `CHRISTMAS_EVENT_DEBUG=1` force l'activation en dev ; en plus, une « journée » de Zarbi y dure 10 s (une lettre de plus et une capture de Zarbi toutes les 10 s depuis le démarrage du bot), une page du journal tombe à chaque capture dans sa zone, et les cooldowns de `/align-zarbi` (1 h) et de `/guess` (20 min) passent à 10 s. Les messages de cooldown affichent les secondes sous une minute.
@@ -63,6 +71,7 @@ Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `/help` mentionne `/journal`.
 - Difficulté des raids affichée `×N` au lieu de `N/5` dans les embeds d'annonce, d'équipe et de résultat (`formatRaidDifficulty`).
 - Numéro de version : 3.10.0 → 3.11.0.
+- **Après déploiement** : `npm run upload:pokemon-icons` une fois (idempotent), puis redémarrer le bot pour charger les icônes.
 - **Commandes à redéployer** (`npm run deploy`) : `/guess`, `/journal`, `/align-zarbi` et `/noel-force-cloture`.
 
 ---
