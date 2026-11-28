@@ -345,7 +345,6 @@ export async function generateRaidState(
   const adaptive = computeAdaptiveDifficulty(
     await loadRaidDifficultyState(guildId),
     await countActivePlayers(guildId),
-    zoneType,
   );
   const difficulty = adaptive.difficulty;
   getLoggerForGuild(guildId).info(
@@ -358,7 +357,6 @@ export async function generateRaidState(
       powerPerPlayer: adaptive.powerPerPlayer,
       pressure: adaptive.pressure,
       randomFactor: adaptive.randomFactor,
-      zoneFactor: adaptive.zoneFactor,
     },
     "[RAID] Difficulté adaptative calculée",
   );

@@ -1,7 +1,7 @@
 /**
  * Réglages de la difficulté adaptative des raids normaux.
  *
- * D = clamp(MIN, MAX, N_attendu × P × T × alea × zoneFactor), arrondi à l'entier le plus proche.
+ * D = clamp(MIN, MAX, N_attendu × P × T × alea), arrondi à l'entier le plus proche.
  * Tout ce qui se règle à la main est ici ; la logique est dans
  * features/raid/adaptiveDifficulty.ts.
  */
@@ -45,9 +45,6 @@ export const RAID_DIFFICULTY_SETTINGS = {
   /** alea : tirage uniforme dans [min, max]. */
   randomFactorMin: 0.85,
   randomFactorMax: 1.15,
-
-  /** Facteur appliqué à un raid « nouvelle zone ». */
-  newZoneFactor: 0.85,
 
   /** Nombre d'entrées conservées dans l'historique du serveur. */
   historySize: 20,

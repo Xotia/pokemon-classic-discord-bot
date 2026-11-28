@@ -90,9 +90,8 @@ describe("replayRaidHistory", () => {
     expect(state.history.map((h) => h.raidId)).toEqual(["a", "b"]);
 
     const base = 1.25 * 1.2375 * 0.88;
-    expect(nextRange.available.min).toBe(Math.round(base * 0.85));
-    expect(nextRange.available.max).toBe(Math.round(base * 1.15));
-    expect(nextRange.next.max).toBeLessThanOrEqual(nextRange.available.max);
+    expect(nextRange.min).toBe(Math.round(base * 0.85));
+    expect(nextRange.max).toBe(Math.round(base * 1.15));
   });
 
   it("la pression rejouée ne descend pas sous la valeur par défaut (défaites de l'ancien tirage)", () => {

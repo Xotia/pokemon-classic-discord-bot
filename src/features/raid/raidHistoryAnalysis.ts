@@ -217,7 +217,7 @@ export function summarizeRaids(raids: AnalyzedRaid[]): RaidHistorySummary {
 
 export type RaidReplayResult = {
   state: RaidDifficultyState;
-  nextRange: { available: { min: number; max: number }; next: { min: number; max: number } };
+  nextRange: { min: number; max: number };
 };
 
 /**
@@ -243,9 +243,6 @@ export function replayRaidHistory(raids: AnalyzedRaid[], activePlayers: number):
 
   return {
     state,
-    nextRange: {
-      available: computeDifficultyRange(state, activePlayers, "available"),
-      next: computeDifficultyRange(state, activePlayers, "next"),
-    },
+    nextRange: computeDifficultyRange(state, activePlayers),
   };
 }

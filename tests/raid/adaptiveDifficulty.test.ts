@@ -25,30 +25,29 @@ function obs(overrides: Partial<RaidObservation> = {}): RaidObservation {
 describe("computeAdaptiveDifficulty", () => {
   it("applique N x P x T x alea, arrondi à l'entier le plus proche", () => {
     // 3 x 0,9 x 0,85 = 2,295 -> 2
-    expect(computeAdaptiveDifficulty(state(), 10, "available", MIDDLE).difficulty).toBe(2);
+    expect(computeAdaptiveDifficulty(state(), 10, MIDDLE).difficulty).toBe(2);
   });
 
   it("alea : bornes basse et haute", () => {
-    expect(computeAdaptiveDifficulty(state(), 10, "available", () => 0).difficulty).toBe(2); // 1,95075
-    expect(computeAdaptiveDifficulty(state(), 10, "available", () => 1).difficulty).toBe(3); // 2,63925
+    expect(computeAdaptiveDifficulty(state(), 10, () => 0).difficulty).toBe(2); // 1,95075
+    expect(computeAdaptiveDifficulty(state(), 10, () => 1).difficulty).toBe(3); // 2,63925
   });
 
   it("plafonne N par les joueurs actifs, avec un plancher à 1", () => {
     const s = state({ expectedRegistrants: 6, powerPerPlayer: 2, pressure: 1 });
-    expect(computeAdaptiveDifficulty(s, 2, "available", MIDDLE).difficulty).toBe(4);
-    expect(computeAdaptiveDifficulty(s, 0, "available", MIDDLE).difficulty).toBe(2);
-    expect(computeAdaptiveDifficulty(s, 0, "available", MIDDLE).expectedRegistrants).toBe(1);
+    expect(computeAdaptiveDifficulty(s, 2, MIDDLE).difficulty).toBe(4);
+    expect(computeAdaptiveDifficulty(s, 0, MIDDLE).difficulty).toBe(2);
+    expect(computeAdaptiveDifficulty(s, 0, MIDDLE).expectedRegistrants).toBe(1);
   });
 
-  it("applique 0,85 à un raid nouvelle zone", () => {
+  it("une nouvelle zone ne change pas la difficulté", () => {
     const s = state({ expectedRegistrants: 4, powerPerPlayer: 2, pressure: 1 });
-    expect(computeAdaptiveDifficulty(s, 10, "available", MIDDLE).difficulty).toBe(8);
-    expect(computeAdaptiveDifficulty(s, 10, "next", MIDDLE).difficulty).toBe(7); // 6,8
+    expect(computeAdaptiveDifficulty(s, 10, MIDDLE).difficulty).toBe(8);
   });
 
   it("borne la difficulté entre 1 et 8", () => {
-    expect(computeAdaptiveDifficulty(state({ powerPerPlayer: 0.05 }), 10, "available", MIDDLE).difficulty).toBe(1);
-    expect(computeAdaptiveDifficulty(state({ expectedRegistrants: 50, powerPerPlayer: 5 }), 100, "available", MIDDLE).difficulty).toBe(8);
+    expect(computeAdaptiveDifficulty(state({ powerPerPlayer: 0.05 }), 10, MIDDLE).difficulty).toBe(1);
+    expect(computeAdaptiveDifficulty(state({ expectedRegistrants: 50, powerPerPlayer: 5 }), 100, MIDDLE).difficulty).toBe(8);
   });
 
   it("un petit serveur qui se met à gagner voit la difficulté remonter (plancher ×1)", () => {
@@ -56,7 +55,7 @@ describe("computeAdaptiveDifficulty", () => {
     let s = state({ expectedRegistrants: 0.16, powerPerPlayer: 0.96, pressure: 0.6 });
     const difficulties: number[] = [];
     for (let i = 0; i < 20; i++) {
-      const d = computeAdaptiveDifficulty(s, 10, "available", MIDDLE).difficulty;
+      const d = computeAdaptiveDifficulty(s, 10, MIDDLE).difficulty;
       difficulties.push(d);
       const power = 2.15; // deux joueurs, force exprimée en « boss ×1 »
       s = updateDifficultyState(s, {
@@ -75,7 +74,7 @@ describe("computeAdaptiveDifficulty", () => {
 
   it("computeDifficultyRange : alea au plus bas et au plus haut", () => {
     const s = state({ expectedRegistrants: 4, powerPerPlayer: 1, pressure: 1 });
-    expect(computeDifficultyRange(s, 10, "available")).toEqual({ min: 3, max: 5 }); // 3,4 et 4,6 arrondis
+    expect(computeDifficultyRange(s, 10)).toEqual({ min: 3, max: 5 }); // 3,4 et 4,6 arrondis
   });
 });
 

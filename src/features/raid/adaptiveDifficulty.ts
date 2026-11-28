@@ -97,13 +97,11 @@ export function effectiveExpectedRegistrants(state: RaidDifficultyState, activeP
   return Math.max(S.minExpectedRegistrants, Math.min(state.expectedRegistrants, activePlayers));
 }
 
-function baseDifficulty(state: RaidDifficultyState, activePlayers: number, zoneType: ZoneType) {
+function baseDifficulty(state: RaidDifficultyState, activePlayers: number) {
   const expectedRegistrants = effectiveExpectedRegistrants(state, activePlayers);
-  const zoneFactor = zoneType === "next" ? S.newZoneFactor : 1;
   return {
     expectedRegistrants,
-    zoneFactor,
-    base: expectedRegistrants * state.powerPerPlayer * state.pressure * zoneFactor,
+    base: expectedRegistrants * state.powerPerPlayer * state.pressure,
   };
 }
 
@@ -113,17 +111,15 @@ export type AdaptiveDifficultyResult = {
   powerPerPlayer: number;
   pressure: number;
   randomFactor: number;
-  zoneFactor: number;
 };
 
 /** Difficulté d'un raid normal. `random` est injectable pour les tests. */
 export function computeAdaptiveDifficulty(
   state: RaidDifficultyState,
   activePlayers: number,
-  zoneType: ZoneType,
   random: () => number = Math.random,
 ): AdaptiveDifficultyResult {
-  const { expectedRegistrants, zoneFactor, base } = baseDifficulty(state, activePlayers, zoneType);
+  const { expectedRegistrants, base } = baseDifficulty(state, activePlayers);
   const randomFactor = S.randomFactorMin + random() * (S.randomFactorMax - S.randomFactorMin);
 
   return {
@@ -132,7 +128,6 @@ export function computeAdaptiveDifficulty(
     powerPerPlayer: state.powerPerPlayer,
     pressure: state.pressure,
     randomFactor,
-    zoneFactor,
   };
 }
 
@@ -140,9 +135,8 @@ export function computeAdaptiveDifficulty(
 export function computeDifficultyRange(
   state: RaidDifficultyState,
   activePlayers: number,
-  zoneType: ZoneType,
 ): { min: number; max: number } {
-  const { base } = baseDifficulty(state, activePlayers, zoneType);
+  const { base } = baseDifficulty(state, activePlayers);
   return {
     min: finalizeDifficulty(base * S.randomFactorMin),
     max: finalizeDifficulty(base * S.randomFactorMax),

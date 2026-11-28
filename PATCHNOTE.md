@@ -4,12 +4,7 @@
 
 ## Des raids à la mesure de votre serveur
 
-La difficulté des raids ne se tire plus au hasard : elle s'adapte désormais à **chaque serveur**.
-
-- Elle tient compte du nombre de dresseurs qui participent d'habitude, et de la force de vos équipes lors des derniers raids.
-- Vous gagnez souvent ? Les boss deviennent plus coriaces. Vous perdez ? Ils se calment un peu.
-- Les raids dans une **nouvelle zone** restent un peu plus abordables.
-- La difficulté s'affiche maintenant sous la forme **×1** à **×8**.
+La difficulté des raids a été revue. Elle tient désormais compte du **nombre de dresseurs actifs** et de l'**historique des victoires et des défaites** en raid.
 
 Les raids d'évènement gardent leur difficulté fixe.
 

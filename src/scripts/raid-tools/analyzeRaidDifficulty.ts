@@ -83,8 +83,7 @@ async function analyzeGuild(guildId: string, logFile: string, apply: boolean): P
     `État recommandé : N=${state.expectedRegistrants.toFixed(2)} P=${state.powerPerPlayer.toFixed(3)} T=${state.pressure.toFixed(2)}`,
   );
   console.log(
-    `Prochaine difficulté : zone connue ${nextRange.available.min}-${nextRange.available.max}, ` +
-      `nouvelle zone ${nextRange.next.min}-${nextRange.next.max}`,
+    `Prochaine difficulté : ${nextRange.min}-${nextRange.max}`,
   );
 
   const file = raidDifficultyDb(guildId);
