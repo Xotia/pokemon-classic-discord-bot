@@ -124,16 +124,16 @@ export function parisDayKey(now: Date): string {
 }
 
 /** Heure de Paris à laquelle un nouveau mystère est tiré chaque matin. */
-export const GUESS_DAY_START_HOUR = 7;
+export const GUESS_DAY_START_HOUR = 10;
 
-/** Ouverture de /guess : 1er décembre à 7h, heure de Paris (UTC+1 en décembre). */
-export const GUESS_START = new Date("2026-12-01T06:00:00Z");
+/** Ouverture de /guess : 1er décembre à 10h, heure de Paris (UTC+1 en décembre). */
+export const GUESS_START = new Date("2026-12-01T09:00:00Z");
 
 const parisHourFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" });
 
 /**
- * Jour de jeu de /guess (`AAAA-MM-JJ`) : il commence à 7h, heure de Paris.
- * Entre minuit et 7h, on est encore dans le jour de jeu de la veille.
+ * Jour de jeu de /guess (`AAAA-MM-JJ`) : il commence à 10h, heure de Paris.
+ * Entre minuit et 10h, on est encore dans le jour de jeu de la veille.
  */
 export function guessDayKey(now: Date): string {
   const calendarDay = parisDayKey(now);
@@ -196,7 +196,7 @@ export function ensureDailyTarget(
 export type GuessPhase = "before" | "during" | "after";
 
 /**
- * `before` jusqu'au 1er décembre 7h (sauf en répétition), `during` jusqu'à la
+ * `before` jusqu'au 1er décembre 10h (sauf en répétition), `during` jusqu'à la
  * fin de l'évènement (25 décembre 23h59:59), `after` ensuite.
  */
 export function getGuessPhase(now: Date): GuessPhase {

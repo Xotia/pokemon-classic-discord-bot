@@ -138,30 +138,30 @@ describe("calendrier de Noël, heure par heure", () => {
     expect(sent).toHaveLength(1);
   });
 
-  it("1er déc 6h58 → 7h00 : /guess refusé, puis ouvert", () => {
-    expect(play("u1", mon(2), paris("2026-12-01T06:58:00")).kind).toBe("not-started");
-    const outcome = play("u1", mon(2), paris("2026-12-01T07:00:00"));
+  it("1er déc 9h58 → 10h00 : /guess refusé, puis ouvert", () => {
+    expect(play("u1", mon(2), paris("2026-12-01T09:58:00")).kind).toBe("not-started");
+    const outcome = play("u1", mon(2), paris("2026-12-01T10:00:00"));
     expect(outcome.kind).toBe("wrong");
     expect(guess.current).toMatchObject({ day: "2026-12-01", targetId: 1 });
   });
 
-  it("2 déc 6h58 : même mystère que la veille ; 7h00 : nouveau mystère, la veille annoncée", () => {
-    play("u2", mon(3), paris("2026-12-02T06:58:00"));
+  it("2 déc 9h58 : même mystère que la veille ; 10h00 : nouveau mystère, la veille annoncée", () => {
+    play("u2", mon(3), paris("2026-12-02T09:58:00"));
     expect(guess.current).toMatchObject({ day: "2026-12-01", targetId: 1 });
 
-    const outcome = play("u1", mon(3), paris("2026-12-02T07:00:00"));
+    const outcome = play("u1", mon(3), paris("2026-12-02T10:00:00"));
     expect(guess.current!.day).toBe("2026-12-02");
     expect(guess.current!.targetId).not.toBe(1);
     expect(outcome.kind === "wrong" && outcome.previous?.targetId).toBe(1);
 
     // u2 trouve le mystère du 2 : 1 pièce, et le podium de la clôture aura quelqu'un.
-    const found = play("u2", lookup(guess.current!.targetId)!, paris("2026-12-02T08:00:00"));
+    const found = play("u2", lookup(guess.current!.targetId)!, paris("2026-12-02T11:00:00"));
     expect(found.kind === "correct" && found.pointAwarded).toBe(true);
     expect(guess.leaderboard.u2.points).toBe(1);
   });
 
   it("25 déc 23h58 : une pièce compte ; 26 déc 00h00 : plus de pièce, ni 🎄, bonus ×2 coupé", () => {
-    play("u1", mon(1), paris("2026-12-25T07:30:00")); // tirage du 25
+    play("u1", mon(1), paris("2026-12-25T10:30:00")); // tirage du 25
     const target = lookup(guess.current!.targetId)!;
     const other = POOL.find((p) => p.id !== target.id)!;
 

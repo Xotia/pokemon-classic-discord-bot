@@ -23,7 +23,7 @@ const SOLVED_COLOR = 0xc0392b;
 const TOP_SIZE = 10;
 const MAX_LISTED_ATTEMPTS = 25;
 
-export const GUESS_NOT_STARTED_MESSAGE = "👀 Surprise... 👀 Rendez-vous le 1er décembre à 7h ! 🎄";
+export const GUESS_NOT_STARTED_MESSAGE = "👀 Surprise... 👀 Rendez-vous le 1er décembre à 10h ! 🎄";
 
 const HABITAT_LABELS: Record<string, string> = {
   cave: "Grotte",
@@ -151,7 +151,7 @@ export function buildOutcomeReply(
       return {
         content:
           `${festive ? "🎄 " : ""}Le mystère du jour a déjà été trouvé par **${outcome.day.solvedBy!.name}** : ` +
-          `c'était **${outcome.target.name}**. Nouveau tirage à 7h (heure de Paris).`,
+          `c'était **${outcome.target.name}**. Nouveau tirage à 10h (heure de Paris).`,
         flags: MessageFlags.Ephemeral,
       } as const;
     case "cooldown":
@@ -179,7 +179,7 @@ export function buildOutcomeReply(
         ...(outcome.pointAwarded
           ? [`${CHOCOLATE_COIN_EMOJI} +1 pièce en chocolat ! Total : **${formatChocolateCoins(outcome.newScore)}**.`]
           : []),
-        "Le jeu est fini pour aujourd'hui : nouveau mystère à 7h (heure de Paris).",
+        "Le jeu est fini pour aujourd'hui : nouveau mystère à 10h (heure de Paris).",
       ];
       const reveal = previousReveal(outcome.previous);
       if (reveal) lines.unshift(reveal, "");
@@ -213,7 +213,7 @@ async function showStatus(interaction: ChatInputCommandInteraction, guildId: str
     if (reveal) lines.push(reveal, "");
     lines.push("Aucun essai aujourd'hui. Lance `/guess pokemon:<nom>` !");
   } else if (day.solvedBy) {
-    lines.push(`Trouvé par **${day.solvedBy.name}** : c'était **${nameOf(day.targetId)}**. Nouveau mystère à 7h.`);
+    lines.push(`Trouvé par **${day.solvedBy.name}** : c'était **${nameOf(day.targetId)}**. Nouveau mystère à 10h.`);
   } else {
     const tried = [...new Set(day.attempts.map((a) => nameOf(a.pokemonId)))];
     const shown = tried.slice(-MAX_LISTED_ATTEMPTS);
