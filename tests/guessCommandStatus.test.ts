@@ -88,7 +88,7 @@ describe("/guess pokemon:<nom> : manches", () => {
     expect(replyOf(gwall).flags).toBe(MessageFlags.Ephemeral);
     expect(replyOf(gwall).content).toBe("Proposition enregistrée : **Pikachu**. Fin de manche : 16h10");
     const publicMessage = (gwall.followUp.mock.calls[0] as unknown as [any])[0];
-    expect(publicMessage.content).toBe("❄️ Gwall a fait sa proposition ! Fin de la manche 1 : 16h10");
+    expect(publicMessage.content).toBe("❄️ Gwall a fait sa proposition pour le Pokémon mystère du jour (/guess) ! Fin de la manche 1 : 16h10");
     expect(publicMessage.flags).toBeUndefined();
     expect(publicMessage.content).not.toContain("Pikachu");
   });

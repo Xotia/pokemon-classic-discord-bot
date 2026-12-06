@@ -25,12 +25,15 @@ function chunk<T>(items: T[], size: number): T[][] {
  * Révélation d'une manche : un en-tête « Manche N », puis un embed par joueur
  * (ordre de première proposition), puis, si la manche est gagnante, un embed de
  * victoire qui liste tous les gagnants. Découpée en messages de 10 embeds.
+ * `nextMysteryOpen` : la manche a passé la bascule de 10h (D24), le mystère
+ * suivant est donc déjà tiré.
  */
 export function buildRoundRevealMessages(
   guildId: string,
   day: GuessDay,
   round: GuessRound,
   phase: GuessPhase,
+  nextMysteryOpen = false,
 ): ChannelAnnouncementMessage[] {
   const festive = phase !== "after";
   const target = getGuessPokemon(day.targetId);
@@ -44,7 +47,7 @@ export function buildRoundRevealMessages(
       const correct = p.pokemonId === day.targetId;
       const embed = new EmbedBuilder().setFooter({ text: `Manche ${round.number}` });
       if (correct) {
-        embed.setColor(SOLVED_COLOR).setTitle(`🎉 ${p.name} propose ${nameOf(p.pokemonId)}… c'est ça !`);
+        embed.setColor(SOLVED_COLOR).setTitle(`🎉 ${p.name} propose ${nameOf(p.pokemonId)}… Bonne réponse ! ✨`);
       } else {
         embed.setColor(COLOR).setTitle(`❄️ ${p.name} propose ${nameOf(p.pokemonId)}… raté !`);
         if (guess && target) embed.addFields(buildComparisonFields(guess, compareGuess(guess, target)));
@@ -58,7 +61,9 @@ export function buildRoundRevealMessages(
     const lines = [
       `C'était **${nameOf(day.targetId)}**, trouvé par ${formatNames(day.winners.map((w) => w.name))}.`,
       ...(paid ? [`${CHOCOLATE_COIN_EMOJI} +1 pièce en chocolat pour chacun.`] : []),
-      "Le mystère est résolu : nouveau mystère à 10h (heure de Paris).",
+      nextMysteryOpen
+        ? "Un nouveau Pokémon mystère est déjà en jeu : lance `/guess pokemon:<nom>` pour ouvrir une manche !"
+        : "Le mystère est résolu : nouveau mystère à 10h (heure de Paris).",
     ];
     const win = new EmbedBuilder()
       .setColor(SOLVED_COLOR)
@@ -82,7 +87,7 @@ export function buildUnsolvedMessage(day: GuessDay, phase: GuessPhase): ChannelA
   const festive = phase !== "after";
   const embed = new EmbedBuilder()
     .setColor(COLOR)
-    .setTitle(`${festive ? "🎄 " : ""}Personne n'a trouvé le mystère`)
+    .setTitle(`${festive ? "🎄 " : ""}Personne n'a trouvé le Pokémon mystère du jour ! (/guess)`)
     .setDescription(
       `C'était **${nameOf(day.targetId)}**.\n\nUn nouveau Pokémon mystère est en jeu : lance \`/guess pokemon:<nom>\` pour ouvrir une manche !`,
     );

@@ -528,7 +528,7 @@ describe("après l'évènement : ni Noël ni points dans les messages", () => {
   it("annonce publique : sans le Pokémon, avec l'heure de fin ; aucune pour une modification", () => {
     let r = play(createEmptyGuessState(), { userId: "u1", name: "TheQueenJuno", guess: OTHER, now: at(10, 9, 10) });
     const text1 = buildParticipationAnnouncement("TheQueenJuno", r.outcome)!;
-    expect(text1).toBe("❄️ TheQueenJuno a fait sa proposition ! Fin de la manche 1 : 15h10");
+    expect(text1).toBe("❄️ TheQueenJuno a fait sa proposition pour le Pokémon mystère du jour (/guess) ! Fin de la manche 1 : 15h10");
     expect(text1).not.toContain("Mon2");
     r = play(r.state, { userId: "u1", guess: THIRD, now: at(10, 9, 20) });
     expect(buildParticipationAnnouncement("TheQueenJuno", r.outcome)).toBeNull();

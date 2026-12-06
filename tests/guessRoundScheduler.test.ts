@@ -138,9 +138,10 @@ describe("runGuessRoundTick", () => {
     await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(10, 14, 0));
     const embeds = sendChannelMessages.mock.calls[0][2][0].embeds.map((e: any) => e.data);
     expect(embeds).toHaveLength(4);
-    expect(embeds[0].title).toContain("u1 propose Mewtwo… c'est ça !");
+    expect(embeds[0].title).toContain("u1 propose Mewtwo… Bonne réponse ! ✨");
     expect(embeds[3].description).toContain("**u1** et **u2**");
     expect(embeds[3].description).toContain("+1 pièce en chocolat pour chacun");
+    expect(embeds[3].description).toContain("nouveau mystère à 10h");
     const saved = await loadGuessState(GUILD);
     expect(saved.leaderboard.u1.points).toBe(1);
     expect(saved.leaderboard.u2.points).toBe(1);
@@ -163,7 +164,7 @@ describe("runGuessRoundTick", () => {
     await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 10, 0));
     expect(sendChannelMessages).toHaveBeenCalledTimes(2);
     const unsolved = sendChannelMessages.mock.calls[1][2][0].embeds[0].data;
-    expect(unsolved.title).toContain("Personne n'a trouvé");
+    expect(unsolved.title).toContain("Personne n'a trouvé le Pokémon mystère du jour ! (/guess)");
     expect(unsolved.description).toContain("C'était **Mewtwo**");
     const saved = await loadGuessState(GUILD);
     expect(saved.current).toMatchObject({ day: "2026-12-12", rounds: [] });
@@ -171,6 +172,16 @@ describe("runGuessRoundTick", () => {
 
     await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 10, 1));
     expect(sendChannelMessages).toHaveBeenCalledTimes(2);
+  });
+
+  it("manche gagnée après la bascule de 10h : annonce le nouveau mystère déjà en jeu", async () => {
+    seed(propose(createEmptyGuessState(), "u1", 150, at(12, 9, 30))); // fin à 15h30
+    await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 15, 31));
+    expect(sendChannelMessages).toHaveBeenCalledTimes(1);
+    const win = sendChannelMessages.mock.calls[0][2][0].embeds[1].data;
+    expect(win.description).toContain("Un nouveau Pokémon mystère est déjà en jeu");
+    expect(win.description).not.toContain("à 10h");
+    expect((await loadGuessState(GUILD)).current).toMatchObject({ day: "2026-12-12", rounds: [] });
   });
 
   it("manche en cours à 10h : le tick laisse le mystère de la veille en jeu", async () => {

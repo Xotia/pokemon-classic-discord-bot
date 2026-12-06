@@ -5,7 +5,7 @@ import { GuildRegistryEntry } from "../../types/GuildRegistryEntry";
 import { getLoggerForGuild } from "../../utils/logger";
 import { sendChannelMessages } from "../raid/raidScheduler";
 import { getGuessDrawPool } from "./guessData";
-import { advanceGuessState, getGuessPhase, getPendingAnnouncements, markAnnounced } from "./guessGame";
+import { advanceGuessState, getGuessPhase, getPendingAnnouncements, guessDayKey, markAnnounced } from "./guessGame";
 import { buildRoundRevealMessages, buildUnsolvedMessage } from "./guessRoundMessages";
 import { loadGuessState, updateGuessState } from "./guessState.service";
 
@@ -45,7 +45,13 @@ export async function runGuessRoundTick(
     for (const announcement of getPendingAnnouncements(await loadGuessState(guildId))) {
       const messages =
         announcement.kind === "round"
-          ? buildRoundRevealMessages(guildId, announcement.day, announcement.round, phase)
+          ? buildRoundRevealMessages(
+              guildId,
+              announcement.day,
+              announcement.round,
+              phase,
+              announcement.day.day !== guessDayKey(now),
+            )
           : [buildUnsolvedMessage(announcement.day, phase)];
       await sendChannelMessages(client, guild.mainChannelId, messages, guildId);
       await updateGuessState(guildId, (state) => ({ state: markAnnounced(state, announcement, now), result: null }));

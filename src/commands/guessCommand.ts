@@ -155,7 +155,7 @@ export function buildOutcomeReply(guess: GuessPokemon, outcome: GuessOutcome, ph
 export function buildParticipationAnnouncement(userName: string, outcome: GuessOutcome): string | null {
   if (outcome.kind !== "proposed" || !outcome.isNew) return null;
   const festive = outcome.phase !== "after";
-  return `${festive ? "❄️ " : ""}${userName} a fait sa proposition ! Fin de la manche ${outcome.roundNumber} : ${formatParisTime(outcome.endsAt)}`;
+  return `${festive ? "❄️ " : ""}${userName} a fait sa proposition pour le Pokémon mystère du jour (/guess) ! Fin de la manche ${outcome.roundNumber} : ${formatParisTime(outcome.endsAt)}`;
 }
 
 /** « A », « A et B », « A, B et C ». */
