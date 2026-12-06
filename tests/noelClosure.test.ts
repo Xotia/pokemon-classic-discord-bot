@@ -142,6 +142,54 @@ describe("planClosure : podium et participants", () => {
   });
 });
 
+describe("planClosure : vrais ex aequo (D23)", () => {
+  const same = "2026-12-12T10:00:00Z";
+
+  it("deux 1ers ex aequo : podium de 3 avec rangs 1, 1, 3, plus de 3 joueurs si besoin", () => {
+    const plan = planClosure({
+      a: entry(4, same, 1, "A"),
+      b: entry(4, same, 1, "B"),
+      c: entry(2, "2026-12-05T10:00:00Z", 1, "C"),
+      d: entry(2, "2026-12-06T10:00:00Z", 1, "D"),
+      e: entry(1, "2026-12-07T10:00:00Z", 1, "E"),
+    });
+    expect(plan.podium.map((p) => [p.rank, p.userId])).toEqual([[1, "a"], [1, "b"], [3, "c"]]);
+    expect(plan.participants).toEqual(["a", "b", "c", "d", "e"]);
+
+    const four = planClosure({
+      a: entry(4, same, 1, "A"),
+      b: entry(3, same, 1, "B"),
+      c: entry(3, same, 1, "C"),
+      d: entry(3, same, 1, "D"),
+    });
+    expect(four.podium.map((p) => [p.rank, p.userId])).toEqual([[1, "a"], [2, "b"], [2, "c"], [2, "d"]]);
+  });
+
+  it("l'annonce regroupe les ex aequo sur une ligne, sans rang 2 quand deux joueurs sont 1ers", () => {
+    const text = buildClosureAnnouncement(
+      planClosure({ a: entry(4, same, 1, "A"), b: entry(4, same, 1, "B"), c: entry(2, "2026-12-05T10:00:00Z", 1, "C") }),
+    )!;
+    expect(text).toContain("🥇 <@a> et <@b> (ex aequo, 4 pièces en chocolat chacun) : chacun une capture ciblée **non chromatique**");
+    expect(text).toContain(GUESS_MASTER_TITLE);
+    expect(text).not.toContain("🥈");
+    expect(text).toContain("🥉 <@c> (2 pièces en chocolat)");
+    expect(text).toContain("seront remises par l'administrateur");
+  });
+
+  it("le titre est remis aux deux 1ers, les données à tous", async () => {
+    await seed(
+      { a: profile(), b: profile(), c: profile() },
+      { a: entry(4, same, 1, "A"), b: entry(4, same, 1, "B"), c: entry(2, "2026-12-05T10:00:00Z", 1, "C") },
+    );
+    await rewardNoelClosure(GUILD, NOW);
+    const after = await readPlayers(GUILD);
+    expect(after.a.titles).toEqual([GUESS_MASTER_TITLE]);
+    expect(after.b.titles).toEqual([GUESS_MASTER_TITLE]);
+    expect(after.c.titles).toBeUndefined();
+    for (const id of ["a", "b", "c"]) expect(after[id].researchData).toBe(100 + GUESS_PARTICIPANT_REWARD);
+  });
+});
+
 describe("récompenses automatiques (D11, D13) : titre et données, pas de capture", () => {
   it("applyClosureReward : 5 000 données et titre du 1er, une seule fois", () => {
     const p = profile();
@@ -272,5 +320,49 @@ describe("définitions de commandes", () => {
     expect(names).toContain("noel-force-cloture");
     const cible = commands.find((c: any) => c.name === "capture-cible") as any;
     expect(cible.options.map((o: any) => o.name)).not.toContain("bon");
+  });
+});
+
+describe("rewardNoelClosure : manche échue non résolue (bot arrêté la nuit)", () => {
+  async function seedOpenRound(endsAt: string) {
+    const day = {
+      day: "2026-12-25",
+      targetId: 25,
+      drawnAt: "2026-12-25T09:00:00Z",
+      rounds: [
+        {
+          number: 1,
+          startedAt: "2026-12-25T20:00:00Z",
+          endsAt,
+          proposals: [
+            { userId: "a", name: "A", pokemonId: 25, firstAt: "2026-12-25T20:00:00Z", at: "2026-12-25T20:00:00Z" },
+            { userId: "b", name: "B", pokemonId: 1, firstAt: "2026-12-25T20:10:00Z", at: "2026-12-25T20:10:00Z" },
+          ],
+        },
+      ],
+      winners: [],
+    };
+    fs.mkdirSync(guildDirOf(GUILD), { recursive: true });
+    await writePlayers(GUILD, { a: profile(), b: profile() });
+    fs.writeFileSync(
+      guessStateDb(GUILD),
+      JSON.stringify({ ...createEmptyGuessState(), current: day, leaderboard: { a: entry(0, null, 1, "A"), b: entry(0, null, 1, "B") } }),
+    );
+  }
+
+  it("compte la pièce d'une manche finie pendant l'évènement mais résolue au moment de la clôture", async () => {
+    await seedOpenRound("2026-12-25T22:00:00Z");
+    const { state } = await rewardNoelClosure(GUILD, NOW);
+    expect(state.podium).toEqual([{ rank: 1, userId: "a", name: "A", points: 1 }]);
+    const after = await readPlayers(GUILD);
+    expect(after.a.titles).toEqual([GUESS_MASTER_TITLE]);
+    expect(after.b.titles).toBeUndefined();
+  });
+
+  it("ne donne pas de pièce pour une manche finie après le 25", async () => {
+    await seedOpenRound("2026-12-26T00:30:00Z");
+    const { state } = await rewardNoelClosure(GUILD, NOW);
+    expect(state.podium).toEqual([]);
+    expect(state.participants).toEqual(["a", "b"]);
   });
 });

@@ -32,12 +32,7 @@ export function setDiscordClient(client: Client): void {
   discordClient = client;
 }
 
-export async function sendRaidAnnouncement(
-  client: Client,
-  channelId: string,
-  embed: EmbedBuilder,
-  guildId?: string,
-): Promise<void> {
+async function fetchSendableChannel(client: Client, channelId: string, guildId?: string) {
   const scopedLogger = guildId ? getLoggerForGuild(guildId) : logger;
 
   if (!channelId || channelId.trim().length === 0) {
@@ -61,7 +56,39 @@ export async function sendRaidAnnouncement(
     throw new Error(`[RAID] Salon d'annonce invalide pour envoi. channelId=${channelId}, type=${channel.type}`);
   }
 
+  return channel;
+}
+
+export async function sendRaidAnnouncement(
+  client: Client,
+  channelId: string,
+  embed: EmbedBuilder,
+  guildId?: string,
+): Promise<void> {
+  const channel = await fetchSendableChannel(client, channelId, guildId);
   await channel.send({ embeds: [embed] });
+}
+
+/** Message d'annonce : texte facultatif et jusqu'à 10 embeds (limite de Discord). */
+export interface ChannelAnnouncementMessage {
+  content?: string;
+  embeds: EmbedBuilder[];
+}
+
+/**
+ * Poste plusieurs messages à la suite dans un salon (révélation de /guess :
+ * jusqu'à 10 embeds par message). Même contrôle du salon que sendRaidAnnouncement.
+ */
+export async function sendChannelMessages(
+  client: Client,
+  channelId: string,
+  messages: ChannelAnnouncementMessage[],
+  guildId?: string,
+): Promise<void> {
+  const channel = await fetchSendableChannel(client, channelId, guildId);
+  for (const message of messages) {
+    await channel.send({ content: message.content, embeds: message.embeds, allowedMentions: { parse: [] } });
+  }
 }
 
 export async function openRaidRegistration(

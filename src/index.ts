@@ -32,6 +32,7 @@ import { startHalloweenWorldBossScheduler } from "./features/halloweenEvent/hall
 import { startWorldBossScheduler } from './features/worldBoss/worldBossScheduler';
 import { startNoelPatchnoteScheduler } from "./features/christmasEvent/noelPatchnoteScheduler";
 import { startNoelClosureScheduler } from "./features/christmasEvent/noelClosureScheduler";
+import { startGuessRoundScheduler } from "./features/guess/guessRoundScheduler";
 import { listActiveEventZones } from './features/events/eventZones';
 
 import { raidCommand } from "./commands/raidCommand";
@@ -71,6 +72,7 @@ startHalloweenWorldBossScheduler(client);
 startWorldBossScheduler(client);
 startNoelPatchnoteScheduler(client);
 startNoelClosureScheduler(client);
+startGuessRoundScheduler(client);
 
 client.on(Events.Error, (error) => {
   logger.error({ err: error }, "❌ Erreur client Discord non gérée");

@@ -43,7 +43,10 @@ export function isForcedClosureAllowed(now: Date): boolean {
   return process.env.CHRISTMAS_EVENT_DEBUG === "1" || now.getTime() > CHRISTMAS_EVENT_END.getTime();
 }
 
-/** Podium (D8 : départage par l'instant où le score a été atteint) et participants (D13). */
+/**
+ * Podium (D8 : départage par l'instant où le score a été atteint ; D23 : vrais
+ * ex aequo au même rang, donc plus de 3 joueurs possible) et participants (D13).
+ */
 export function planClosure(leaderboard: Record<string, GuessLeaderboardEntry>): ClosurePlan {
   const podium = getGuessPodium(leaderboard, 3).map((e) => ({
     rank: e.rank as PodiumRank,
@@ -78,6 +81,13 @@ const PRIZES: Record<PodiumRank, string> = {
   3: "une capture ciblée **non chromatique**, rareté mythique ou moins au choix",
 };
 
+/** « <@a> », « <@a> et <@b> », « <@a>, <@b> et <@c> ». */
+function mentionList(userIds: string[]): string {
+  const mentions = userIds.map((id) => `<@${id}>`);
+  if (mentions.length <= 1) return mentions.join("");
+  return `${mentions.slice(0, -1).join(", ")} et ${mentions[mentions.length - 1]}`;
+}
+
 /** Texte de l'annonce publique (sans rien quand personne n'a joué). */
 export function buildClosureAnnouncement(plan: ClosurePlan): string | null {
   if (plan.participants.length === 0) return null;
@@ -85,9 +95,18 @@ export function buildClosureAnnouncement(plan: ClosurePlan): string | null {
   if (plan.podium.length === 0) {
     lines.push("Personne n'a gagné de pièce en chocolat cette année : pas de podium.");
   } else {
-    for (const p of plan.podium) {
-      const pts = formatChocolateCoins(p.points);
-      lines.push(`${MEDALS[p.rank]} <@${p.userId}> (${pts}) : ${PRIZES[p.rank]}.`);
+    // Un rang peut être partagé (ex aequo) : une ligne par rang, rang 2 absent si deux joueurs sont 1ers.
+    for (const rank of [1, 2, 3] as PodiumRank[]) {
+      const entries = plan.podium.filter((p) => p.rank === rank);
+      if (entries.length === 0) continue;
+      const pts = formatChocolateCoins(entries[0].points);
+      if (entries.length === 1) {
+        lines.push(`${MEDALS[rank]} <@${entries[0].userId}> (${pts}) : ${PRIZES[rank]}.`);
+      } else {
+        lines.push(
+          `${MEDALS[rank]} ${mentionList(entries.map((e) => e.userId))} (ex aequo, ${pts} chacun) : chacun ${PRIZES[rank]}.`,
+        );
+      }
     }
     lines.push(
       "",

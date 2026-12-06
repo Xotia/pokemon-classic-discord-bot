@@ -3,6 +3,18 @@
 Tous les changements notables du **Pokémon Classic Discord Bot** sont documentés ici.  
 Format basé sur [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+# [3.12.0] - 2026-12-04
+
+## Modifications
+
+### /guess : manches à révélation simultanée (évènement de Noël)
+- Plus de cooldown ni de « premier qui trouve » : une manche de 6 h démarre à la première proposition, chaque nouveau participant divise par deux le temps restant (`fin = maintenant + restant / 2`). Un joueur peut modifier sa proposition sans limite pendant la manche ; seule la dernière est révélée.
+- Les propositions restent secrètes (réponse éphémère « Proposition enregistrée : X. Fin de manche : HHhMM ») ; une annonce publique indique seulement qu'un joueur a participé et l'heure de fin. À la fin de la manche, le bot poste la révélation dans le salon principal : « Manche N », un embed par joueur avec les indices, découpé par 10 embeds au plus. Tous ceux qui trouvent dans la manche gagnent 1 pièce en chocolat (même instant, vrai ex aequo : rang partagé, classement de compétition 1, 1, 3).
+- Bascule de 10h : une manche en cours continue ; si le mystère n'est pas trouvé, la réponse est révélée et un nouveau mystère est tiré. Un Pokémon déjà révélé dans une manche ne peut plus être proposé.
+- Nouveau scheduler `src/features/guess/guessRoundScheduler.ts` (une minute, par serveur) qui résout les manches échues et poste les révélations (marqueurs `announcedAt` / `unsolvedAnnouncedAt`, envoi retenté en cas d'échec) ; la résolution est aussi faite à la demande dans `/guess`. Nouveau `sendChannelMessages` (`raidScheduler.ts`) pour poster plusieurs messages d'embeds ; `sendRaidAnnouncement` est inchangé.
+- Clôture du 26 décembre : le podium inclut tous les joueurs de rang 3 ou mieux (peut dépasser 3 personnes) ; tous les 1ers reçoivent le titre. La participation (5 000 données) compte une fois par manche.
+- Migration : `noel_guess.json` de l'ancien format est lu sans perte (classement intact, `rounds` vide, `solvedBy` converti en `winners`). Décisions D20 à D31 dans `PROGRAM-NOEL.md`.
+
 # [3.11.0] - 2026-11-30
 
 ## Ajouts

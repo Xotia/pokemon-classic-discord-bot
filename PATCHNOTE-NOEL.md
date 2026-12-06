@@ -16,18 +16,24 @@ Le bonus vaut dans toutes les zones, pour les captures comme pour les raids et l
 
 ---
 
-## /guess : le Pokémon mystère du jour
+## /guess : le Pokémon mystère, manche après manche
 
-Chaque jour, un Pokémon mystère des **générations 1 à 3** se cache, le même pour tout le serveur. À vous de le trouver avec **`/guess pokemon:<nom>`**.
+Un Pokémon mystère des **générations 1 à 3** se cache, le même pour tout le serveur. À vous de le trouver avec **`/guess pokemon:<nom>`**.
 
-Chaque essai vous dit si vous brûlez : types, génération, habitat, couleur, stade d'évolution, et si le mystère est plus grand ou plus lourd que votre proposition. Les essais sont **publics** : ceux des autres vous aident aussi.
+Le jeu se joue par **manches** :
 
-- Un essai toutes les **20 minutes** par joueur.
-- Le **premier** qui trouve gagne **1 pièce en chocolat** 🪙 et met fin à la partie du jour. Un nouveau Pokémon arrive chaque matin à **10h**.
-- **`/guess`** sans Pokémon affiche les essais du jour et le classement de l'évènement.
+- La **première proposition** lance une manche de **6 heures**.
+- Votre proposition reste **secrète** : vous seul la voyez, avec l'heure de fin. Le salon voit seulement que vous avez participé.
+- Chaque **nouveau participant divise par deux le temps restant**. Plus on joue nombreux, plus la révélation arrive vite.
+- Vous pouvez **changer votre proposition autant de fois que vous voulez** pendant la manche, sans attente. Seule la dernière compte.
+- À la fin, le bot **révèle toutes les propositions** dans le salon principal, avec leurs indices : types, génération, habitat, couleur, stade d'évolution, et si le mystère est plus grand ou plus lourd.
+- **Tous ceux qui trouvent** dans la manche gagnent **1 pièce en chocolat** 🪙, en même temps. Le mystère est alors résolu.
+- Personne n'a trouvé ? Une nouvelle manche peut commencer, avec les indices en plus. Un Pokémon déjà révélé ne peut plus être proposé.
+- Un nouveau Pokémon arrive chaque matin à **10h**. Une manche en cours à 10h va jusqu'au bout : si le mystère n'est pas trouvé, la réponse est révélée et un nouveau mystère est tiré.
+- **`/guess`** sans Pokémon affiche la manche en cours, les Pokémon déjà révélés et le classement de l'évènement.
 - Vos pièces en chocolat sont rangées dans **`/inventaire`**.
 
-En cas d'égalité au classement, le premier arrivé à ce total passe devant.
+En cas d'égalité au classement, le premier arrivé à ce total passe devant. Les gagnants d'une même manche y arrivent ensemble : ils partagent le même rang (1er, 1er, 3e).
 
 ---
 

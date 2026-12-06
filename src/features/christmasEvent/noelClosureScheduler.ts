@@ -8,7 +8,9 @@ import { GuildRegistryEntry } from "../../types/GuildRegistryEntry";
 import { withFileLock } from "../../utils/fileLock";
 import { updatePlayers } from "../../utils/jsonPlayers";
 import { getLoggerForGuild } from "../../utils/logger";
-import { loadGuessState } from "../guess/guessState.service";
+import { getGuessDrawPool } from "../guess/guessData";
+import { advanceGuessState } from "../guess/guessGame";
+import { updateGuessState } from "../guess/guessState.service";
 import { sendRaidAnnouncement } from "../raid/raidScheduler";
 import {
   ClosurePlan,
@@ -73,7 +75,15 @@ export function rewardNoelClosure(guildId: string, now: Date): Promise<ClosureRe
     const before = await loadClosureState(guildId);
     if (before.rewardedAt) return { rewardedNow: false, state: before };
 
-    const plan = planClosure((await loadGuessState(guildId)).leaderboard);
+    // Une manche échue mais pas encore résolue (bot arrêté pendant la nuit)
+    // doit compter : on fait avancer l'état de /guess avant de lire le
+    // classement. Les pièces sont jugées à la fin de la manche (D9) : une
+    // manche finie après le 25 ne rapporte rien.
+    const leaderboard = await updateGuessState(guildId, (guess) => {
+      const advanced = advanceGuessState(guess, now, getGuessDrawPool());
+      return { state: advanced, result: advanced.leaderboard };
+    });
+    const plan = planClosure(leaderboard);
     const rankOf = new Map(plan.podium.map((p) => [p.userId, p.rank]));
     const missingPlayers: string[] = [];
     if (plan.participants.length > 0) {

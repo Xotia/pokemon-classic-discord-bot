@@ -13,7 +13,7 @@ export async function helpCommand(interaction: any) {
 export function buildHelpEmbed(now: Date = new Date()): EmbedBuilder {
     const noelStarted = hasChristmasEventStarted(now);
     const guessField = noelStarted
-        ? [{ name: '/guess', value: 'Évènement de Noël : devine le Pokémon mystère du jour (gen 1 à 3), commun au serveur. Essais publics, un toutes les 20 minutes. Le premier qui trouve gagne 1 pièce en chocolat (voir `/inventaire`). Sans Pokémon : essais du jour et classement.' }]
+        ? [{ name: '/guess', value: 'Évènement de Noël : devine le Pokémon mystère du jour (gen 1 à 3), commun au serveur. Par manches : chaque proposition est secrète jusqu\'à la révélation, et chaque nouveau participant divise par deux le temps restant. Tous ceux qui trouvent dans la manche gagnent 1 pièce en chocolat (voir `/inventaire`). Sans Pokémon : manche en cours et classement.' }]
         : [];
     const inventoryText = noelStarted
         ? 'Affiche les objets que tu possèdes (citrouilles, lettres de Zarbi, pièces en chocolat...).'
