@@ -108,9 +108,10 @@ describe("patchnote de Noël", () => {
 
   it("le patchnote 3.11.0 des joueurs ne dévoile pas Noël", () => {
     const patchnote = fs.readFileSync(path.resolve(__dirname, "../PATCHNOTE.md"), "utf-8");
-    const first = parsePatchnoteEntries(patchnote)[0];
-    expect(first.version).toBe("3.11.0");
-    const body = patchnote.slice(first.index, parsePatchnoteEntries(patchnote)[1].index);
+    const entries = parsePatchnoteEntries(patchnote);
+    const position = entries.findIndex((e) => e.version === "3.11.0");
+    expect(position).toBeGreaterThanOrEqual(0);
+    const body = patchnote.slice(entries[position].index, entries[position + 1].index);
     expect(body).not.toMatch(/guess|zarbi|journal|compte double|chromatique|podium/i);
   });
 });

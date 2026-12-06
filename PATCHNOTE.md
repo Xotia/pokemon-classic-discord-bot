@@ -1,3 +1,40 @@
+# Mise à jour 3.12.0 — /guess se joue par manches
+
+---
+
+## /guess change de règles
+
+Plus besoin d'être le plus rapide ni d'être connecté toute la journée : tout le monde joue avec les mêmes indices, révélés au même moment.
+
+- La **première proposition** lance une manche de **6 heures**.
+- Votre proposition reste **secrète** jusqu'à la fin de la manche. Le salon voit seulement que vous avez participé.
+- Chaque **nouveau participant divise par deux le temps restant** : plus vous êtes nombreux, plus la révélation arrive vite.
+- Vous pouvez **changer de Pokémon autant de fois que vous voulez** pendant la manche. Seul le dernier compte, et il n'y a plus d'attente de 20 minutes.
+- À la fin, **toutes les propositions sont révélées ensemble** dans le salon principal, avec leurs indices.
+
+```
+12h00   Pikachu propose     fin à 18h00
+13h00   Évoli propose       fin à 15h30
+14h30   Ronflex propose     fin à 15h00
+15h00   révélation !
+```
+
+**Tous ceux qui trouvent** dans la même manche gagnent **1 pièce en chocolat** 🪙. Personne n'a trouvé ? La prochaine proposition lance une nouvelle manche.
+
+---
+
+## Ce qu'il faut savoir aussi
+
+- Un Pokémon déjà révélé ne peut plus être proposé pour le même mystère.
+- Un nouveau mystère arrive toujours à **10h**. Si une manche est en cours à ce moment-là, elle va d'abord jusqu'au bout.
+- Les gagnants d'une même manche arrivent ensemble à leur total : à égalité de pièces, ils **partagent le même rang**, y compris sur le podium du 26 décembre.
+- Vos pièces en chocolat déjà gagnées sont **conservées**, et les récompenses du 26 décembre ne changent pas.
+- **`/guess`** sans Pokémon affiche la manche en cours, les Pokémon déjà révélés et le classement.
+
+---
+
+---
+
 # Mise à jour 3.11.0 — Des raids à votre mesure
 
 ---

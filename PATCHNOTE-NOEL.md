@@ -33,7 +33,7 @@ Le jeu se joue par **manches** :
 - **`/guess`** sans Pokémon affiche la manche en cours, les Pokémon déjà révélés et le classement de l'évènement.
 - Vos pièces en chocolat sont rangées dans **`/inventaire`**.
 
-En cas d'égalité au classement, c'est un vrai ex aequo : le rang est partagé (1er, 1er, 3e).
+En cas d'égalité au classement, le premier arrivé à ce total passe devant. Les gagnants d'une même manche y arrivent ensemble : ils partagent le même rang (1er, 1er, 3e).
 
 ---
 
