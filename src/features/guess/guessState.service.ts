@@ -2,12 +2,12 @@ import path from "node:path";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { guildDir } from "../../config/paths";
 import { withFileLock } from "../../utils/fileLock";
-import { createEmptyGuessState, GuessState } from "./guessGame";
+import { createEmptyGuessState, GuessState, normalizeGuessState } from "./guessGame";
 
 /**
- * État de `/guess` d'un serveur : mystère du jour, essais, cooldowns et
+ * État de `/guess` d'un serveur : mystère en cours, manches, propositions et
  * classement de l'évènement. Sous `data/guilds/` (non versionné) : le mystère
- * du jour n'est jamais visible dans le dépôt public.
+ * et les propositions secrètes ne sont jamais visibles dans le dépôt public.
  */
 export function guessStateDb(guildId: string): string {
   return path.join(guildDir(guildId), "noel_guess.json");
@@ -16,7 +16,8 @@ export function guessStateDb(guildId: string): string {
 export async function loadGuessState(guildId: string): Promise<GuessState> {
   try {
     const raw = await readFile(guessStateDb(guildId), "utf-8");
-    return { ...createEmptyGuessState(), ...(JSON.parse(raw) as Partial<GuessState>) };
+    // normalizeGuessState lit aussi l'ancien format (avant les manches) sans perte.
+    return normalizeGuessState(JSON.parse(raw));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return createEmptyGuessState();
     throw error;
@@ -29,8 +30,8 @@ async function saveGuessState(guildId: string, state: GuessState): Promise<void>
 }
 
 /**
- * Lecture, transformation et écriture sous verrou : deux bonnes réponses
- * simultanées ne peuvent pas gagner toutes les deux. `update` doit être pur
+ * Lecture, transformation et écriture sous verrou : deux propositions
+ * simultanées ne s'écrasent pas. `update` doit être pur
  * (aucun appel Discord dedans).
  */
 export function updateGuessState<T>(

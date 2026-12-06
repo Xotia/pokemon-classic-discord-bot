@@ -48,9 +48,17 @@ import {
   isUnownDailyAccessActive,
 } from "../src/features/christmasEvent/unownLetters";
 import { GuessPokemon } from "../src/features/guess/guessData";
-import { GuessState, createEmptyGuessState, getGuessPhase, playGuess } from "../src/features/guess/guessGame";
+import {
+  GuessState,
+  advanceGuessState,
+  createEmptyGuessState,
+  getGuessPhase,
+  getPendingAnnouncements,
+  proposeGuess,
+} from "../src/features/guess/guessGame";
+import { buildRoundRevealMessages } from "../src/features/guess/guessRoundMessages";
 import { updateGuessState } from "../src/features/guess/guessState.service";
-import { buildOutcomeReply } from "../src/commands/guessCommand";
+import { buildOutcomeReply, buildParticipationAnnouncement } from "../src/commands/guessCommand";
 import { loadClosureState, resetNoelClosureCache, runNoelClosureTick } from "../src/features/christmasEvent/noelClosureScheduler";
 import { attemptAlignZarbi } from "../src/features/christmasEvent/alignZarbi.service";
 
@@ -87,9 +95,13 @@ const lookup = (id: number) => POOL.find((p) => p.id === id);
 
 let guess: GuessState = createEmptyGuessState();
 function play(userId: string, pokemon: GuessPokemon, now: Date) {
-  const r = playGuess(guess, { userId, name: userId, guess: pokemon, now, pool: POOL, lookup, random: () => 0 });
+  const r = proposeGuess(guess, { userId, name: userId, guess: pokemon, now, pool: POOL, lookup, random: () => 0 });
   guess = r.state;
   return r.outcome;
+}
+/** Ce que fait le scheduler de manches à chaque minute : résolution et changement de mystère. */
+function tick(now: Date) {
+  guess = advanceGuessState(guess, now, POOL, () => 0);
 }
 const replyText = (reply: any) =>
   typeof reply.content === "string" ? reply.content : JSON.stringify(reply.embeds.map((e: any) => e.toJSON()));
@@ -138,53 +150,73 @@ describe("calendrier de Noël, heure par heure", () => {
     expect(sent).toHaveLength(1);
   });
 
-  it("1er déc 9h58 → 10h00 : /guess refusé, puis ouvert", () => {
+  it("1er déc 9h58 → 10h00 : /guess refusé, puis ouvert (une manche de 6 h démarre)", () => {
     expect(play("u1", mon(2), paris("2026-12-01T09:58:00")).kind).toBe("not-started");
     const outcome = play("u1", mon(2), paris("2026-12-01T10:00:00"));
-    expect(outcome.kind).toBe("wrong");
+    expect(outcome).toMatchObject({ kind: "proposed", roundNumber: 1, startedRound: true });
     expect(guess.current).toMatchObject({ day: "2026-12-01", targetId: 1 });
+    expect(guess.current!.rounds[0].endsAt).toBe(paris("2026-12-01T16:00:00").toISOString());
   });
 
-  it("2 déc 9h58 : même mystère que la veille ; 10h00 : nouveau mystère, la veille annoncée", () => {
-    play("u2", mon(3), paris("2026-12-02T09:58:00"));
+  it("2 déc 9h58 : même mystère ; une manche en cours à 10h continue, puis le non trouvé change le mystère", () => {
+    play("u2", mon(3), paris("2026-12-02T09:58:00")); // la manche 1 (finie à 16h hier) est révélée d'abord
     expect(guess.current).toMatchObject({ day: "2026-12-01", targetId: 1 });
+    expect(guess.current!.rounds.map((r) => r.number)).toEqual([1, 2]);
 
-    const outcome = play("u1", mon(3), paris("2026-12-02T10:00:00"));
+    // 10h00 : la manche 2 est en cours, u1 la rejoint ; le mystère de la veille reste en jeu.
+    expect(play("u1", mon(3), paris("2026-12-02T10:00:00")).kind).toBe("proposed");
+    expect(guess.current).toMatchObject({ day: "2026-12-01", targetId: 1 });
+    tick(paris("2026-12-02T10:01:00"));
+    expect(guess.current!.day).toBe("2026-12-01");
+
+    // Fin de la manche 2 (u1 a divisé le temps restant) : non trouvé, jour dépassé : réponse révélée, nouveau mystère.
+    tick(paris("2026-12-02T13:30:00"));
     expect(guess.current!.day).toBe("2026-12-02");
-    expect(guess.current!.targetId).not.toBe(1);
-    expect(outcome.kind === "wrong" && outcome.previous?.targetId).toBe(1);
+    expect(guess.current!.targetId).toBe(2);
+    expect(guess.previous!.targetId).toBe(1);
+    expect(getPendingAnnouncements(guess).map((a) => a.kind)).toEqual(["round", "round", "unsolved"]);
 
-    // u2 trouve le mystère du 2 : 1 pièce, et le podium de la clôture aura quelqu'un.
-    const found = play("u2", lookup(guess.current!.targetId)!, paris("2026-12-02T11:00:00"));
-    expect(found.kind === "correct" && found.pointAwarded).toBe(true);
+    // u2 trouve le mystère du 2 en manche 1 ; la révélation donne 1 pièce, et le podium de la clôture aura quelqu'un.
+    expect(play("u2", lookup(2)!, paris("2026-12-02T14:00:00")).kind).toBe("proposed");
+    tick(paris("2026-12-02T20:01:00"));
+    expect(guess.current!.winners.map((w) => w.userId)).toEqual(["u2"]);
     expect(guess.leaderboard.u2.points).toBe(1);
   });
 
-  it("25 déc 23h58 : une pièce compte ; 26 déc 00h00 : plus de pièce, ni 🎄, bonus ×2 coupé", () => {
-    play("u1", mon(1), paris("2026-12-25T10:30:00")); // tirage du 25
-    const target = lookup(guess.current!.targetId)!;
-    const other = POOL.find((p) => p.id !== target.id)!;
+  it("25 déc : une manche révélée avant 23h59:59 rapporte la pièce, une manche révélée le 26 non (ni 🎄 ni pièce)", () => {
+    let s = createEmptyGuessState();
+    const open = (state: GuessState, userId: string, now: Date) =>
+      proposeGuess(state, { userId, name: userId, guess: mon(1), now, pool: POOL, lookup, random: () => 0 });
 
-    expect(play("u2", other, paris("2026-12-25T23:58:00")).kind).toBe("wrong");
+    // Manche ouverte à 17h30, finie à 23h30 : avant minuit.
+    s = open(s, "u3", paris("2026-12-25T17:30:00")).state;
+    s = advanceGuessState(s, paris("2026-12-25T23:31:00"), POOL, () => 0);
+    expect(s.current!.winners).toEqual([{ userId: "u3", name: "u3", pointAwarded: true }]);
+    const day = s.current!;
+    const winText = JSON.stringify(
+      buildRoundRevealMessages(GUILD, day, day.rounds[0], getGuessPhase(paris("2026-12-25T23:31:00"))).map((m) =>
+        m.embeds.map((e) => e.toJSON()),
+      ),
+    );
+    expect(winText).toContain("+1 pièce en chocolat");
+
+    // Manche ouverte à 23h58, révélée le 26 : le bonus ×2 est coupé à minuit, pas de pièce.
     expect(getGlobalEventXpMultiplier(paris("2026-12-25T23:59:59"))).toBe(2);
-
     const afterMidnight = paris("2026-12-26T00:00:30");
     expect(getGlobalEventXpMultiplier(afterMidnight)).toBe(1);
-    const late = play("u1", target, afterMidnight);
-    expect(late.kind).toBe("correct");
-    expect(late.kind === "correct" && late.pointAwarded).toBe(false);
-    const text = replyText(buildOutcomeReply(GUILD, "u1", target, late, getGuessPhase(afterMidnight)));
+    let late = createEmptyGuessState();
+    late = open(late, "u1", paris("2026-12-25T23:58:00")).state;
+    late = advanceGuessState(late, paris("2026-12-26T06:00:00"), POOL, () => 0);
+    expect(late.current!.winners).toEqual([{ userId: "u1", name: "u1", pointAwarded: false }]);
+    expect(late.leaderboard.u1.points).toBe(0);
+    const lateDay = late.current!;
+    const text = JSON.stringify(
+      buildRoundRevealMessages(GUILD, lateDay, lateDay.rounds[0], getGuessPhase(paris("2026-12-26T06:00:00"))).map((m) => [
+        m.content,
+        ...m.embeds.map((e) => e.toJSON()),
+      ]),
+    );
     expect(text).not.toMatch(/pièce|chocolat|🎄|Noël/);
-  });
-
-  it("un mystère trouvé avant minuit le 25 rapporte bien sa pièce", () => {
-    let s = createEmptyGuessState();
-    const at = paris("2026-12-25T23:58:00");
-    const first = playGuess(s, { userId: "u3", name: "u3", guess: mon(1), now: at, pool: POOL, lookup, random: () => 0 });
-    s = first.state;
-    expect(first.outcome.kind === "correct" && first.outcome.pointAwarded).toBe(true);
-    const text = replyText(buildOutcomeReply(GUILD, "u3", mon(1), first.outcome, getGuessPhase(at)));
-    expect(text).toContain("+1 pièce en chocolat");
   });
 
   it("26 déc 7h58 : pas encore de clôture ; 8h00 : clôture et annonce, une seule fois", async () => {
@@ -207,12 +239,13 @@ describe("calendrier de Noël, heure par heure", () => {
   it("27 déc 10h : /guess sans Noël ni pièces, Ruines et /align-zarbi toujours actifs", async () => {
     const now = paris("2026-12-27T10:00:00");
     expect(getGuessPhase(now)).toBe("after");
-    const target = lookup(guess.current!.targetId)!;
-    const outcome = play("u2", POOL.find((p) => p.id !== target.id) ?? target, now);
-    expect(["wrong", "correct"]).toContain(outcome.kind);
-    expect(replyText(buildOutcomeReply(GUILD, "u2", target, outcome, getGuessPhase(now)))).not.toMatch(
+    const proposed = mon(2);
+    const outcome = play("u2", proposed, now);
+    expect(outcome.kind).toBe("proposed");
+    expect(replyText(buildOutcomeReply(proposed, outcome, getGuessPhase(now)))).not.toMatch(
       /pièce|chocolat|🎄|Noël|évènement/,
     );
+    expect(buildParticipationAnnouncement("u2", outcome)).not.toMatch(/pièce|chocolat|🎄|❄️|Noël|évènement/);
 
     expect(isUnownDailyAccessActive(now)).toBe(true);
     expect(getReleasedLetterCount(now)).toBe(25);
