@@ -126,23 +126,23 @@ describe("tirage quotidien", () => {
     expect(parisDayKey(new Date("2026-12-09T23:00:00Z"))).toBe("2026-12-10");
   });
 
-  it("le jour de jeu change à 10h, heure de Paris (minuit à 10h = jour de la veille)", () => {
-    expect(guessDayKey(new Date("2026-12-10T08:59:59Z"))).toBe("2026-12-09"); // 10 déc 9h59 Paris
-    expect(guessDayKey(new Date("2026-12-10T09:00:00Z"))).toBe("2026-12-10"); // 10 déc 10h00 Paris
+  it("le jour de jeu change à 9h, heure de Paris (minuit à 9h = jour de la veille)", () => {
+    expect(guessDayKey(new Date("2026-12-10T07:59:59Z"))).toBe("2026-12-09"); // 10 déc 8h59 Paris
+    expect(guessDayKey(new Date("2026-12-10T08:00:00Z"))).toBe("2026-12-10"); // 10 déc 9h00 Paris
     expect(guessDayKey(new Date("2026-12-09T23:30:00Z"))).toBe("2026-12-09"); // 10 déc 0h30 Paris
-    expect(guessDayKey(new Date("2027-01-01T08:00:00Z"))).toBe("2026-12-31"); // changement d'année
-    expect(guessDayKey(new Date("2027-07-01T07:59:59Z"))).toBe("2027-06-30"); // été (UTC+2) : 9h59
-    expect(guessDayKey(new Date("2027-07-01T08:00:00Z"))).toBe("2027-07-01"); // été : 10h00
+    expect(guessDayKey(new Date("2027-01-01T07:00:00Z"))).toBe("2026-12-31"); // changement d'année
+    expect(guessDayKey(new Date("2027-07-01T06:59:59Z"))).toBe("2027-06-30"); // été (UTC+2) : 8h59
+    expect(guessDayKey(new Date("2027-07-01T07:00:00Z"))).toBe("2027-07-01"); // été : 9h00
   });
 
-  it("garde le même mystère jusqu'à 10h, puis en tire un nouveau quand aucune manche n'est en cours", () => {
+  it("garde le même mystère jusqu'à 9h, puis en tire un nouveau quand aucune manche n'est en cours", () => {
     const random = () => 0;
     const pool = [TARGET, OTHER];
     let s1 = play(createEmptyGuessState(), { userId: "u", guess: OTHER, now: new Date("2026-12-10T09:00:00Z"), pool, random }).state;
     s1 = advanceGuessState(s1, new Date("2026-12-10T20:00:00Z"), pool, random); // résout la manche de 10h-16h
-    const s2 = advanceGuessState(s1, new Date("2026-12-11T08:59:59Z"), pool, random);
+    const s2 = advanceGuessState(s1, new Date("2026-12-11T07:59:59Z"), pool, random);
     expect(s2).toBe(s1);
-    const s3 = advanceGuessState(s2, new Date("2026-12-11T09:00:00Z"), pool, random);
+    const s3 = advanceGuessState(s2, new Date("2026-12-11T08:00:00Z"), pool, random);
     expect(s3.current!.day).toBe("2026-12-11");
     expect(s3.previous).toEqual(s1.current);
     expect(s3.current!.targetId).not.toBe(s1.current!.targetId);
@@ -341,7 +341,7 @@ describe("résolution des manches", () => {
     expect(advanceGuessState(resolved, at(11, 23, 0), [TARGET], pickTarget)).toBe(resolved);
   });
 
-  it("le mystère trouvé n'accepte plus de proposition avant le prochain mystère (10h)", () => {
+  it("le mystère trouvé n'accepte plus de proposition avant le prochain mystère (9h)", () => {
     let r = playAll(createEmptyGuessState(), { userId: "u1", guess: TARGET, now: at(11, 10, 10) });
     const after = at(11, 17, 0);
     r = playAll(r.state, { userId: "u2", guess: A, now: after });
@@ -349,8 +349,8 @@ describe("résolution des manches", () => {
     expect(r.state.leaderboard.u2).toBeUndefined();
     // Toujours pas de nouveau mystère à 23h.
     expect(advanceGuessState(r.state, at(11, 23, 0), [TARGET, OTHER], pickTarget)).toBe(r.state);
-    // À 10h le lendemain : nouveau mystère, rien à annoncer en plus de la manche.
-    const next = advanceGuessState(r.state, at(12, 10, 0), [TARGET, OTHER], (n) => n - 1);
+    // À 9h le lendemain : nouveau mystère, rien à annoncer en plus de la manche.
+    const next = advanceGuessState(r.state, at(12, 9, 0), [TARGET, OTHER], (n) => n - 1);
     expect(next.current).toMatchObject({ day: "2026-12-12", targetId: OTHER.id, rounds: [], winners: [] });
     expect(next.previous!.winners).toHaveLength(1);
     expect(getPendingAnnouncements(next).map((a) => a.kind)).toEqual(["round"]);
@@ -382,52 +382,52 @@ describe("résolution des manches", () => {
   });
 });
 
-describe("bascule de 10h (D24)", () => {
-  it("manche en cours à 10h : le mystère de la veille reste en jeu, puis non trouvé = réponse révélée et nouveau mystère", () => {
+describe("bascule de 9h (D24)", () => {
+  it("manche en cours à 9h : le mystère de la veille reste en jeu, puis non trouvé = réponse révélée et nouveau mystère", () => {
     const pool = [TARGET, OTHER];
-    let r = playAll(createEmptyGuessState(), { userId: "u1", guess: A, now: at(12, 9, 30) });
+    let r = playAll(createEmptyGuessState(), { userId: "u1", guess: A, now: at(12, 8, 30) });
     expect(r.state.current!.day).toBe("2026-12-11");
     const target0 = r.state.current!.targetId;
 
-    // 10h30 : un 2e joueur rejoint la manche du mystère de la veille et réduit le temps.
-    r = playAll(r.state, { userId: "u2", guess: B, now: at(12, 10, 30), pool });
+    // 9h30 : un 2e joueur rejoint la manche du mystère de la veille et réduit le temps.
+    r = playAll(r.state, { userId: "u2", guess: B, now: at(12, 9, 30), pool });
     expect(r.state.current!.targetId).toBe(target0);
     expect(r.state.current!.rounds).toHaveLength(1);
-    expect(r.state.current!.rounds[0].endsAt).toBe(at(12, 13, 0).toISOString()); // restant 5h -> 2h30
-    // Le tick de 10h31 ne change rien.
-    expect(advanceGuessState(r.state, at(12, 10, 31), pool, (n) => n - 1)).toBe(r.state);
+    expect(r.state.current!.rounds[0].endsAt).toBe(at(12, 12, 0).toISOString()); // restant 5h -> 2h30
+    // Le tick de 9h31 ne change rien.
+    expect(advanceGuessState(r.state, at(12, 9, 31), pool, (n) => n - 1)).toBe(r.state);
 
-    // 13h01 : non trouvé, jour dépassé : révélation + nouveau mystère aussitôt.
-    const next = advanceGuessState(r.state, at(12, 13, 1), pool, (n) => n - 1);
+    // 12h01 : non trouvé, jour dépassé : révélation + nouveau mystère aussitôt.
+    const next = advanceGuessState(r.state, at(12, 12, 1), pool, (n) => n - 1);
     expect(next.current).toMatchObject({ day: "2026-12-12", rounds: [], winners: [] });
     expect(next.current!.targetId).not.toBe(target0);
     expect(next.previous!.targetId).toBe(target0);
     expect(getPendingAnnouncements(next).map((a) => a.kind)).toEqual(["round", "unsolved"]);
   });
 
-  it("manche en cours à 10h et mystère trouvé : victoire, pas de nouveau mystère annoncé comme non trouvé", () => {
+  it("manche en cours à 9h et mystère trouvé : victoire, pas de nouveau mystère annoncé comme non trouvé", () => {
     const pool = [TARGET, OTHER];
-    let r = playAll(createEmptyGuessState(), { userId: "u1", guess: TARGET, now: at(12, 9, 30) });
+    let r = playAll(createEmptyGuessState(), { userId: "u1", guess: TARGET, now: at(12, 8, 30) });
     const next = advanceGuessState(r.state, at(12, 16, 0), pool, (n) => n - 1);
     // Résolu : le jour de jeu a changé (12-11 -> 12-12) mais le mystère est trouvé, le tick tire le nouveau.
     expect(next.previous!.winners).toHaveLength(1);
     expect(getPendingAnnouncements(next).map((a) => a.kind)).toEqual(["round"]);
   });
 
-  it("sans manche en cours à 10h : mystère non trouvé révélé, nouveau mystère tiré par le tick", () => {
+  it("sans manche en cours à 9h : mystère non trouvé révélé, nouveau mystère tiré par le tick", () => {
     const pool = [TARGET, OTHER];
     let r = playAll(createEmptyGuessState(), { userId: "u1", guess: A, now: at(11, 20, 0) });
     // La manche finit à 2h du matin (le 12) : jour de jeu encore 12-11, rien ne change.
     const atTwo = advanceGuessState(r.state, at(12, 2, 1), pool, (n) => n - 1);
     expect(atTwo.current!.day).toBe("2026-12-11");
     expect(atTwo.current!.rounds[0].resolvedAt).toBeDefined();
-    // 10h00 : nouveau mystère.
-    const atTen = advanceGuessState(atTwo, at(12, 10, 0), pool, (n) => n - 1);
-    expect(atTen.current!.day).toBe("2026-12-12");
-    expect(atTen.previous!.day).toBe("2026-12-11");
-    expect(getPendingAnnouncements(atTen).map((a) => a.kind)).toEqual(["round", "unsolved"]);
-    // Pas de re-tirage à 10h01.
-    expect(advanceGuessState(atTen, at(12, 10, 1), pool, (n) => n - 1)).toBe(atTen);
+    // 9h00 : nouveau mystère.
+    const atNine = advanceGuessState(atTwo, at(12, 9, 0), pool, (n) => n - 1);
+    expect(atNine.current!.day).toBe("2026-12-12");
+    expect(atNine.previous!.day).toBe("2026-12-11");
+    expect(getPendingAnnouncements(atNine).map((a) => a.kind)).toEqual(["round", "unsolved"]);
+    // Pas de re-tirage à 9h01.
+    expect(advanceGuessState(atNine, at(12, 9, 1), pool, (n) => n - 1)).toBe(atNine);
   });
 
   it("un mystère que personne n'a tenté est remplacé sans rien annoncer", () => {
@@ -543,7 +543,7 @@ describe("après l'évènement : ni Noël ni points dans les messages", () => {
     expect(refused.kind).toBe("already-solved");
     const afterReply = buildOutcomeReply(OTHER, refused, "after") as any;
     expect(afterReply.content.startsWith("Le mystère a déjà été trouvé")).toBe(true);
-    expect(afterReply.content).toContain("Nouveau mystère à 10h");
+    expect(afterReply.content).toContain("Nouveau mystère à 9h");
     const duringReply = buildOutcomeReply(OTHER, refused, "during") as any;
     expect(duringReply.content.startsWith("🎄 ")).toBe(true);
   });
@@ -691,8 +691,8 @@ describe("migration de l'ancien état (D30)", () => {
     // Un Pokémon déjà essayé publiquement est refusé, sans numéro de manche.
     const refused = playAll(state, { userId: "u3", guess: A, now: at(3, 12, 0) });
     expect(refused.outcome).toEqual({ kind: "already-revealed", roundNumber: null, pokemonId: A.id });
-    // Le lendemain à 10h : nouveau mystère, l'ancien est annoncé comme non trouvé.
-    const next = advanceGuessState(state, at(4, 10, 0), [TARGET, OTHER], (n) => n - 1);
+    // Le lendemain à 9h : nouveau mystère, l'ancien est annoncé comme non trouvé.
+    const next = advanceGuessState(state, at(4, 9, 0), [TARGET, OTHER], (n) => n - 1);
     expect(getPendingAnnouncements(next).map((a) => a.kind)).toEqual(["unsolved"]);
     expect(next.leaderboard).toEqual(legacyLeaderboard);
   });

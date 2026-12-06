@@ -127,7 +127,7 @@ export function buildOutcomeReply(guess: GuessPokemon, outcome: GuessOutcome, ph
       return {
         content:
           `${festive ? "🎄 " : ""}Le mystère a déjà été trouvé par ${formatNames(outcome.day.winners.map((w) => w.name))} : ` +
-          `c'était **${outcome.target.name}**. Nouveau mystère à 10h (heure de Paris).`,
+          `c'était **${outcome.target.name}**. Nouveau mystère à 9h (heure de Paris).`,
         flags: MessageFlags.Ephemeral,
       } as const;
     case "already-revealed":
@@ -201,7 +201,7 @@ async function showStatus(interaction: ChatInputCommandInteraction, guildId: str
   } else if (day.winners.length > 0) {
     lines.push(
       `Trouvé à la manche ${day.solvedRound ?? "?"} par ${formatNames(day.winners.map((w) => w.name))} : ` +
-        `c'était **${nameOf(day.targetId)}**. Nouveau mystère à 10h.`,
+        `c'était **${nameOf(day.targetId)}**. Nouveau mystère à 9h.`,
     );
   } else {
     const open = getOpenRound(day);

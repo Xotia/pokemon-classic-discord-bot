@@ -158,19 +158,19 @@ describe("calendrier de Noël, heure par heure", () => {
     expect(guess.current!.rounds[0].endsAt).toBe(paris("2026-12-01T16:00:00").toISOString());
   });
 
-  it("2 déc 9h58 : même mystère ; une manche en cours à 10h continue, puis le non trouvé change le mystère", () => {
-    play("u2", mon(3), paris("2026-12-02T09:58:00")); // la manche 1 (finie à 16h hier) est révélée d'abord
+  it("2 déc 8h58 : même mystère ; une manche en cours à 9h continue, puis le non trouvé change le mystère", () => {
+    play("u2", mon(3), paris("2026-12-02T08:58:00")); // la manche 1 (finie à 16h hier) est révélée d'abord
     expect(guess.current).toMatchObject({ day: "2026-12-01", targetId: 1 });
     expect(guess.current!.rounds.map((r) => r.number)).toEqual([1, 2]);
 
-    // 10h00 : la manche 2 est en cours, u1 la rejoint ; le mystère de la veille reste en jeu.
-    expect(play("u1", mon(3), paris("2026-12-02T10:00:00")).kind).toBe("proposed");
+    // 9h00 : la manche 2 est en cours, u1 la rejoint ; le mystère de la veille reste en jeu.
+    expect(play("u1", mon(3), paris("2026-12-02T09:00:00")).kind).toBe("proposed");
     expect(guess.current).toMatchObject({ day: "2026-12-01", targetId: 1 });
-    tick(paris("2026-12-02T10:01:00"));
+    tick(paris("2026-12-02T09:01:00"));
     expect(guess.current!.day).toBe("2026-12-01");
 
     // Fin de la manche 2 (u1 a divisé le temps restant) : non trouvé, jour dépassé : réponse révélée, nouveau mystère.
-    tick(paris("2026-12-02T13:30:00"));
+    tick(paris("2026-12-02T12:30:00"));
     expect(guess.current!.day).toBe("2026-12-02");
     expect(guess.current!.targetId).toBe(2);
     expect(guess.previous!.targetId).toBe(1);

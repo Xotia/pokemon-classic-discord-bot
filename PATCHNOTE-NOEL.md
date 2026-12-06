@@ -29,7 +29,7 @@ Le jeu se joue par **manches** :
 - À la fin, le bot **révèle toutes les propositions** dans le salon principal, avec leurs indices : types, génération, habitat, couleur, stade d'évolution, et si le mystère est plus grand ou plus lourd.
 - **Tous ceux qui trouvent** dans la manche gagnent **1 pièce en chocolat** 🪙, en même temps. Le mystère est alors résolu.
 - Personne n'a trouvé ? Une nouvelle manche peut commencer, avec les indices en plus. Un Pokémon déjà révélé ne peut plus être proposé.
-- Un nouveau Pokémon arrive chaque matin à **10h**. Une manche en cours à 10h va jusqu'au bout : si le mystère n'est pas trouvé, la réponse est révélée et un nouveau mystère est tiré.
+- Un nouveau Pokémon arrive chaque matin à **9h**. Une manche en cours à 9h va jusqu'au bout : si le mystère n'est pas trouvé, la réponse est révélée et un nouveau mystère est tiré.
 - **`/guess`** sans Pokémon affiche la manche en cours, les Pokémon déjà révélés et le classement de l'évènement.
 - Vos pièces en chocolat sont rangées dans **`/inventaire`**.
 

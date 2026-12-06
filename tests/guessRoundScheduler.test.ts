@@ -141,7 +141,7 @@ describe("runGuessRoundTick", () => {
     expect(embeds[0].title).toContain("u1 propose Mewtwo… Bonne réponse ! ✨");
     expect(embeds[3].description).toContain("**u1** et **u2**");
     expect(embeds[3].description).toContain("+1 pièce en chocolat pour chacun");
-    expect(embeds[3].description).toContain("nouveau mystère à 10h");
+    expect(embeds[3].description).toContain("nouveau mystère à 9h");
     const saved = await loadGuessState(GUILD);
     expect(saved.leaderboard.u1.points).toBe(1);
     expect(saved.leaderboard.u2.points).toBe(1);
@@ -157,11 +157,11 @@ describe("runGuessRoundTick", () => {
     expect((await loadGuessState(GUILD)).leaderboard.u1).toBeUndefined();
   });
 
-  it("bascule de 10h, mystère non trouvé : manche puis « personne n'a trouvé », nouveau mystère tiré", async () => {
+  it("bascule de 9h, mystère non trouvé : manche puis « personne n'a trouvé », nouveau mystère tiré", async () => {
     seed(propose(createEmptyGuessState(), "u1", 1, at(11, 20, 0))); // fin à 2h le 12
     await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 2, 1));
     expect(sendChannelMessages).toHaveBeenCalledTimes(1); // la manche, pas encore le « non trouvé »
-    await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 10, 0));
+    await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 9, 0));
     expect(sendChannelMessages).toHaveBeenCalledTimes(2);
     const unsolved = sendChannelMessages.mock.calls[1][2][0].embeds[0].data;
     expect(unsolved.title).toContain("Personne n'a trouvé le Pokémon mystère du jour ! (/guess)");
@@ -170,24 +170,24 @@ describe("runGuessRoundTick", () => {
     expect(saved.current).toMatchObject({ day: "2026-12-12", rounds: [] });
     expect(saved.previous!.unsolvedAnnouncedAt).toBeDefined();
 
-    await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 10, 1));
+    await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 9, 1));
     expect(sendChannelMessages).toHaveBeenCalledTimes(2);
   });
 
-  it("manche gagnée après la bascule de 10h : annonce le nouveau mystère déjà en jeu", async () => {
-    seed(propose(createEmptyGuessState(), "u1", 150, at(12, 9, 30))); // fin à 15h30
-    await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 15, 31));
+  it("manche gagnée après la bascule de 9h : annonce le nouveau mystère déjà en jeu", async () => {
+    seed(propose(createEmptyGuessState(), "u1", 150, at(12, 8, 30))); // fin à 14h30
+    await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 14, 31));
     expect(sendChannelMessages).toHaveBeenCalledTimes(1);
     const win = sendChannelMessages.mock.calls[0][2][0].embeds[1].data;
     expect(win.description).toContain("Un nouveau Pokémon mystère est déjà en jeu");
-    expect(win.description).not.toContain("à 10h");
+    expect(win.description).not.toContain("à 9h");
     expect((await loadGuessState(GUILD)).current).toMatchObject({ day: "2026-12-12", rounds: [] });
   });
 
-  it("manche en cours à 10h : le tick laisse le mystère de la veille en jeu", async () => {
-    let s = propose(createEmptyGuessState(), "u1", 1, at(12, 9, 30)); // fin à 15h30
+  it("manche en cours à 9h : le tick laisse le mystère de la veille en jeu", async () => {
+    let s = propose(createEmptyGuessState(), "u1", 1, at(12, 8, 30)); // fin à 14h30
     seed(s);
-    await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 10, 5));
+    await runGuessRoundTick(READY, GUILD_INFO(GUILD), at(12, 9, 5));
     const saved = await loadGuessState(GUILD);
     expect(saved.current!.day).toBe("2026-12-11");
     expect(sendChannelMessages).not.toHaveBeenCalled();

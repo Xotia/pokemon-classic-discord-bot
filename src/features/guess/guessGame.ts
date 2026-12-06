@@ -199,7 +199,7 @@ export function parisDayKey(now: Date): string {
 }
 
 /** Heure de Paris à laquelle un nouveau mystère est tiré chaque matin. */
-export const GUESS_DAY_START_HOUR = 10;
+export const GUESS_DAY_START_HOUR = 9;
 
 /** Ouverture de /guess : 1er décembre à 10h, heure de Paris (UTC+1 en décembre). */
 export const GUESS_START = new Date("2026-12-01T09:00:00Z");
@@ -223,8 +223,8 @@ export function formatParisTime(iso: string | Date): string {
 }
 
 /**
- * Jour de jeu de /guess (`AAAA-MM-JJ`) : il commence à 10h, heure de Paris.
- * Entre minuit et 10h, on est encore dans le jour de jeu de la veille.
+ * Jour de jeu de /guess (`AAAA-MM-JJ`) : il commence à 9h, heure de Paris.
+ * Entre minuit et 9h, on est encore dans le jour de jeu de la veille.
  */
 export function guessDayKey(now: Date): string {
   const calendarDay = parisDayKey(now);
@@ -356,7 +356,7 @@ function resolveRound(state: GuessState, round: GuessRound): GuessState {
 /**
  * Fait avancer l'état dans le temps, sans rien proposer : résout la manche
  * échue, puis tire un nouveau mystère si le jour de jeu a changé ET qu'aucune
- * manche n'est en cours (D24 : une manche en cours passe la bascule de 10h).
+ * manche n'est en cours (D24 : une manche en cours passe la bascule de 9h).
  * Renvoie `state` lui-même s'il n'y a rien à faire. Sans mystère, ne tire rien.
  */
 export function advanceGuessState(

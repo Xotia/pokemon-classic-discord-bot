@@ -25,7 +25,7 @@ function chunk<T>(items: T[], size: number): T[][] {
  * Révélation d'une manche : un en-tête « Manche N », puis un embed par joueur
  * (ordre de première proposition), puis, si la manche est gagnante, un embed de
  * victoire qui liste tous les gagnants. Découpée en messages de 10 embeds.
- * `nextMysteryOpen` : la manche a passé la bascule de 10h (D24), le mystère
+ * `nextMysteryOpen` : la manche a passé la bascule de 9h (D24), le mystère
  * suivant est donc déjà tiré.
  */
 export function buildRoundRevealMessages(
@@ -63,7 +63,7 @@ export function buildRoundRevealMessages(
       ...(paid ? [`${CHOCOLATE_COIN_EMOJI} +1 pièce en chocolat pour chacun.`] : []),
       nextMysteryOpen
         ? "Un nouveau Pokémon mystère est déjà en jeu : lance `/guess pokemon:<nom>` pour ouvrir une manche !"
-        : "Le mystère est résolu : nouveau mystère à 10h (heure de Paris).",
+        : "Le mystère est résolu : nouveau mystère à 9h (heure de Paris).",
     ];
     const win = new EmbedBuilder()
       .setColor(SOLVED_COLOR)

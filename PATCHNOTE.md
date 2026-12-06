@@ -26,7 +26,8 @@ Plus besoin d'être le plus rapide ni d'être connecté toute la journée : tout
 ## Ce qu'il faut savoir aussi
 
 - Un Pokémon déjà révélé ne peut plus être proposé pour le même mystère.
-- Un nouveau mystère arrive toujours à **10h**. Si une manche est en cours à ce moment-là, elle va d'abord jusqu'au bout.
+- Un nouveau mystère arrive désormais à **9h** au lieu de 10h. Si personne n'a trouvé le précédent, sa réponse est révélée.
+- Si une manche est en cours à 9h, elle va d'abord jusqu'au bout : le nouveau mystère arrive juste après.
 - Les gagnants d'une même manche arrivent ensemble à leur total : à égalité de pièces, ils **partagent le même rang**, y compris sur le podium du 26 décembre.
 - Vos pièces en chocolat déjà gagnées sont **conservées**, et les récompenses du 26 décembre ne changent pas.
 - **`/guess`** sans Pokémon affiche la manche en cours, les Pokémon déjà révélés et le classement.
